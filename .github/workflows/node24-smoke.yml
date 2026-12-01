@@ -1,0 +1,69 @@
+name: Isolated Node24 smoke
+on:
+  push:
+    branches: [codex/actions-node24-smoke]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  smoke:
+    if: github.repository == 'LevelDownRefine/ok-end-field'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TAG: node24-smoke-${{ github.run_id }}
+    steps:
+      - run: |
+          mkdir -p payload
+          printf 'node24 action smoke\n' > payload/test.txt
+          sha256sum payload/test.txt | cut -d ' ' -f1 > expected.sha256
+      - uses: actions/upload-artifact@v6
+        with:
+          name: node24-payload
+          path: payload/test.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: node24-payload
+          path: downloaded
+      - run: |
+          test "$(sha256sum downloaded/test.txt | cut -d ' ' -f1)" = "$(cat expected.sha256)"
+          cmp payload/test.txt downloaded/test.txt
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Temporary Node24 validation
+          draft: true
+          prerelease: true
+          make_latest: false
+          files: downloaded/test.txt
+      - name: Verify release and prepare test issue
+        run: |
+          gh api "repos/$REPO/releases" --jq '.[] | select(.tag_name == "${{ env.TAG }}")' > release.json
+          jq -e '.draft == true and (.assets | length) == 1' release.json
+          gh label create "$TAG" --repo "$REPO"
+          issue=$(gh api -X POST "repos/$REPO/issues" -f title="Temporary Node24 smoke $TAG" -f body='Disposable workflow validation issue' --jq .number)
+          echo "$issue" > issue-number
+          gh issue edit "$issue" --repo "$REPO" --add-label "$TAG"
+      - uses: actions/stale@v11
+        with:
+          repo-token: ${{ github.token }}
+          only-labels: ${{ env.TAG }}
+          days-before-stale: 0
+          days-before-close: -1
+          stale-issue-label: ${{ env.TAG }}-stale
+          stale-issue-message: Temporary Node24 validation.
+          remove-stale-when-updated: false
+          operations-per-run: 30
+      - name: Verify stale label
+        run: |
+          gh api "repos/$REPO/issues/$(cat issue-number)/labels" --jq '.[].name' | grep -Fx "$TAG-stale"
+      - name: Cleanup
+        if: always()
+        run: |
+          if test -f issue-number; then gh issue delete "$(cat issue-number)" --repo "$REPO" --yes; fi
+          gh label delete "$TAG" --repo "$REPO" --yes || true
+          gh label delete "$TAG-stale" --repo "$REPO" --yes || true
+          release_id=$(gh api "repos/$REPO/releases" --jq '.[] | select(.tag_name == "${{ env.TAG }}") | .id')
+          if test -n "$release_id"; then gh api -X DELETE "repos/$REPO/releases/$release_id"; fi
+          gh api -X DELETE "repos/$REPO/git/refs/tags/$TAG" || true
