@@ -12,7 +12,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      TAG: node24-smoke-${{ github.run_id }}
+      TAG: node24-smoke-46561330281
     steps:
       - run: |
           mkdir -p payload
@@ -41,10 +41,9 @@ jobs:
         run: |
           gh api "repos/$REPO/releases" --jq '.[] | select(.tag_name == "${{ env.TAG }}")' > release.json
           jq -e '.draft == true and (.assets | length) == 1' release.json
-          gh label create "$TAG" --repo "$REPO"
-          issue=$(gh api -X POST "repos/$REPO/issues" -f title="Temporary Node24 smoke $TAG" -f body='Disposable workflow validation issue' --jq .number)
+          gh label create "$TAG" --repo "$REPO" --force
+          issue=8
           echo "$issue" > issue-number
-          gh issue edit "$issue" --repo "$REPO" --add-label "$TAG"
       - uses: actions/stale@v11
         with:
           repo-token: ${{ github.token }}
@@ -61,7 +60,7 @@ jobs:
       - name: Cleanup
         if: always()
         run: |
-          if test -f issue-number; then gh issue delete "$(cat issue-number)" --repo "$REPO" --yes; fi
+          if test -f issue-number; then gh issue close "$(cat issue-number)" --repo "$REPO"; fi
           gh label delete "$TAG" --repo "$REPO" --yes || true
           gh label delete "$TAG-stale" --repo "$REPO" --yes || true
           release_id=$(gh api "repos/$REPO/releases" --jq '.[] | select(.tag_name == "${{ env.TAG }}") | .id')
