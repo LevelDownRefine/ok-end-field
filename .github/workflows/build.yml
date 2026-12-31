@@ -24,6 +24,9 @@ jobs:
           git -C assets/nav-grid-data lfs pull
           if ($LASTEXITCODE) { throw 'nav download failed' }
           Remove-Item -LiteralPath assets/nav-grid-data/.git -Force
+          Set-Content assets/nav-grid-data/.gitattributes '* -filter -diff -merge -text' -Encoding ascii
+          Set-Content assets/nav-grid-data/.source-commit 'ed9c434ecd55077dc5a2dceb2248d9df0b77f09a' -NoNewline -Encoding ascii
+          if ((Get-ChildItem assets/nav-grid-data -Recurse -File | Measure-Object Length -Sum).Sum -lt 50000000) { throw 'missing nav files' }
           pip install uv==0.11.28
           uv venv .venv
           uv pip install --python .venv --no-deps ok-script==3.0.34 pyappify==1.0.30
