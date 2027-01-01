@@ -1,44 +1,4 @@
 {
-  "k_dfe79994": {
-    "zh_CN": {
-      "string": "交易"
-    },
-    "zh_TW": {
-      "string": "交易"
-    },
-    "en_US": {
-      "string": "trade"
-    },
-    "ja_JP": {
-      "string": "貿易"
-    },
-    "ko_KR": {
-      "string": "거래"
-    },
-    "es_ES": {
-      "string": "comercio"
-    }
-  },
-  "k_7d394484": {
-    "zh_CN": {
-      "string": "制作"
-    },
-    "zh_TW": {
-      "string": "製作"
-    },
-    "en_US": {
-      "string": "make"
-    },
-    "ja_JP": {
-      "string": "作る"
-    },
-    "ko_KR": {
-      "string": "만들다"
-    },
-    "es_ES": {
-      "string": "hacer"
-    }
-  },
   "k_105cdd5a": {
     "zh_CN": {
       "pattern": "任务$"
@@ -57,26 +17,30 @@
     },
     "es_ES": {
       "pattern": "Tarea$"
-    }
-  },
-  "k_39d12e73": {
-    "zh_CN": {
-      "string": "领取"
     },
-    "zh_TW": {
-      "string": "領取"
+    "pt_BR": {
+      "pattern": "Missão$"
     },
-    "en_US": {
-      "string": "receive"
+    "de_DE": {
+      "pattern": "Mission$"
     },
-    "ja_JP": {
-      "string": "受け取る"
+    "fr_FR": {
+      "pattern": "Mission$"
     },
-    "ko_KR": {
-      "string": "받다"
+    "id_ID": {
+      "pattern": "Misi$"
     },
-    "es_ES": {
-      "string": "recibir"
+    "it_IT": {
+      "pattern": "Missione$"
+    },
+    "ru_RU": {
+      "pattern": "Миссия$"
+    },
+    "th_TH": {
+      "pattern": "ภารกิจ$"
+    },
+    "vi_VN": {
+      "pattern": "Nhiệm vụ$"
     }
   },
   "k_bf856c96": {
@@ -84,59 +48,43 @@
       "pattern": "一键领取"
     },
     "zh_TW": {
-      "pattern": "一鍵領取"
+      "pattern": "快速領取"
     },
     "en_US": {
-      "pattern": "Get it with one click"
+      "pattern": "Claim All"
     },
     "ja_JP": {
-      "pattern": "ワンクリックで入手"
+      "pattern": "一括受取"
     },
     "ko_KR": {
-      "pattern": "클릭 한 번으로 받아보세요"
+      "pattern": "일괄 획득"
     },
     "es_ES": {
-      "pattern": "Consíguelo con un clic"
-    }
-  },
-  "k_f546849b": {
-    "zh_CN": {
-      "pattern": "会客室"
+      "pattern": "Reclamar todo"
     },
-    "zh_TW": {
-      "pattern": "會客室"
+    "pt_BR": {
+      "pattern": "Resgatar Tudo"
     },
-    "en_US": {
-      "pattern": "reception room"
+    "de_DE": {
+      "pattern": "Alle abholen"
     },
-    "ja_JP": {
-      "pattern": "応接室"
+    "fr_FR": {
+      "pattern": "Tout récupérer"
     },
-    "ko_KR": {
-      "pattern": "응접실"
+    "id_ID": {
+      "pattern": "Ambil Semua"
     },
-    "es_ES": {
-      "pattern": "sala de recepción"
-    }
-  },
-  "k_0e2d3a3c": {
-    "zh_CN": {
-      "pattern": "使用"
+    "it_IT": {
+      "pattern": "Riscatta tutto"
     },
-    "zh_TW": {
-      "pattern": "使用"
+    "ru_RU": {
+      "pattern": "Забрать все"
     },
-    "en_US": {
-      "pattern": "use"
+    "th_TH": {
+      "pattern": "รับ​ทั้งหมด"
     },
-    "ja_JP": {
-      "pattern": "使用"
-    },
-    "ko_KR": {
-      "pattern": "사용"
-    },
-    "es_ES": {
-      "pattern": "usar"
+    "vi_VN": {
+      "pattern": "Nhận Tất Cả"
     }
   },
   "k_7be4248b": {
@@ -147,36 +95,40 @@
       "pattern": "信用交易所"
     },
     "en_US": {
-      "pattern": "credit exchange"
+      "pattern": "Credit Store"
     },
     "ja_JP": {
-      "pattern": "信用取引"
+      "pattern": "FP商店"
     },
     "ko_KR": {
-      "pattern": "신용 교환"
+      "pattern": "크레딧 거래소"
     },
     "es_ES": {
-      "pattern": "intercambio de credito"
-    }
-  },
-  "k_a63bb002": {
-    "zh_CN": {
-      "pattern": "全部接收"
+      "pattern": "Tienda de créditos"
     },
-    "zh_TW": {
-      "pattern": "全部接收"
+    "pt_BR": {
+      "pattern": "Loja de Créditos"
     },
-    "en_US": {
-      "pattern": "Receive all"
+    "de_DE": {
+      "pattern": "Credit-Laden"
     },
-    "ja_JP": {
-      "pattern": "すべて受信する"
+    "fr_FR": {
+      "pattern": "Boutique de crédits"
     },
-    "ko_KR": {
-      "pattern": "모두 수신"
+    "id_ID": {
+      "pattern": "Toko Kredit"
     },
-    "es_ES": {
-      "pattern": "Recibe todo"
+    "it_IT": {
+      "pattern": "Negozio Crediti"
+    },
+    "ru_RU": {
+      "pattern": "Магазин кредитов"
+    },
+    "th_TH": {
+      "pattern": "ร้าน​เครดิต"
+    },
+    "vi_VN": {
+      "pattern": "CH Tín Dụng"
     }
   },
   "k_3fef35d6": {
@@ -187,76 +139,40 @@
       "pattern": "全部領取"
     },
     "en_US": {
-      "pattern": "Collect them all"
+      "pattern": "Claim All"
     },
     "ja_JP": {
-      "pattern": "全部集めてね"
+      "pattern": "一括受取"
     },
     "ko_KR": {
-      "pattern": "모두 모아보세요"
+      "pattern": "모두 획득"
     },
     "es_ES": {
-      "pattern": "Colecciónalos todos"
-    }
-  },
-  "k_a4cd21cc": {
-    "zh_CN": {
-      "pattern": "再次"
+      "pattern": "Reclamar todo"
     },
-    "zh_TW": {
-      "pattern": "再次"
+    "pt_BR": {
+      "pattern": "Resgatar Tudo"
     },
-    "en_US": {
-      "pattern": "again"
+    "de_DE": {
+      "pattern": "Alle abholen"
     },
-    "ja_JP": {
-      "pattern": "また"
+    "fr_FR": {
+      "pattern": "Tout récupérer"
     },
-    "ko_KR": {
-      "pattern": "다시"
+    "id_ID": {
+      "pattern": "Ambil Semua"
     },
-    "es_ES": {
-      "pattern": "de nuevo"
-    }
-  },
-  "k_7d394484_1": {
-    "zh_CN": {
-      "pattern": "制作"
+    "it_IT": {
+      "pattern": "Riscatta tutto"
     },
-    "zh_TW": {
-      "pattern": "製作"
+    "ru_RU": {
+      "pattern": "Забрать все"
     },
-    "en_US": {
-      "pattern": "make"
+    "th_TH": {
+      "pattern": "รับ​ทั้งหมด"
     },
-    "ja_JP": {
-      "pattern": "作る"
-    },
-    "ko_KR": {
-      "pattern": "만들다"
-    },
-    "es_ES": {
-      "pattern": "hacer"
-    }
-  },
-  "k_e1c08f6a": {
-    "zh_CN": {
-      "pattern": "简易"
-    },
-    "zh_TW": {
-      "pattern": "簡易"
-    },
-    "en_US": {
-      "pattern": "simple"
-    },
-    "ja_JP": {
-      "pattern": "単純"
-    },
-    "ko_KR": {
-      "pattern": "단순한"
-    },
-    "es_ES": {
-      "pattern": "simple"
+    "vi_VN": {
+      "pattern": "Nhận Tất Cả"
     }
   },
   "k_b693e51a": {
@@ -267,16 +183,40 @@
       "pattern": "收取信用"
     },
     "en_US": {
-      "pattern": "collect credit"
+      "pattern": "Collect Credits"
     },
     "ja_JP": {
-      "pattern": "クレジットを集める"
+      "pattern": "FP受取"
     },
     "ko_KR": {
-      "pattern": "신용을 모으다"
+      "pattern": "크레딧 받기"
     },
     "es_ES": {
-      "pattern": "cobrar crédito"
+      "pattern": "Recoger créditos"
+    },
+    "pt_BR": {
+      "pattern": "Coletar Créditos"
+    },
+    "de_DE": {
+      "pattern": "Credits sammeln"
+    },
+    "fr_FR": {
+      "pattern": "Récupérer des crédits"
+    },
+    "id_ID": {
+      "pattern": "Ambil Kredit"
+    },
+    "it_IT": {
+      "pattern": "Raccogli crediti"
+    },
+    "ru_RU": {
+      "pattern": "Получите кредиты"
+    },
+    "th_TH": {
+      "pattern": "เก็บ​เครดิต"
+    },
+    "vi_VN": {
+      "pattern": "Thu Thập Tín Dụng"
     }
   },
   "k_f646bcd5": {
@@ -287,16 +227,40 @@
       "pattern": "無待領取信用"
     },
     "en_US": {
-      "pattern": "No credit to be claimed"
+      "pattern": "No credits to claim"
     },
     "ja_JP": {
-      "pattern": "クレジットを請求する必要はありません"
+      "pattern": "FP受取済"
     },
     "ko_KR": {
-      "pattern": "청구할 크레딧 없음"
+      "pattern": "수령할 수 있는 크레딧 없음"
     },
     "es_ES": {
-      "pattern": "No hay crédito para reclamar"
+      "pattern": "No hay créditos para reclamar"
+    },
+    "pt_BR": {
+      "pattern": "Nenhum crédito para resgatar"
+    },
+    "de_DE": {
+      "pattern": "Keine abholbaren Credits"
+    },
+    "fr_FR": {
+      "pattern": "Aucun crédit à récupérer"
+    },
+    "id_ID": {
+      "pattern": "Tidak ada kredit yang bisa diambil"
+    },
+    "it_IT": {
+      "pattern": "Nessun credito da riscattare."
+    },
+    "ru_RU": {
+      "pattern": "Нет доступных кредитов"
+    },
+    "th_TH": {
+      "pattern": "ไม่มี​เครดิต​ให้​รับ"
+    },
+    "vi_VN": {
+      "pattern": "Không có điểm tín dụng để nhận"
     }
   },
   "k_573c7c18": {
@@ -307,16 +271,40 @@
       "pattern": "貨物裝箱"
     },
     "en_US": {
-      "pattern": "Cargo packing"
+      "pattern": "Pack Goods"
     },
     "ja_JP": {
-      "pattern": "貨物の梱包"
+      "pattern": "パッキング"
     },
     "ko_KR": {
       "pattern": "화물 포장"
     },
     "es_ES": {
-      "pattern": "Embalaje de carga"
+      "pattern": "Empacar mercancía"
+    },
+    "pt_BR": {
+      "pattern": "Embalar Mercadorias"
+    },
+    "de_DE": {
+      "pattern": "Waren packen"
+    },
+    "fr_FR": {
+      "pattern": "Emballer les marchandises"
+    },
+    "id_ID": {
+      "pattern": "Kemas Barang"
+    },
+    "it_IT": {
+      "pattern": "Confeziona articoli"
+    },
+    "ru_RU": {
+      "pattern": "Упаковка товаров"
+    },
+    "th_TH": {
+      "pattern": "บรรจุภัณฑ์​สินค้า"
+    },
+    "vi_VN": {
+      "pattern": "Lô Hàng Hóa"
     }
   },
   "k_8f2058a8": {
@@ -327,36 +315,40 @@
       "pattern": "查看報價"
     },
     "en_US": {
-      "pattern": "View quote"
+      "pattern": "Check Bid"
     },
     "ja_JP": {
-      "pattern": "見積書を見る"
+      "pattern": "希望価格確認"
     },
     "ko_KR": {
-      "pattern": "견적 보기"
+      "pattern": "입찰 보기"
     },
     "es_ES": {
-      "pattern": "Ver cotización"
-    }
-  },
-  "k_04afbdcd": {
-    "zh_CN": {
-      "pattern": "制造"
+      "pattern": "Ver oferta"
     },
-    "zh_TW": {
-      "pattern": "製造"
+    "pt_BR": {
+      "pattern": "Verificar Lance"
     },
-    "en_US": {
-      "pattern": "manufacture"
+    "de_DE": {
+      "pattern": "Gebot überprüfen"
     },
-    "ja_JP": {
-      "pattern": "製造"
+    "fr_FR": {
+      "pattern": "Consulter l'offre"
     },
-    "ko_KR": {
-      "pattern": "제조"
+    "id_ID": {
+      "pattern": "Periksa Tawaran"
     },
-    "es_ES": {
-      "pattern": "fabricar"
+    "it_IT": {
+      "pattern": "Controlla offerta"
+    },
+    "ru_RU": {
+      "pattern": "Проверка ставки"
+    },
+    "th_TH": {
+      "pattern": "ตรวจสอบ​การ​เสนอ​ราคา"
+    },
+    "vi_VN": {
+      "pattern": "Xem Trả Giá"
     }
   },
   "k_23926d61": {
@@ -367,36 +359,40 @@
       "pattern": "前往"
     },
     "en_US": {
-      "pattern": "Go to"
+      "pattern": "Go"
     },
     "ja_JP": {
-      "pattern": "に行く"
+      "pattern": "移動"
     },
     "ko_KR": {
-      "pattern": "이동"
+      "pattern": "바로가기"
     },
     "es_ES": {
-      "pattern": "Ir a"
-    }
-  },
-  "k_1cdef26c": {
-    "zh_CN": {
-      "pattern": "助力"
+      "pattern": "Ir"
     },
-    "zh_TW": {
-      "pattern": "助力"
+    "pt_BR": {
+      "pattern": "Ir"
     },
-    "en_US": {
-      "pattern": "Help"
+    "de_DE": {
+      "pattern": "Los"
     },
-    "ja_JP": {
-      "pattern": "ヘルプ"
+    "fr_FR": {
+      "pattern": "Y aller"
     },
-    "ko_KR": {
-      "pattern": "돕다"
+    "id_ID": {
+      "pattern": "Buka"
     },
-    "es_ES": {
-      "pattern": "Ayuda"
+    "it_IT": {
+      "pattern": "Vai"
+    },
+    "ru_RU": {
+      "pattern": "Перейти"
+    },
+    "th_TH": {
+      "pattern": "ไป"
+    },
+    "vi_VN": {
+      "pattern": "Đến"
     }
   },
   "k_4d0b4688": {
@@ -417,6 +413,30 @@
     },
     "es_ES": {
       "pattern": "Cancelar"
+    },
+    "pt_BR": {
+      "pattern": "Cancelar"
+    },
+    "de_DE": {
+      "pattern": "Abbrechen"
+    },
+    "fr_FR": {
+      "pattern": "Annuler"
+    },
+    "id_ID": {
+      "pattern": "Batalkan"
+    },
+    "it_IT": {
+      "pattern": "Annulla"
+    },
+    "ru_RU": {
+      "pattern": "Отмена"
+    },
+    "th_TH": {
+      "pattern": "ยกเลิก"
+    },
+    "vi_VN": {
+      "pattern": "Hủy"
     }
   },
   "k_cdb1d49b": {
@@ -439,26 +459,6 @@
       "pattern": "Poder"
     }
   },
-  "k_31cceca8": {
-    "zh_CN": {
-      "pattern": "培养"
-    },
-    "zh_TW": {
-      "pattern": "培養"
-    },
-    "en_US": {
-      "pattern": "nourish"
-    },
-    "ja_JP": {
-      "pattern": "栄養を与える"
-    },
-    "ko_KR": {
-      "pattern": "키우다"
-    },
-    "es_ES": {
-      "pattern": "nutrir"
-    }
-  },
   "k_e84c3ae9": {
     "zh_CN": {
       "pattern": "好友"
@@ -467,56 +467,40 @@
       "pattern": "好友"
     },
     "en_US": {
-      "pattern": "friends"
+      "pattern": "Friends"
     },
     "ja_JP": {
-      "pattern": "友達"
+      "pattern": "フレンド"
     },
     "ko_KR": {
       "pattern": "친구"
     },
     "es_ES": {
-      "pattern": "amigos"
-    }
-  },
-  "k_0503d6d6": {
-    "zh_CN": {
-      "pattern": "开展交流"
+      "pattern": "Amigos"
     },
-    "zh_TW": {
-      "pattern": "開展交流"
+    "pt_BR": {
+      "pattern": "Amigos"
     },
-    "en_US": {
-      "pattern": "Communicate"
+    "de_DE": {
+      "pattern": "Freunde"
     },
-    "ja_JP": {
-      "pattern": "通信する"
+    "fr_FR": {
+      "pattern": "Amis"
     },
-    "ko_KR": {
-      "pattern": "의사소통하다"
+    "id_ID": {
+      "pattern": "Teman"
     },
-    "es_ES": {
-      "pattern": "Comunicar"
-    }
-  },
-  "k_449497e5": {
-    "zh_CN": {
-      "pattern": "情报交流"
+    "it_IT": {
+      "pattern": "Amici"
     },
-    "zh_TW": {
-      "pattern": "情報交流"
+    "ru_RU": {
+      "pattern": "Друзья"
     },
-    "en_US": {
-      "pattern": "information exchange"
+    "th_TH": {
+      "pattern": "เพื่อน"
     },
-    "ja_JP": {
-      "pattern": "情報交換"
-    },
-    "ko_KR": {
-      "pattern": "정보 교환"
-    },
-    "es_ES": {
-      "pattern": "intercambio de información"
+    "vi_VN": {
+      "pattern": "Bạn Bè"
     }
   },
   "k_41a9fd98": {
@@ -527,36 +511,40 @@
       "pattern": "我轉交的委託"
     },
     "en_US": {
-      "pattern": "The commission I forwarded"
+      "pattern": "Jobs I Transferred"
     },
     "ja_JP": {
-      "pattern": "私が転送したコミッション"
+      "pattern": "外部委託"
     },
     "ko_KR": {
-      "pattern": "내가 전달한 커미션"
+      "pattern": "내가 위탁한 의뢰"
     },
     "es_ES": {
-      "pattern": "La comisión que envié"
-    }
-  },
-  "k_de7b4c9e": {
-    "zh_CN": {
-      "pattern": "接收"
+      "pattern": "Trabajos que transferí"
     },
-    "zh_TW": {
-      "pattern": "接收"
+    "pt_BR": {
+      "pattern": "Trabalhos que Eu Transferi"
     },
-    "en_US": {
-      "pattern": "take over"
+    "de_DE": {
+      "pattern": "Von mir übertragene Aufträge"
     },
-    "ja_JP": {
-      "pattern": "引き継ぐ"
+    "fr_FR": {
+      "pattern": "Tâches transférées"
     },
-    "ko_KR": {
-      "pattern": "인수하다"
+    "id_ID": {
+      "pattern": "Tugas yang Kutransfer"
     },
-    "es_ES": {
-      "pattern": "tomar el control"
+    "it_IT": {
+      "pattern": "Lavori trasferiti"
+    },
+    "ru_RU": {
+      "pattern": "Переданные мной поручения"
+    },
+    "th_TH": {
+      "pattern": "งาน​ที่​ฉัน​ได้​ถ่ายโอน"
+    },
+    "vi_VN": {
+      "pattern": "Công Việc Tôi Đã Giao"
     }
   },
   "k_ffb5655a": {
@@ -567,36 +555,40 @@
       "pattern": "收取"
     },
     "en_US": {
-      "pattern": "charge"
+      "pattern": "Take"
     },
     "ja_JP": {
-      "pattern": "充電"
+      "pattern": "受取"
     },
     "ko_KR": {
-      "pattern": "요금"
+      "pattern": "받기"
     },
     "es_ES": {
-      "pattern": "cargar"
-    }
-  },
-  "k_3297422a": {
-    "zh_CN": {
-      "pattern": "收集"
+      "pattern": "Tomar"
     },
-    "zh_TW": {
-      "pattern": "收集"
+    "pt_BR": {
+      "pattern": "Pegar"
     },
-    "en_US": {
-      "pattern": "collect"
+    "de_DE": {
+      "pattern": "Nehmen"
     },
-    "ja_JP": {
-      "pattern": "集める"
+    "fr_FR": {
+      "pattern": "Prendre"
     },
-    "ko_KR": {
-      "pattern": "모으다"
+    "id_ID": {
+      "pattern": "Ambil"
     },
-    "es_ES": {
-      "pattern": "recolectar"
+    "it_IT": {
+      "pattern": "Prendi"
+    },
+    "ru_RU": {
+      "pattern": "Взять"
+    },
+    "th_TH": {
+      "pattern": "เก็บ"
+    },
+    "vi_VN": {
+      "pattern": "Lấy"
     }
   },
   "k_8d0e83fc": {
@@ -607,16 +599,40 @@
       "pattern": "日常"
     },
     "en_US": {
-      "pattern": "daily"
+      "pattern": "Daily"
     },
     "ja_JP": {
-      "pattern": "毎日"
+      "pattern": "日常"
     },
     "ko_KR": {
-      "pattern": "일일"
+      "pattern": "일상"
     },
     "es_ES": {
-      "pattern": "a diario"
+      "pattern": "Diario"
+    },
+    "pt_BR": {
+      "pattern": "Diária"
+    },
+    "de_DE": {
+      "pattern": "Täglich"
+    },
+    "fr_FR": {
+      "pattern": "Quotidien"
+    },
+    "id_ID": {
+      "pattern": "Harian"
+    },
+    "it_IT": {
+      "pattern": "Generici"
+    },
+    "ru_RU": {
+      "pattern": "Ежедн."
+    },
+    "th_TH": {
+      "pattern": "รายวัน"
+    },
+    "vi_VN": {
+      "pattern": "Hàng ngày"
     }
   },
   "k_1c5ad36e": {
@@ -647,16 +663,40 @@
       "pattern": "暫存區"
     },
     "en_US": {
-      "pattern": "Staging area"
+      "pattern": "Cache"
     },
     "ja_JP": {
-      "pattern": "ステージングエリア"
+      "pattern": "一時保管所"
     },
     "ko_KR": {
-      "pattern": "대기 장소"
+      "pattern": "임시 보관소"
     },
     "es_ES": {
-      "pattern": "Área de preparación"
+      "pattern": "Almacenaje"
+    },
+    "pt_BR": {
+      "pattern": "Cache"
+    },
+    "de_DE": {
+      "pattern": "Speicher"
+    },
+    "fr_FR": {
+      "pattern": "Cache"
+    },
+    "id_ID": {
+      "pattern": "Cache"
+    },
+    "it_IT": {
+      "pattern": "Riserva"
+    },
+    "ru_RU": {
+      "pattern": "Буфер"
+    },
+    "th_TH": {
+      "pattern": "ที่เก็บ​ชั่วคราว"
+    },
+    "vi_VN": {
+      "pattern": "Kho Lưu Tạm"
     }
   },
   "k_298d3284": {
@@ -667,16 +707,40 @@
       "pattern": "本地區倉儲節點"
     },
     "en_US": {
-      "pattern": "Local storage node"
+      "pattern": "Local Depot Node"
     },
     "ja_JP": {
-      "pattern": "ローカルストレージノード"
+      "pattern": "地域保管ボックス"
     },
     "ko_KR": {
-      "pattern": "로컬 스토리지 노드"
+      "pattern": "현재 지역 저장고 노드"
     },
     "es_ES": {
-      "pattern": "Nodo de almacenamiento local"
+      "pattern": "Nodo de depósito local"
+    },
+    "pt_BR": {
+      "pattern": "Nó de Depósito Local"
+    },
+    "de_DE": {
+      "pattern": "Lokaler Depotknoten"
+    },
+    "fr_FR": {
+      "pattern": "Nœud de dépôt local"
+    },
+    "id_ID": {
+      "pattern": "Nodus Depot Lokal"
+    },
+    "it_IT": {
+      "pattern": "Nodo logistico locale"
+    },
+    "ru_RU": {
+      "pattern": "Местный узел склада"
+    },
+    "th_TH": {
+      "pattern": "โหนด​คลังสินค้า​ใน​เขต"
+    },
+    "vi_VN": {
+      "pattern": "Nút Kho Nội Bộ"
     }
   },
   "k_25d2b666": {
@@ -707,16 +771,40 @@
       "pattern": "每週事務"
     },
     "en_US": {
-      "pattern": "weekly affairs"
+      "pattern": "Weekly Routine"
     },
     "ja_JP": {
-      "pattern": "毎週の事"
+      "pattern": "ウィークリークエスト"
     },
     "ko_KR": {
       "pattern": "주간 업무"
     },
     "es_ES": {
-      "pattern": "asuntos semanales"
+      "pattern": "Rutina semanal"
+    },
+    "pt_BR": {
+      "pattern": "Rotina Semanal"
+    },
+    "de_DE": {
+      "pattern": "Wöchentliche Routine"
+    },
+    "fr_FR": {
+      "pattern": "Routine hebdomadaire"
+    },
+    "id_ID": {
+      "pattern": "Rutinitas Mingguan"
+    },
+    "it_IT": {
+      "pattern": "Routine settimanale"
+    },
+    "ru_RU": {
+      "pattern": "Распорядок недели"
+    },
+    "th_TH": {
+      "pattern": "กิจวัตร​รายสัปดาห์"
+    },
+    "vi_VN": {
+      "pattern": "Lịch Tuần"
     }
   },
   "k_557911d7": {
@@ -757,26 +845,30 @@
     },
     "es_ES": {
       "pattern": "suministro de cordura|preparación de crisis"
-    }
-  },
-  "k_3e790a94": {
-    "zh_CN": {
-      "pattern": "生产助力"
     },
-    "zh_TW": {
-      "pattern": "生產助力"
+    "pt_BR": {
+      "pattern": "Suprimento de Sanidade|Preparação de Contingência"
     },
-    "en_US": {
-      "pattern": "Production assistance"
+    "de_DE": {
+      "pattern": "Verstandsversorgung|Krisenbereitschaft"
     },
-    "ja_JP": {
-      "pattern": "制作協力"
+    "fr_FR": {
+      "pattern": "Approvisionnement en lucidité|Parer à toute éventualité"
     },
-    "ko_KR": {
-      "pattern": "생산 지원"
+    "id_ID": {
+      "pattern": "Pasokan Sanity|Kesiagaan Kontingensi"
     },
-    "es_ES": {
-      "pattern": "Asistencia de producción"
+    "it_IT": {
+      "pattern": "Fornitura di Lucidità|Reattività alle emergenze"
+    },
+    "ru_RU": {
+      "pattern": "Поставка рассудка|Чрезвычайная подготовка"
+    },
+    "th_TH": {
+      "pattern": "เสบียง​ค่า​สติ|ความพร้อม​ฉุกเฉิน"
+    },
+    "vi_VN": {
+      "pattern": "Tiếp Tế Tinh Chất Tỉnh Táo|Sẵn Sàng Ứng Biến"
     }
   },
   "k_401d58fa": {
@@ -784,10 +876,10 @@
       "pattern": "的线索"
     },
     "zh_TW": {
-      "pattern": "的線索"
+      "pattern": "線索"
     },
     "en_US": {
-      "pattern": "clues"
+      "pattern": "Clues"
     },
     "ja_JP": {
       "pattern": "手がかり"
@@ -796,67 +888,31 @@
       "pattern": "단서"
     },
     "es_ES": {
-      "pattern": "pistas"
-    }
-  },
-  "k_3deed650": {
-    "zh_CN": {
-      "pattern": "设施"
+      "pattern": "Pistas"
     },
-    "zh_TW": {
-      "pattern": "設施"
+    "pt_BR": {
+      "pattern": "Pistas"
     },
-    "en_US": {
-      "pattern": "facility"
+    "de_DE": {
+      "pattern": "Hinweise"
     },
-    "ja_JP": {
-      "pattern": "施設"
+    "fr_FR": {
+      "pattern": "Indices"
     },
-    "ko_KR": {
-      "pattern": "시설"
+    "id_ID": {
+      "pattern": "Petunjuk"
     },
-    "es_ES": {
-      "pattern": "instalación"
-    }
-  },
-  "k_5c42c048": {
-    "zh_CN": {
-      "pattern": "等级"
+    "it_IT": {
+      "pattern": "Indizi"
     },
-    "zh_TW": {
-      "pattern": "等級"
+    "ru_RU": {
+      "pattern": "Зацепки"
     },
-    "en_US": {
-      "pattern": "grade"
+    "th_TH": {
+      "pattern": "เบาะแส"
     },
-    "ja_JP": {
-      "pattern": "学年"
-    },
-    "ko_KR": {
-      "pattern": "등급"
-    },
-    "es_ES": {
-      "pattern": "calificación"
-    }
-  },
-  "k_b56d9ac6": {
-    "zh_CN": {
-      "pattern": "确认"
-    },
-    "zh_TW": {
-      "pattern": "確定"
-    },
-    "en_US": {
-      "pattern": "confirm"
-    },
-    "ja_JP": {
-      "pattern": "確認する"
-    },
-    "ko_KR": {
-      "pattern": "확인하다"
-    },
-    "es_ES": {
-      "pattern": "confirmar"
+    "vi_VN": {
+      "pattern": "Manh Mối"
     }
   },
   "k_1faf3321": {
@@ -867,16 +923,40 @@
       "pattern": "裝備"
     },
     "en_US": {
-      "pattern": "equipment"
+      "pattern": "Gear"
     },
     "ja_JP": {
-      "pattern": "装置"
+      "pattern": "装備"
     },
     "ko_KR": {
       "pattern": "장비"
     },
     "es_ES": {
-      "pattern": "equipo"
+      "pattern": "Equipamiento"
+    },
+    "pt_BR": {
+      "pattern": "Equipamento"
+    },
+    "de_DE": {
+      "pattern": "Ausrüstung"
+    },
+    "fr_FR": {
+      "pattern": "Équipement"
+    },
+    "id_ID": {
+      "pattern": "Gear"
+    },
+    "it_IT": {
+      "pattern": "Equipaggiamento"
+    },
+    "ru_RU": {
+      "pattern": "Снаряжение"
+    },
+    "th_TH": {
+      "pattern": "อุปกรณ์"
+    },
+    "vi_VN": {
+      "pattern": "Trang Bị"
     }
   },
   "k_bb6c696b": {
@@ -899,46 +979,6 @@
       "pattern": "bienes"
     }
   },
-  "k_1dd73947": {
-    "zh_CN": {
-      "pattern": "转交运送委托"
-    },
-    "zh_TW": {
-      "pattern": "轉交運送委託"
-    },
-    "en_US": {
-      "pattern": "Transfer shipping order"
-    },
-    "ja_JP": {
-      "pattern": "配送注文を転送する"
-    },
-    "ko_KR": {
-      "pattern": "배송주문 이전"
-    },
-    "es_ES": {
-      "pattern": "Transferir orden de envío"
-    }
-  },
-  "k_e39054a0": {
-    "zh_CN": {
-      "pattern": "运转"
-    },
-    "zh_TW": {
-      "pattern": "運轉"
-    },
-    "en_US": {
-      "pattern": "run"
-    },
-    "ja_JP": {
-      "pattern": "走る"
-    },
-    "ko_KR": {
-      "pattern": "달리다"
-    },
-    "es_ES": {
-      "pattern": "correr"
-    }
-  },
   "k_70b20820": {
     "zh_CN": {
       "pattern": "选择"
@@ -947,16 +987,40 @@
       "pattern": "選擇"
     },
     "en_US": {
-      "pattern": "choose"
+      "pattern": "Select"
     },
     "ja_JP": {
-      "pattern": "選ぶ"
+      "pattern": "選択"
     },
     "ko_KR": {
-      "pattern": "선택하다"
+      "pattern": "선택"
     },
     "es_ES": {
-      "pattern": "elegir"
+      "pattern": "Seleccionar"
+    },
+    "pt_BR": {
+      "pattern": "Selecionar"
+    },
+    "de_DE": {
+      "pattern": "Auswählen"
+    },
+    "fr_FR": {
+      "pattern": "Sélectionner"
+    },
+    "id_ID": {
+      "pattern": "Pilih"
+    },
+    "it_IT": {
+      "pattern": "Seleziona"
+    },
+    "ru_RU": {
+      "pattern": "Выбрать"
+    },
+    "th_TH": {
+      "pattern": "เลือก"
+    },
+    "vi_VN": {
+      "pattern": "Chọn"
     }
   },
   "k_a730d877": {
@@ -987,16 +1051,40 @@
       "pattern": "通行證任務"
     },
     "en_US": {
-      "pattern": "Pass mission"
+      "pattern": "Pass Missions"
     },
     "ja_JP": {
-      "pattern": "パスミッション"
+      "pattern": "通行証クエスト"
     },
     "ko_KR": {
-      "pattern": "미션 통과"
+      "pattern": "통행증 임무"
     },
     "es_ES": {
-      "pattern": "Pase la misión"
+      "pattern": "Misiones del Pase"
+    },
+    "pt_BR": {
+      "pattern": "Missões do Passe"
+    },
+    "de_DE": {
+      "pattern": "Passmissionen"
+    },
+    "fr_FR": {
+      "pattern": "Missions de Pass"
+    },
+    "id_ID": {
+      "pattern": "Misi Tiket"
+    },
+    "it_IT": {
+      "pattern": "Missioni Pass"
+    },
+    "ru_RU": {
+      "pattern": "Миссии пропуска"
+    },
+    "th_TH": {
+      "pattern": "ภารกิจ​บัตร​ผ่าน"
+    },
+    "vi_VN": {
+      "pattern": "Nhiệm Vụ Hoàn Thành"
     }
   },
   "k_727d1bec": {
@@ -1007,16 +1095,40 @@
       "pattern": "通行證獎勵"
     },
     "en_US": {
-      "pattern": "Pass rewards"
+      "pattern": "Pass Rewards"
     },
     "ja_JP": {
-      "pattern": "パス報酬"
+      "pattern": "通行証報酬"
     },
     "ko_KR": {
-      "pattern": "패스 보상"
+      "pattern": "통행증 보상"
     },
     "es_ES": {
-      "pattern": "Pase recompensas"
+      "pattern": "Recompensas del Pase"
+    },
+    "pt_BR": {
+      "pattern": "Recompensas do Passe"
+    },
+    "de_DE": {
+      "pattern": "Passbelohnungen"
+    },
+    "fr_FR": {
+      "pattern": "Récompenses de Pass"
+    },
+    "id_ID": {
+      "pattern": "Imbalan Tiket Akses"
+    },
+    "it_IT": {
+      "pattern": "Ricompense Pass"
+    },
+    "ru_RU": {
+      "pattern": "Награды пропуска"
+    },
+    "th_TH": {
+      "pattern": "รางวัล​บัตร​ผ่าน"
+    },
+    "vi_VN": {
+      "pattern": "Phần Thưởng Hoàn Thành"
     }
   },
   "k_3ecdd4bb": {
@@ -1047,136 +1159,48 @@
       "pattern": "領取"
     },
     "en_US": {
-      "pattern": "receive"
+      "pattern": "Claim"
     },
     "ja_JP": {
-      "pattern": "受け取る"
+      "pattern": "受取"
     },
     "ko_KR": {
-      "pattern": "받다"
+      "pattern": "획득"
     },
     "es_ES": {
-      "pattern": "recibir"
+      "pattern": "Reclamar"
+    },
+    "pt_BR": {
+      "pattern": "Resgatar"
+    },
+    "de_DE": {
+      "pattern": "Abholen"
+    },
+    "fr_FR": {
+      "pattern": "Récupérer"
+    },
+    "id_ID": {
+      "pattern": "Ambil"
+    },
+    "it_IT": {
+      "pattern": "Riscatta"
+    },
+    "ru_RU": {
+      "pattern": "Забрать"
+    },
+    "th_TH": {
+      "pattern": "รับ"
+    },
+    "vi_VN": {
+      "pattern": "Nhận"
     }
   },
-  "k_a72a252f": {
+  "k_ed7e11a1": {
     "zh_CN": {
-      "string": "仓储节点"
+      "pattern": "丰碑"
     },
     "zh_TW": {
-      "string": "倉儲節點"
-    },
-    "en_US": {
-      "string": "Warehousing node"
-    },
-    "ja_JP": {
-      "string": "倉庫ノード"
-    },
-    "ko_KR": {
-      "string": "창고 노드"
-    },
-    "es_ES": {
-      "string": "Nodo de almacenamiento"
-    }
-  },
-  "k_9f929560": {
-    "zh_CN": {
-      "string": "据点管理"
-    },
-    "zh_TW": {
-      "string": "據點管理"
-    },
-    "en_US": {
-      "string": "Site management"
-    },
-    "ja_JP": {
-      "string": "サイト管理"
-    },
-    "ko_KR": {
-      "string": "사이트 관리"
-    },
-    "es_ES": {
-      "string": "Gestión del sitio"
-    }
-  },
-  "k_next_step": {
-    "zh_CN": {
-      "string": "下一步"
-    },
-    "zh_TW": {
-      "string": "下一步"
-    },
-    "en_US": {
-      "string": "Next"
-    },
-    "ja_JP": {
-      "string": "次へ"
-    },
-    "ko_KR": {
-      "string": "다음"
-    },
-    "es_ES": {
-      "string": "Siguiente"
-    }
-  },
-  "k_fill_to_max": {
-    "zh_CN": {
-      "string": "填充至满"
-    },
-    "zh_TW": {
-      "string": "填充到滿"
-    },
-    "en_US": {
-      "string": "Fill to max"
-    },
-    "ja_JP": {
-      "string": "最大まで埋める"
-    },
-    "ko_KR": {
-      "string": "최대까지 채우기"
-    },
-    "es_ES": {
-      "string": "Llenar al máximo"
-    }
-  },
-  "k_start_shipping": {
-    "zh_CN": {
-      "string": "开始运送"
-    },
-    "zh_TW": {
-      "string": "開始運送"
-    },
-    "en_US": {
-      "string": "Start shipping"
-    },
-    "ja_JP": {
-      "string": "配送開始"
-    },
-    "ko_KR": {
-      "string": "배송 시작"
-    },
-    "es_ES": {
-      "string": "Iniciar envío"
-    }
-  },
-  "k_get_dispatch_ticket": {
-    "zh_CN": {
-      "string": "获得调度券"
-    },
-    "zh_TW": {
-      "string": "獲得調度券"
-    },
-    "en_US": {
-      "string": "Get dispatch ticket"
-    },
-    "ja_JP": {
-      "string": "配達券を獲得"
-    },
-    "ko_KR": {
-      "string": "배송권 획득"
-    },
-    "es_ES": {
-      "string": "Obtener cupón de despacho"
+      "pattern": "豐碑"
     }
   },
   "k_view_quote": {
@@ -1187,16 +1211,56 @@
       "string": "查看報價"
     },
     "en_US": {
-      "string": "View quote"
+      "string": "Check Bid"
     },
     "ja_JP": {
-      "string": "見積書を見る"
+      "string": "希望価格確認"
     },
     "ko_KR": {
-      "string": "견적 보기"
+      "string": "입찰 보기"
     },
     "es_ES": {
-      "string": "Ver cotización"
+      "string": "Ver oferta"
+    },
+    "pt_BR": {
+      "string": "Verificar Lance"
+    },
+    "de_DE": {
+      "string": "Gebot überprüfen"
+    },
+    "fr_FR": {
+      "string": "Consulter l'offre"
+    },
+    "id_ID": {
+      "string": "Periksa Tawaran"
+    },
+    "it_IT": {
+      "string": "Controlla offerta"
+    },
+    "ru_RU": {
+      "string": "Проверка ставки"
+    },
+    "th_TH": {
+      "string": "ตรวจสอบ​การ​เสนอ​ราคา"
+    },
+    "vi_VN": {
+      "string": "Xem Trả Giá"
+    }
+  },
+  "k_2da75f4f": {
+    "zh_CN": {
+      "pattern": "影拓|活动期间|普通模式"
+    },
+    "zh_TW": {
+      "pattern": "影拓|活動期間|普通模式"
+    }
+  },
+  "k_ebbfb983": {
+    "zh_CN": {
+      "pattern": "苦难"
+    },
+    "zh_TW": {
+      "pattern": "苦難"
     }
   }
 }

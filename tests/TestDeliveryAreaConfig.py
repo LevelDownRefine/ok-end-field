@@ -1,86 +1,107 @@
-# -*- coding: utf-8 -*-
 import unittest
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
+from src.core.base_mixin.game_flow_mixin import GameFlowMixin
 from src.data.delivery_area import DELIVERY_AREA_CONFIG
-from src.data import delivery_area_service
+from src.data.delivery_area_service import (
+    get_delivery_location_coordinate,
+    get_delivery_locations,
+    get_delivery_target_coordinate,
+    get_delivery_targets,
+)
 from src.tasks.onetime.DeliveryTask import DeliveryTask
 
 
 class TestDeliveryAreaConfig(unittest.TestCase):
-    def test_get_transfer_search_area_returns_preset_config(self):
+    @patch("src.core.base_mixin.game_flow_mixin.get_world_map_text", return_value="武陵")
+    @patch("src.core.base_mixin.game_flow_mixin.get_world_map_matcher", side_effect=lambda lang, area: area)
+    def test_region_switch_retries_open_menu_and_confirms_current_area(self, _matcher, _text):
+        task = Mock()
+        task.box_of_screen.side_effect = ["current", "menu"]
+        valley = Mock(name="valley")
+        valley.name = "四号谷地"
+        wuling = Mock(name="wuling")
+        wuling.name = "武陵"
+        task.wait_ocr.side_effect = [[valley], [valley], [valley], [wuling]]
+        task.wait_click_ocr.side_effect = [None, [wuling], [wuling]]
+        task.ocr.return_value = []
+        task.wait_until.side_effect = lambda condition, **kwargs: next((True for _ in range(4) if condition()), None)
+        self.assertTrue(GameFlowMixin.switch_to_area_delivery_list(task, "武陵"))
+        task.click.assert_called_once_with(valley, after_sleep=5)
+        self.assertEqual(task.wait_click_ocr.call_count, 3)
+
+    @patch("src.core.base_mixin.game_flow_mixin.get_world_map_text", return_value="武陵")
+    @patch("src.core.base_mixin.game_flow_mixin.get_world_map_matcher", side_effect=lambda lang, area: area)
+    def test_region_switch_keeps_open_menu_when_target_ocr_misses(self, _matcher, _text):
+        task = Mock()
+        valley = Mock()
+        valley.name = "四号谷地"
+        task.wait_ocr.return_value = [valley]
+        task.wait_click_ocr.return_value = None
+        task.ocr.return_value = [valley]
+        task.wait_until.side_effect = lambda condition, **kwargs: condition()
+        self.assertFalse(GameFlowMixin.switch_to_area_delivery_list(task, "武陵"))
+        task.click.assert_not_called()
+
+    @patch("src.core.base_mixin.game_flow_mixin.get_world_map_text", return_value="武陵")
+    @patch("src.core.base_mixin.game_flow_mixin.get_world_map_matcher", side_effect=lambda lang, area: area)
+    def test_region_switch_times_out_without_clicking_when_current_area_missing(self, _matcher, _text):
+        task = Mock()
+        task.wait_ocr.return_value = []
+        task.wait_until.side_effect = lambda condition, **kwargs: condition()
+        self.assertFalse(GameFlowMixin.switch_to_area_delivery_list(task, "武陵"))
+        task.click.assert_not_called()
+
+    def test_delivery_location_records_preserve_names_and_coordinates(self):
+        self.assertEqual(get_delivery_locations("武陵"), ["武陵城", "试验园区"])
+        self.assertIsNotNone(get_delivery_location_coordinate("武陵", "武陵城"))
+
+    def test_delivery_location_coordinate_reads_manual_xyz(self):
+        location_config = {
+            "delivery_locations": [
+                {
+                    "name": "武陵城",
+                    "coordinate": {"x": 1.5, "y": 27, "z": -38.25},
+                }
+            ],
+            "delivery_targets_by_location": {},
+        }
+
+        with patch.dict(DELIVERY_AREA_CONFIG, {"武陵": location_config}):
+            self.assertEqual(
+                get_delivery_location_coordinate("武陵", "武陵城"),
+                (1.5, 27.0, -38.25),
+            )
+
+    def test_delivery_target_records_preserve_names_and_empty_coordinates(self):
         self.assertEqual(
-            delivery_area_service.get_transfer_search_area("武陵城", "武陵"),
-            {"preset": "top"},
+            get_delivery_targets("武陵"),
+            ["常沄", "资源", "彦宁", "齐纶", "于施", "苏白易", "普里莫", "赵昭", "裴令容", "阿禾"],
         )
+        self.assertIsNone(get_delivery_target_coordinate("武陵", "常沄"))
         self.assertEqual(
-            delivery_area_service.get_transfer_search_area("试验园区", "武陵"),
-            {"preset": "right"},
+            get_delivery_target_coordinate("武陵", "资源"),
+            (-1363.610, 325.989, -410.345),
         )
 
-    def test_get_transfer_search_area_supports_custom_box_config(self):
-        area_name = "测试区域"
-        DELIVERY_AREA_CONFIG[area_name] = {
-            "delivery_locations": ["测试点"],
-            "delivery_targets_by_location": {"测试点": []},
-            "transfer_search_area": {
-                "测试点": {"x": 0.1, "y": 0.2, "to_x": 0.8, "to_y": 0.9},
+    def test_delivery_target_coordinate_reads_manual_xyz(self):
+        target_config = {
+            "delivery_locations": ["武陵城"],
+            "delivery_targets_by_location": {
+                "武陵城": [
+                    {
+                        "name": "常沄",
+                        "coordinate": {"x": 12.5, "y": 34, "z": -56.25},
+                    }
+                ]
             },
-            "ocr_priority_locations": ["测试点"],
         }
-        try:
+
+        with patch.dict(DELIVERY_AREA_CONFIG, {"武陵": target_config}):
             self.assertEqual(
-                delivery_area_service.get_transfer_search_area("测试点", area_name),
-                {"x": 0.1, "y": 0.2, "to_x": 0.8, "to_y": 0.9},
+                get_delivery_target_coordinate("武陵", "常沄"),
+                (12.5, 34.0, -56.25),
             )
-        finally:
-            DELIVERY_AREA_CONFIG.pop(area_name, None)
-
-    def test_get_task_model_area_returns_configured_value(self):
-        self.assertEqual(
-            delivery_area_service.get_task_model_area("武陵"),
-            "武陵",
-        )
-
-    def test_get_delivery_target_ocr_pattern_matches_literal(self):
-        pattern = delivery_area_service.get_delivery_target_ocr_pattern("武陵", "常沄")
-        self.assertIsNotNone(pattern.search("常沄"))
-        # OCR 字符混淆由 src/ocr_text_fix_patch.py 运行时 patch 处理，此处不测试
-
-    def test_get_accept_feature_labels_returns_mapping_by_target_ticket(self):
-        self.assertEqual(
-            delivery_area_service.get_accept_feature_labels("武陵", "73100"),
-            ["wuling_7_31w"],
-        )
-        self.assertEqual(
-            delivery_area_service.get_accept_feature_labels("武陵", "79800"),
-            ["wuling_7_98w"],
-        )
-        self.assertEqual(
-            delivery_area_service.get_accept_feature_labels("武陵", "119000"),
-            ["wuling_11_9w"],
-        )
-        self.assertEqual(
-            delivery_area_service.get_accept_feature_labels("武陵", "000000"),
-            [],
-        )
-
-    def test_get_accept_feature_labels_returns_empty_for_invalid_label(self):
-        area_name = "测试区域"
-        DELIVERY_AREA_CONFIG[area_name] = {
-            "feature_label_area_code": "test_area",
-            "delivery_locations": ["测试点"],
-            "delivery_targets_by_location": {"测试点": []},
-            "transfer_search_area": {"测试点": {"preset": "top"}},
-            "ocr_priority_locations": ["测试点"],
-        }
-        try:
-            self.assertEqual(
-                delivery_area_service.get_accept_feature_labels(area_name, "73100"),
-                [],
-            )
-        finally:
-            DELIVERY_AREA_CONFIG.pop(area_name, None)
 
     def test_accept_order_ticket_priority_stops_after_first_match(self):
         task = object.__new__(DeliveryTask)

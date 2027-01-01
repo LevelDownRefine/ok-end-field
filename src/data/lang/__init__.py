@@ -1,9 +1,11 @@
-import json
 import re
 from enum import Enum
 from pathlib import Path
 from typing import Any
 
+import json5
+
+from ._lang_typed import _LangAccessorTyped
 
 # ============================================================
 # Locale activation config
@@ -29,6 +31,7 @@ LocaleCode = Enum("LocaleCode", {name: name for name in SUPPORTED_LOCALES}, type
 
 
 def get_supported_locales() -> tuple[str, ...]:
+    """Get a tuple of all supported locale codes that are currently active."""
     return SUPPORTED_LOCALES
 
 
@@ -74,6 +77,8 @@ def _parse_lang_value(v: Any) -> Any:
 
 
 class LangNode:
+    """Represents a language node that can contain string, pattern, or terms data."""
+
     def __init__(self, data: dict | None):
         self._data = data or {}
 
@@ -91,7 +96,7 @@ class LangNode:
             return f"<LangNode {self._data}>"
         if isinstance(m, str):
             return m
-        if hasattr(m, 'pattern'):
+        if hasattr(m, "pattern"):
             return m.pattern
         return str(m)
 
@@ -100,18 +105,23 @@ class LangNode:
 
     @property
     def string(self) -> str | None:
+        """Get the string value from this language node, if present."""
         return self._data.get("string")
 
     @property
     def pattern(self) -> str | None:
+        """Get the pattern value from this language node, if present."""
         return self._data.get("pattern")
 
     @property
     def terms(self) -> list | None:
+        """Get the terms list from this language node, if present."""
         return self._data.get("terms")
 
 
 class LangModule:
+    """Represents a language module containing multiple language keys and their localized values."""
+
     def __init__(self, data: dict):
         self._data = data or {}
 
@@ -130,7 +140,9 @@ class LangModule:
         return v
 
 
-class LangAccessor:
+class LangAccessor(_LangAccessorTyped):
+    """Accessor for loading and accessing language modules for a specific locale."""
+
     def __init__(self, locale: str | None = None):
         self.locale = _normalize_locale(locale)
         self._cache: dict[str, LangModule] = {}
@@ -153,7 +165,7 @@ class LangAccessor:
             return {}
 
         try:
-            raw_data = json.load(unified_path.open(encoding="utf-8"))
+            raw_data = json5.load(unified_path.open(encoding="utf-8"))
         except Exception:
             return {}
 
@@ -170,7 +182,7 @@ class LangAccessor:
             if value is None:
                 value = locale_dict.get(fallback_locale)
             if value is None:
-                for loc, v in locale_dict.items():
+                for _loc, v in locale_dict.items():
                     value = v
                     break
             if value is not None:
@@ -214,33 +226,45 @@ def build_matcher(node: Any):
     return None
 
 
+def _locale_from_obj(obj: Any) -> str | None:
+    """从执行器/对象中提取 locale 字符串，提取失败时返回 None。"""
+    executor = getattr(obj, "executor", None)
+    locale_obj = getattr(executor, "locale", None) if executor is not None else getattr(obj, "locale", None)
+    if locale_obj is None:
+        return None
+    if isinstance(locale_obj, Enum):
+        return str(locale_obj.value)
+    name_attr = getattr(locale_obj, "name", None)
+    if name_attr is not None:
+        value = name_attr() if callable(name_attr) else name_attr
+        if value:
+            return str(value)
+    return str(locale_obj)
+
+
 def get_lang_accessor(obj_or_locale: Any = None) -> LangAccessor:
+    """Get a language accessor for the specified locale or object's locale attribute."""
     locale = None
     if isinstance(obj_or_locale, str):
         locale = obj_or_locale
     elif obj_or_locale is not None:
         try:
-            executor = getattr(obj_or_locale, "executor", None)
-            locale_obj = (
-                getattr(executor, "locale", None)
-                if executor is not None
-                else getattr(obj_or_locale, "locale", None)
-            )
-            if locale_obj is not None:
-                if isinstance(locale_obj, Enum):
-                    locale = str(locale_obj.value)
-                    return LangAccessor(locale)
-                if hasattr(locale_obj, "name"):
-                    name_attr = getattr(locale_obj, "name")
-                    value = name_attr() if callable(name_attr) else name_attr
-                    if value:
-                        locale = str(value)
-                else:
-                    locale = str(locale_obj)
+            locale = _locale_from_obj(obj_or_locale)
         except Exception:
             locale = None
 
     return LangAccessor(locale)
+
+
+def _resolve_module_value(data: dict, item: str, fallback):
+    """从语言模块数据中解析单个键值，dict 节点走 build_matcher 转换。"""
+    value = data.get(item)
+    if value is None:
+        return fallback
+    if isinstance(value, dict):
+        localized = build_matcher(LangNode(value))
+        return fallback if localized is None else localized
+    return value
 
 
 def get_lang_module_value(lang_accessor: Any, module_name: str, item: str, fallback=None):
@@ -259,27 +283,20 @@ def get_lang_module_value(lang_accessor: Any, module_name: str, item: str, fallb
         data = getattr(module, "_data", {})
         if not isinstance(data, dict):
             return fallback
-
-        value = data.get(item)
-        if value is None:
-            return fallback
-        if isinstance(value, dict):
-            localized = build_matcher(LangNode(value))
-            return fallback if localized is None else localized
-        return value
+        return _resolve_module_value(data, item, fallback)
     except Exception:
         return fallback
 
 
 __all__ = [
     "ACTIVE_LOCALES_CONFIG",
+    "SUPPORTED_LOCALES",
     "LangAccessor",
     "LangModule",
     "LangNode",
     "LocaleCode",
-    "SUPPORTED_LOCALES",
     "build_matcher",
-    "get_lang_module_value",
     "get_lang_accessor",
+    "get_lang_module_value",
     "get_supported_locales",
 ]

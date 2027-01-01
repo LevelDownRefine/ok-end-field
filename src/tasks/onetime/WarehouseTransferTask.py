@@ -1,11 +1,10 @@
-﻿import re
-import win32api
-import win32con
 from qfluentwidgets import FluentIcon
 
-from src.data.world_map import item_to_warehouse_dict
-from src.data.zh_en import ITEM_WAREHOUSE_CATEGORY_EN_BY_ZH, ITEM_TRANSLATION_DICT
 from src.core.BaseEfTask import BaseEfTask
+from src.data.FeatureList import FeatureList as fL
+from src.data.world_map import item_to_warehouse_dict
+from src.data.zh_en import ITEM_TRANSLATION_DICT, ITEM_WAREHOUSE_CATEGORY_EN_BY_ZH
+from src.icons import Icons
 
 _LOCATIONS = {
     "valley4": "四号谷地",
@@ -25,10 +24,11 @@ class WarehouseTransferTask(BaseEfTask):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.name = "仓库物品转移"
-        self.group_name = "仓库与物资"
-        self.group_icon = FluentIcon.SYNC
+        self.icon = Icons.ItemTransfer
+        self.group_name = "仓储管理"
+        self.group_icon = FluentIcon.FOLDER
         self.description = "从发货仓库取出指定物品，切到收货仓库后一键存放 （目前只支持中文版）"
-        self.icon = FluentIcon.SYNC
+
         self.default_config.update(
             {
                 "发货仓库": "valley4",
@@ -54,8 +54,6 @@ class WarehouseTransferTask(BaseEfTask):
             "type": "drop_down",
             "options": list(item_to_warehouse_dict.keys()),
         }
-        self._template_cache: dict[str, object] = {}
-        self._item_name_cache: dict[str, str] | None = None
 
     def _to_one_type_page(self, item_name: str):
         category_en_name = ITEM_WAREHOUSE_CATEGORY_EN_BY_ZH.get(item_to_warehouse_dict.get(item_name, ""), "")
@@ -65,7 +63,8 @@ class WarehouseTransferTask(BaseEfTask):
         if not result:
             self.log_info(f"物品 {item_name} 无法找到分类图标,可能已经进入该分类页")
         if result:
-            self.click(result[0],   after_sleep=2)
+            self.click(result[0])
+            self.wait_ui_stable(refresh_interval=0.2)
 
     def _detect_current_location(self) -> str | None:
         boxes = self.ocr(box=self.box_of_screen(0.15, 0.18, 0.26, 0.22, name="current_location_area"))
@@ -78,12 +77,14 @@ class WarehouseTransferTask(BaseEfTask):
         return None
 
     def _maybe_click_confirm(self) -> bool:
-        hits = self.ocr(
+        hits = self.wait_ocr(
             box=self.box_of_screen(0.79, 0.79, 0.84, 0.82, name="bottom_right"),
             match=self.lang.WarehouseTransferTask.k_b56d9ac6,
+            time_out=1,
+            raise_if_not_found=False,
         )
         if hits:
-            self.click(hits[0],   after_sleep=0.3)
+            self.click(hits[0])
             return True
         return False
 
@@ -98,7 +99,7 @@ class WarehouseTransferTask(BaseEfTask):
         )
         if not btn:
             raise RuntimeError("未找到“仓库切换”按钮")
-        self.click(btn[0],   after_sleep=0.5)
+        self.click(btn[0])
 
         target_text = _LOCATIONS[target_key]
         option = self.wait_ocr(
@@ -108,36 +109,34 @@ class WarehouseTransferTask(BaseEfTask):
         )
         if not option:
             raise RuntimeError(f"未找到仓库选项：{target_text}")
-        self.click(option[0],   after_sleep=0.2)
+        self.click(option[0])
 
         self._maybe_click_confirm()
-        for _ in range(50):
-            self.next_frame()
-            hits = self.ocr(
-                box=self.box.bottom_right,
-                match=self.lang.WarehouseTransferTask.k_65fe35c4,
+        hits = self.wait_ocr(
+            box=self.box_of_screen(0.68, 0.47, 0.74, 0.53),
+            match=self.lang.WarehouseTransferTask.k_65fe35c4,
+            time_out=25,
+            raise_if_not_found=False,
+        )
+        if hits:
+            close = self.wait_feature(
+                feature=fL.close,
+                box=self.box_of_screen(0.83, 0.15, 0.88, 0.22),
+                use_gray_scale=True,
+                frame_processor=lambda crop: 255 - crop,
+                time_out=5,
+                raise_if_not_found=False,
             )
-            if hits:
-                self.sleep(0.3)
-                self.send_key("esc", after_sleep=0.2)  # 确认使用send_key：esc为系统通用退出键，非游戏可配置热键
-                self.log_info(f"仓库切换成功")
-                return
-            self.sleep(0.5)
-        raise RuntimeError("切换仓库失败：5秒内未检测到“已连接”")
-
-    def _ctrl_click(self, box):
-        win32api.keybd_event(
-            win32con.VK_CONTROL, 0, 0, 0
-        )  # 确认使用send_key：ctrl为系统修饰键，用于ctrl+点击多选，非游戏可配置热键
-        try:
-            self.sleep(0.03)
-            self.click(box,   down_time=0.03, after_sleep=0, key="left")
-            self.sleep(0.03)
-        finally:
-            win32api.keybd_event(win32con.VK_CONTROL, 0, win32con.KEYEVENTF_KEYUP, 0)
-        self.sleep(0.15)
+            if not close:
+                raise RuntimeError("未找到仓库切换面板关闭按钮")
+            self.click(close)
+            self.log_info("仓库切换成功")
+            return
+        raise RuntimeError(f"切换仓库失败：未检测到目标仓库已连接：{target_text}")
 
     def run(self):
+        if not self.active_and_send_mouse_delta(0, 0, activate=True, only_activate=True):
+            raise RuntimeError("无法激活游戏窗口")
         self.ensure_main()
 
         from_key = str(self.config.get("发货仓库", "wuling")).strip()
@@ -149,7 +148,12 @@ class WarehouseTransferTask(BaseEfTask):
         if not item_key:
             raise RuntimeError("未选择物品")
         max_times = int(self.config.get("转移轮次", 10))
-        self.press_key("b", after_sleep=1)
+        self.press_key("b")
+        self.wait_until(
+            lambda: self._detect_current_location() is not None,
+            time_out=5,
+            raise_if_not_found=False,
+        )
         search_box = self.box_of_screen(0.12, 0.30, 0.55, 0.68)
         while True:
             current = self._detect_current_location()
@@ -170,7 +174,7 @@ class WarehouseTransferTask(BaseEfTask):
             if not item_key_en:
                 self.log_info(f"找不到的图标名 {item_key}")
             for round_idx in range(ROUND + 1):
-                icon = self.find_one(feature=item_key_en, box=search_box, threshold=0.8)
+                icon = self.find_one(item_key_en, box=search_box, threshold=0.8)
                 if icon:
                     break
                 if round_idx == ROUND:
@@ -181,7 +185,7 @@ class WarehouseTransferTask(BaseEfTask):
 
             if not icon:
                 raise RuntimeError(f"未找到物品图标（滚动{ROUND}轮后仍失败）：{item_key}")
-            self._ctrl_click(icon)
+            self.click_with_ctrl(icon)
             self.sleep(0.35)
             icon_after = self.find_feature(feature=item_key_en, box=search_box, threshold=0.8)
             if not icon_after:
@@ -202,7 +206,7 @@ class WarehouseTransferTask(BaseEfTask):
             )
             if not store_btn:
                 raise RuntimeError("未找到“一键存放”按钮")
-            self.click(store_btn[0],   after_sleep=0.5)
+            self.click(store_btn[0])
             self._maybe_click_confirm()
             max_times -= 1
             if max_times <= 0:

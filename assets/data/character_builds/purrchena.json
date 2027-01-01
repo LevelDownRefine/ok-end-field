@@ -1,0 +1,35 @@
+{
+  "character": "噗切娜",
+  "character_key": "purrchena",
+  "element": "物理",
+  "stars": null,
+  "weapon": {
+    "name": "点心时刻",
+    "level_max": 90,
+    "skill_rank": 9,
+    "source": "官方游戏内武器推荐（森空岛WIKI）",
+    "evidence_level": 1,
+    "note": "官方游戏内武器推荐（森空岛WIKI 干员页），武器页反向互证=一致"
+  },
+  "matrix": {
+    "name": "无瑕基质·医疗",
+    "source": "官方武器页「推荐武器基质」",
+    "evidence_level": 1,
+    "note": "基质词条=武器技能等级提升（wiki.gg），面板取武器技能 Rank9 满级值"
+  },
+  "equipment": {
+    "set_main": "长息装备组",
+    "set_off": null,
+    "pieces": [
+      "长息轻护甲",
+      "长息手套",
+      "长息加固板",
+      "长息加固板"
+    ],
+    "level_max": 70,
+    "refinement_max": 3,
+    "source": "EndSync 社区汇总",
+    "evidence_level": 2,
+    "note": "长息 5/5，同四件 4/5"
+  }
+}

@@ -1,11 +1,12 @@
-import json
 import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from src.data.lang import build_matcher, get_lang_module_value
-from src.data.world_map import outpost_dict, goods_dict, stages_dict
+import json5
+
+from src.data.lang import get_lang_module_value
+from src.data.world_map import goods_dict, outpost_dict, stages_dict
 
 
 def get_area_by_outpost_name(outpost_name: str) -> str:
@@ -51,7 +52,7 @@ def _world_map_zh_key_map() -> dict[str, str]:
     if not path.exists():
         return {}
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json5.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return {}
 
@@ -112,4 +113,4 @@ def is_world_map_text(lang_accessor: Any, value: str | None, zh_text: str) -> bo
     if not value:
         return False
     locale_text = get_world_map_text(lang_accessor, zh_text)
-    return value == zh_text or value == locale_text
+    return value in (zh_text, locale_text)

@@ -7,10 +7,14 @@ md5.txt
 thread_dumps.txt
 labels
 marked_points.json
+ok-lang-hints
+tmp
+.agents/skills/log-watcher-ops/
 ############################
 # 🗂 运行生成数据（仅忽略根目录）
 ############################
 /data/
+/tmp/
 /data2/
 /data_export/
 /data_import/
@@ -26,6 +30,13 @@ marked_points.json
 label_class
 /cache/
 /endfield_map_marks/
+/tools/wiki_catalog/
+/tools/official_five_lang.json
+/assets/data/map_marks.json
+/assets/data/wiki_items.json
+/assets/data/i18n_texts/
+/assets/data/skill_timings/*/raw.zip
+/assets/data/skill_timings/*/native_read_plans.json.gz
 ############################
 # 🧠 OCR / 标注输出
 ############################
@@ -45,11 +56,13 @@ __pycache__/
 *$py.class
 *.pyc
 *.pyo
+.ruff_cache/
 
 ############################
 # 🏗 构建产物
 build/
 dist/
+site/
 develop-eggs/
 .eggs/
 *.egg-info/
@@ -64,8 +77,13 @@ python/
 
 ############################
 # 🧰 IDE
-.idea/
-.vscode/
+.idea/*
+!.idea/externalDependencies.xml
+.vscode/*
+!.vscode/extensions.json
+.workbuddy/
+# WorkBuddy AI 的本地工作目录（记忆 / 临时文件，不入库）
+.workbuddy-ai/
 
 ############################
 # 🖥 PyInstaller
@@ -73,9 +91,9 @@ python/
 
 ############################
 # 📦 临时 / 测试
-test/
-test_scripts/
-test_ocr/
+/test/
+/test_scripts/
+/test_ocr/
 downloads/
 autohelper
 

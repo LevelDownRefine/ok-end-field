@@ -1,44 +1,4 @@
 {
-  "k_4d0b4688": {
-    "zh_CN": {
-      "pattern": "取消"
-    },
-    "zh_TW": {
-      "pattern": "取消"
-    },
-    "en_US": {
-      "pattern": "Cancel"
-    },
-    "ja_JP": {
-      "pattern": "キャンセル"
-    },
-    "ko_KR": {
-      "pattern": "취소"
-    },
-    "es_ES": {
-      "pattern": "Cancelar"
-    }
-  },
-  "k_45ff3e5f": {
-    "zh_CN": {
-      "pattern": "可领取"
-    },
-    "zh_TW": {
-      "pattern": "可領取"
-    },
-    "en_US": {
-      "pattern": "Available for collection"
-    },
-    "ja_JP": {
-      "pattern": "コレクション可能"
-    },
-    "ko_KR": {
-      "pattern": "수집 가능"
-    },
-    "es_ES": {
-      "pattern": "Disponible para colección"
-    }
-  },
   "k_25e74dce": {
     "zh_CN": {
       "pattern": "当前"
@@ -47,96 +7,40 @@
       "pattern": "目前"
     },
     "en_US": {
-      "pattern": "current"
+      "pattern": "Current"
     },
     "ja_JP": {
       "pattern": "現在"
     },
     "ko_KR": {
-      "pattern": "현재의"
+      "pattern": "현재"
     },
     "es_ES": {
-      "pattern": "actual"
-    }
-  },
-  "k_a0d434d4": {
-    "zh_CN": {
-      "pattern": "干员"
+      "pattern": "Actual"
     },
-    "zh_TW": {
-      "pattern": "幹員"
+    "pt_BR": {
+      "pattern": "Atual"
     },
-    "en_US": {
-      "pattern": "Operator"
+    "de_DE": {
+      "pattern": "Aktuell"
     },
-    "ja_JP": {
-      "pattern": "オペレーター"
+    "fr_FR": {
+      "pattern": "Actuelle"
     },
-    "ko_KR": {
-      "pattern": "연산자"
+    "id_ID": {
+      "pattern": "Saat Ini"
     },
-    "es_ES": {
-      "pattern": "Operador"
-    }
-  },
-  "k_6c4d77af": {
-    "zh_CN": {
-      "pattern": "恢复理智"
+    "it_IT": {
+      "pattern": "Attuale"
     },
-    "zh_TW": {
-      "pattern": "恢復理智"
+    "ru_RU": {
+      "pattern": "Сейчас"
     },
-    "en_US": {
-      "pattern": "regain sanity"
+    "th_TH": {
+      "pattern": "ปัจจุบัน"
     },
-    "ja_JP": {
-      "pattern": "正気を取り戻す"
-    },
-    "ko_KR": {
-      "pattern": "제정신을 되찾다"
-    },
-    "es_ES": {
-      "pattern": "recuperar la cordura"
-    }
-  },
-  "k_9294c931": {
-    "zh_CN": {
-      "pattern": "挑战"
-    },
-    "zh_TW": {
-      "pattern": "挑戰"
-    },
-    "en_US": {
-      "pattern": "challenge"
-    },
-    "ja_JP": {
-      "pattern": "チャレンジ"
-    },
-    "ko_KR": {
-      "pattern": "도전"
-    },
-    "es_ES": {
-      "pattern": "desafío"
-    }
-  },
-  "k_6afbae72": {
-    "zh_CN": {
-      "pattern": "撤离"
-    },
-    "zh_TW": {
-      "pattern": "撤離"
-    },
-    "en_US": {
-      "pattern": "Evacuate"
-    },
-    "ja_JP": {
-      "pattern": "避難する"
-    },
-    "ko_KR": {
-      "pattern": "대피"
-    },
-    "es_ES": {
-      "pattern": "Evacuar"
+    "vi_VN": {
+      "pattern": "Hiện tại"
     }
   },
   "k_b8a81b7a": {
@@ -147,36 +51,40 @@
       "pattern": "放棄"
     },
     "en_US": {
-      "pattern": "give up"
+      "pattern": "Abandon"
     },
     "ja_JP": {
-      "pattern": "あきらめる"
+      "pattern": "破棄"
     },
     "ko_KR": {
-      "pattern": "포기하다"
+      "pattern": "포기하기"
     },
     "es_ES": {
-      "pattern": "abandonar"
-    }
-  },
-  "k_cd9eabf7": {
-    "zh_CN": {
-      "pattern": "激发"
+      "pattern": "Abandonar"
     },
-    "zh_TW": {
-      "pattern": "激發"
+    "pt_BR": {
+      "pattern": "Abandonar"
     },
-    "en_US": {
-      "pattern": "excitation"
+    "de_DE": {
+      "pattern": "Abbrechen"
     },
-    "ja_JP": {
-      "pattern": "励起"
+    "fr_FR": {
+      "pattern": "Abandonner"
     },
-    "ko_KR": {
-      "pattern": "자극"
+    "id_ID": {
+      "pattern": "Tinggalkan"
     },
-    "es_ES": {
-      "pattern": "excitación"
+    "it_IT": {
+      "pattern": "Abbandona"
+    },
+    "ru_RU": {
+      "pattern": "Отступить"
+    },
+    "th_TH": {
+      "pattern": "ละทิ้ง"
+    },
+    "vi_VN": {
+      "pattern": "Bỏ"
     }
   },
   "k_bfe73e18": {
@@ -187,16 +95,40 @@
       "pattern": "激發|放棄"
     },
     "en_US": {
-      "pattern": "excitation|give up"
+      "pattern": "Activate|Abandon Rewards and Reset"
     },
     "ja_JP": {
-      "pattern": "励起|あきらめる"
+      "pattern": "解放|受取"
     },
     "ko_KR": {
-      "pattern": "자극|포기하다"
+      "pattern": "활성화|보상 포기 및 초기화"
     },
     "es_ES": {
-      "pattern": "excitación|abandonar"
+      "pattern": "Activar|Abandonar recompensas y reiniciar"
+    },
+    "pt_BR": {
+      "pattern": "Ativar|Abandonar Recompensas e Redefinir"
+    },
+    "de_DE": {
+      "pattern": "Aktivieren|Belohnungen zurücklassen und zurücksetzen"
+    },
+    "fr_FR": {
+      "pattern": "Activer|Renoncer aux récompenses et réinitialiser"
+    },
+    "id_ID": {
+      "pattern": "Aktifkan|Tinggalkan Imbalan dan Reset"
+    },
+    "it_IT": {
+      "pattern": "Attiva|Abbandona ricompense e ripristina"
+    },
+    "ru_RU": {
+      "pattern": "Активировать|Оставить награды и начать заново"
+    },
+    "th_TH": {
+      "pattern": "เปิด​ใช้งาน|สละ​รางวัล​และ​รีเซ็ต"
+    },
+    "vi_VN": {
+      "pattern": "Kích hoạt|Hủy Phần Thưởng Và Đặt Lại"
     }
   },
   "k_b0e3a2da": {
@@ -207,16 +139,40 @@
       "pattern": "登上滑索架"
     },
     "en_US": {
-      "pattern": "Climb the zipline"
+      "pattern": "Latch to Zipline Facility"
     },
     "ja_JP": {
-      "pattern": "ジップラインを登る"
+      "pattern": "乗る"
     },
     "ko_KR": {
-      "pattern": "짚라인을 타고 올라보세요"
+      "pattern": "집라인 후크 타기"
     },
     "es_ES": {
-      "pattern": "Sube a la tirolesa"
+      "pattern": "Enganchar a la instalación de tirolesa"
+    },
+    "pt_BR": {
+      "pattern": "Prenda na instalação de tirolesa"
+    },
+    "de_DE": {
+      "pattern": "An Seilbahnanlage einhängen"
+    },
+    "fr_FR": {
+      "pattern": "S'accrocher à l'installation de tyrolienne"
+    },
+    "id_ID": {
+      "pattern": "Berpegangan pada Fasilitas Luncur Gantung"
+    },
+    "it_IT": {
+      "pattern": "Aggancia alla teleferica"
+    },
+    "ru_RU": {
+      "pattern": "Зацепиться за зиплайн-сооружение"
+    },
+    "th_TH": {
+      "pattern": "ใส่​ล็อก​เข้ากับ​สิ่งปลูกสร้าง​ซิป​ไลน์"
+    },
+    "vi_VN": {
+      "pattern": "Chốt vào Công Trình Zipline"
     }
   },
   "k_b56d9ac6": {
@@ -227,36 +183,40 @@
       "pattern": "確定"
     },
     "en_US": {
-      "pattern": "confirm"
+      "pattern": "Confirm"
     },
     "ja_JP": {
-      "pattern": "確認する"
+      "pattern": "確定"
     },
     "ko_KR": {
-      "pattern": "확인하다"
+      "pattern": "확인"
     },
     "es_ES": {
-      "pattern": "confirmar"
-    }
-  },
-  "k_0ba18905": {
-    "zh_CN": {
-      "pattern": "离开"
+      "pattern": "Confirmar"
     },
-    "zh_TW": {
-      "pattern": "離開"
+    "pt_BR": {
+      "pattern": "Confirmar"
     },
-    "en_US": {
-      "pattern": "leave"
+    "de_DE": {
+      "pattern": "Bestätigen"
     },
-    "ja_JP": {
-      "pattern": "離れる"
+    "fr_FR": {
+      "pattern": "Confirmer"
     },
-    "ko_KR": {
-      "pattern": "떠나다"
+    "id_ID": {
+      "pattern": "Konfirmasi"
     },
-    "es_ES": {
-      "pattern": "dejar"
+    "it_IT": {
+      "pattern": "Conferma"
+    },
+    "ru_RU": {
+      "pattern": "Подтвердить"
+    },
+    "th_TH": {
+      "pattern": "ยืนยัน"
+    },
+    "vi_VN": {
+      "pattern": "Xác nhận"
     }
   },
   "k_79f91106": {
@@ -267,16 +227,40 @@
       "pattern": "索引"
     },
     "en_US": {
-      "pattern": "index"
+      "pattern": "Index"
     },
     "ja_JP": {
-      "pattern": "索引"
+      "pattern": "周回"
     },
     "ko_KR": {
-      "pattern": "색인"
+      "pattern": "가이드 목록"
     },
     "es_ES": {
-      "pattern": "índice"
+      "pattern": "Índice"
+    },
+    "pt_BR": {
+      "pattern": "Índice"
+    },
+    "de_DE": {
+      "pattern": "Index"
+    },
+    "fr_FR": {
+      "pattern": "Répertoire"
+    },
+    "id_ID": {
+      "pattern": "Indeks"
+    },
+    "it_IT": {
+      "pattern": "Indice"
+    },
+    "ru_RU": {
+      "pattern": "Индекс"
+    },
+    "th_TH": {
+      "pattern": "ดัชนี"
+    },
+    "vi_VN": {
+      "pattern": "Chỉ số"
     }
   },
   "k_a6ee3a67": {
@@ -287,36 +271,40 @@
       "pattern": "自選"
     },
     "en_US": {
-      "pattern": "Optional"
+      "pattern": "Options"
     },
     "ja_JP": {
-      "pattern": "オプション"
+      "pattern": "選択"
     },
     "ko_KR": {
-      "pattern": "선택 과목"
+      "pattern": "자유 선택"
     },
     "es_ES": {
-      "pattern": "Opcional"
-    }
-  },
-  "k_60064e16": {
-    "zh_CN": {
-      "pattern": "获得奖励"
+      "pattern": "Opciones"
     },
-    "zh_TW": {
-      "pattern": "獲得獎勵"
+    "pt_BR": {
+      "pattern": "Opções"
     },
-    "en_US": {
-      "pattern": "Get rewarded"
+    "de_DE": {
+      "pattern": "Optionen"
     },
-    "ja_JP": {
-      "pattern": "報酬を得る"
+    "fr_FR": {
+      "pattern": "Options"
     },
-    "ko_KR": {
-      "pattern": "보상 받기"
+    "id_ID": {
+      "pattern": "Opsi"
     },
-    "es_ES": {
-      "pattern": "Obtener recompensa"
+    "it_IT": {
+      "pattern": "Opzioni"
+    },
+    "ru_RU": {
+      "pattern": "Варианты"
+    },
+    "th_TH": {
+      "pattern": "ตัวเลือก"
+    },
+    "vi_VN": {
+      "pattern": "Tùy Chọn"
     }
   },
   "k_4cc61900": {
@@ -327,96 +315,40 @@
       "pattern": "觸碰"
     },
     "en_US": {
-      "pattern": "touch"
+      "pattern": "Touch"
     },
     "ja_JP": {
-      "pattern": "触る"
+      "pattern": "触れる"
     },
     "ko_KR": {
-      "pattern": "만지다"
+      "pattern": "접촉하기"
     },
     "es_ES": {
-      "pattern": "tocar"
-    }
-  },
-  "k_0e25578e": {
-    "zh_CN": {
-      "pattern": "进入"
+      "pattern": "Tocar"
     },
-    "zh_TW": {
-      "pattern": "進入"
+    "pt_BR": {
+      "pattern": "Tocar"
     },
-    "en_US": {
-      "pattern": "Enter"
+    "de_DE": {
+      "pattern": "Berühren"
     },
-    "ja_JP": {
-      "pattern": "入力"
+    "fr_FR": {
+      "pattern": "Toucher"
     },
-    "ko_KR": {
-      "pattern": "입력하다"
+    "id_ID": {
+      "pattern": "Sentuh"
     },
-    "es_ES": {
-      "pattern": "Ingresar"
-    }
-  },
-  "k_8967d3c6": {
-    "zh_CN": {
-      "pattern": "追踪"
+    "it_IT": {
+      "pattern": "Tocca"
     },
-    "zh_TW": {
-      "pattern": "追蹤"
+    "ru_RU": {
+      "pattern": "Коснуться"
     },
-    "en_US": {
-      "pattern": "track"
+    "th_TH": {
+      "pattern": "แตะ"
     },
-    "ja_JP": {
-      "pattern": "追跡"
-    },
-    "ko_KR": {
-      "pattern": "길"
-    },
-    "es_ES": {
-      "pattern": "pista"
-    }
-  },
-  "k_55cfd979": {
-    "zh_CN": {
-      "pattern": "重新挑战"
-    },
-    "zh_TW": {
-      "pattern": "重新挑戰"
-    },
-    "en_US": {
-      "pattern": "Challenge again"
-    },
-    "ja_JP": {
-      "pattern": "もう一度挑戦してください"
-    },
-    "ko_KR": {
-      "pattern": "다시 도전하세요"
-    },
-    "es_ES": {
-      "pattern": "Desafío de nuevo"
-    }
-  },
-  "k_39d12e73": {
-    "zh_CN": {
-      "pattern": "领取"
-    },
-    "zh_TW": {
-      "pattern": "領取"
-    },
-    "en_US": {
-      "pattern": "receive"
-    },
-    "ja_JP": {
-      "pattern": "受け取る"
-    },
-    "ko_KR": {
-      "pattern": "받다"
-    },
-    "es_ES": {
-      "pattern": "recibir"
+    "vi_VN": {
+      "pattern": "Chạm"
     }
   },
   "k_39d12e73_1": {
@@ -427,76 +359,40 @@
       "pattern": "領取"
     },
     "en_US": {
-      "pattern": "receive"
+      "pattern": "Claim"
     },
     "ja_JP": {
-      "pattern": "受け取る"
+      "pattern": "受取"
     },
     "ko_KR": {
-      "pattern": "받다"
+      "pattern": "획득"
     },
     "es_ES": {
-      "pattern": "recibir"
-    }
-  },
-  "k_4e1f3d8b": {
-    "zh_CN": {
-      "pattern": "(天|小时)"
+      "pattern": "Reclamar"
     },
-    "zh_TW": {
-      "pattern": "(天|小時)"
+    "pt_BR": {
+      "pattern": "Resgatar"
     },
-    "en_US": {
-      "pattern": "(\\d+)(day|hour)"
+    "de_DE": {
+      "pattern": "Abholen"
     },
-    "ja_JP": {
-      "pattern": "(\\d+)(日|時間)"
+    "fr_FR": {
+      "pattern": "Récupérer"
     },
-    "ko_KR": {
-      "pattern": "(\\d+)(일|시간)"
+    "id_ID": {
+      "pattern": "Ambil"
     },
-    "es_ES": {
-      "pattern": "(\\d+)(día|hora)"
-    }
-  },
-  "k_62b5b688": {
-    "zh_CN": {
-      "pattern": "已出战"
+    "it_IT": {
+      "pattern": "Riscatta"
     },
-    "zh_TW": {
-      "pattern": "已出戰"
+    "ru_RU": {
+      "pattern": "Забрать"
     },
-    "en_US": {
-      "pattern": "Already in battle"
+    "th_TH": {
+      "pattern": "รับ"
     },
-    "ja_JP": {
-      "pattern": "すでに戦闘中"
-    },
-    "ko_KR": {
-      "pattern": "이미 전투 중"
-    },
-    "es_ES": {
-      "pattern": "Ya en batalla"
-    }
-  },
-  "k_12577cd1": {
-    "zh_CN": {
-      "pattern": "出战"
-    },
-    "zh_TW": {
-      "pattern": "出戰"
-    },
-    "en_US": {
-      "pattern": "go to war"
-    },
-    "ja_JP": {
-      "pattern": "戦争に行く"
-    },
-    "ko_KR": {
-      "pattern": "전쟁에 나가다"
-    },
-    "es_ES": {
-      "pattern": "ir a la guerra"
+    "vi_VN": {
+      "pattern": "Nhận"
     }
   },
   "k_70b20820": {
@@ -507,16 +403,40 @@
       "pattern": "選擇"
     },
     "en_US": {
-      "pattern": "choose"
+      "pattern": "Select"
     },
     "ja_JP": {
-      "pattern": "選ぶ"
+      "pattern": "選択"
     },
     "ko_KR": {
-      "pattern": "선택하다"
+      "pattern": "선택"
     },
     "es_ES": {
-      "pattern": "elegir"
+      "pattern": "Seleccionar"
+    },
+    "pt_BR": {
+      "pattern": "Selecionar"
+    },
+    "de_DE": {
+      "pattern": "Auswählen"
+    },
+    "fr_FR": {
+      "pattern": "Sélectionner"
+    },
+    "id_ID": {
+      "pattern": "Pilih"
+    },
+    "it_IT": {
+      "pattern": "Seleziona"
+    },
+    "ru_RU": {
+      "pattern": "Выбрать"
+    },
+    "th_TH": {
+      "pattern": "เลือก"
+    },
+    "vi_VN": {
+      "pattern": "Chọn"
     }
   },
   "k_unit_day": {
@@ -527,7 +447,7 @@
       "string": "天"
     },
     "en_US": {
-      "string": "day"
+      "string": "d"
     },
     "ja_JP": {
       "string": "日"
@@ -536,7 +456,31 @@
       "string": "일"
     },
     "es_ES": {
-      "string": "día"
+      "string": "d"
+    },
+    "pt_BR": {
+      "string": "d"
+    },
+    "de_DE": {
+      "string": "d"
+    },
+    "fr_FR": {
+      "string": "j"
+    },
+    "id_ID": {
+      "string": "h"
+    },
+    "it_IT": {
+      "string": "g"
+    },
+    "ru_RU": {
+      "string": "д."
+    },
+    "th_TH": {
+      "string": "d"
+    },
+    "vi_VN": {
+      "string": "d"
     }
   },
   "k_unit_hour": {
@@ -557,6 +501,30 @@
     },
     "es_ES": {
       "string": "hora"
+    },
+    "pt_BR": {
+      "string": "hora"
+    },
+    "de_DE": {
+      "string": "Stunde"
+    },
+    "fr_FR": {
+      "string": "heure"
+    },
+    "id_ID": {
+      "string": "jam"
+    },
+    "it_IT": {
+      "string": "ora"
+    },
+    "ru_RU": {
+      "string": "ч"
+    },
+    "th_TH": {
+      "string": "ชั่วโมง"
+    },
+    "vi_VN": {
+      "string": "giờ"
     }
   },
   "k_reward_select": {
@@ -567,7 +535,7 @@
       "string": "獎勵選擇"
     },
     "en_US": {
-      "string": "Reward Selection"
+      "string": "Rewards Options"
     },
     "ja_JP": {
       "string": "報酬選択"
@@ -576,7 +544,31 @@
       "string": "보상 선택"
     },
     "es_ES": {
-      "string": "Selección de recompensa"
+      "string": "Opciones de recompensas"
+    },
+    "pt_BR": {
+      "string": "Opções de Recompensas"
+    },
+    "de_DE": {
+      "string": "Belohnungsoptionen"
+    },
+    "fr_FR": {
+      "string": "Options de récompenses"
+    },
+    "id_ID": {
+      "string": "Opsi Imbalan"
+    },
+    "it_IT": {
+      "string": "Opzioni ricompense"
+    },
+    "ru_RU": {
+      "string": "Варианты наград"
+    },
+    "th_TH": {
+      "string": "ตัวเลือก​รางวัล"
+    },
+    "vi_VN": {
+      "string": "Tùy Chọn Phần Thưởng"
     }
   }
 }

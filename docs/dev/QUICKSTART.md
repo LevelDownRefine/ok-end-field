@@ -1,23 +1,26 @@
 # ok-ef 开发者快速开始
 
-返回：[文档索引](../README.md) / [README](../../README.md)
+返回：[文档索引](../zh-CN/index.md) / [README](https://github.com/AliceJump/ok-end-field/blob/master/README.md)
 
 ## 1. 从源码运行
 
-| 项目 | 当前要求 |
-|------|----------|
-| 操作系统 | Windows 10/11；交互、截图和登录流程依赖 Win32 |
-| Python | 3.12；CI 和 China 打包配置均固定为 3.12 |
-| 权限 | 建议管理员权限运行终端/IDE，以与游戏权限一致 |
-| 游戏窗口 | 16:9，最低 `1600x900`；见 `src/config.py` |
+| 项目     | 当前要求                                            |
+| -------- | --------------------------------------------------- |
+| 操作系统 | Windows 10/11；交互、截图和登录流程依赖 Win32       |
+| Python   | 3.12；CI 和 China 打包配置均固定为 3.12             |
+| 权限     | 建议管理员权限运行终端/IDE，以与游戏权限一致        |
+| 游戏窗口 | 16:9，最低 `1600x900`（900P）；见 `src/config.py` |
 
 ```powershell
 git clone --recurse-submodules https://github.com/AliceJump/ok-end-field.git
 Set-Location ok-end-field
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main_debug.py
+```
+
+经上述命令克隆后，确保安装了 [uv](https://docs.astral.sh/uv/) 这一依赖管理程序，随后：
+
+```powershell
+uv sync --locked
+uv run --locked python main_debug.py
 ```
 
 若 clone 时漏了子模块：
@@ -42,9 +45,11 @@ class MyTask(BaseEfTask):
         self.name = "我的任务"
         self.description = "执行一个可重复验证的步骤"
         self.default_config.update({"等待秒数": 1})
-        self.config_description.update({
-            "等待秒数": "操作完成后的等待时间。",
-        })
+        self.config_description.update(
+            {
+                "等待秒数": "操作完成后的等待时间。",
+            }
+        )
 
     def run(self):
         self.ensure_main()
@@ -55,7 +60,7 @@ class MyTask(BaseEfTask):
 在 `src/config.py` 的 `config["onetime_tasks"]` 中注册模块路径和类名：
 
 ```python
-["src.tasks.onetime.MyTask", "MyTask"],
+["src.tasks.onetime.MyTask", "MyTask"]
 ```
 
 不要直接赋值 `self.default_config = {...}`；多重继承任务需要保留 MRO 中其它 Mixin 已注册的配置。
@@ -82,7 +87,7 @@ class MyTriggerTask(BaseEfTask, TriggerTask):
 注册到 `config["trigger_tasks"]`：
 
 ```python
-["src.tasks.trigger.MyTriggerTask", "MyTriggerTask"],
+["src.tasks.trigger.MyTriggerTask", "MyTriggerTask"]
 ```
 
 现有组合可作为 MRO 参考：`AutoCombatTask(BattleMixin, TriggerTask)`、`ItemNavigatorTask(WsPositionMixin, BaseEfTask, TriggerTask)`。业务 Mixin 已继承 `BaseEfTask` 时不需要再次显式列出 `BaseEfTask`。
@@ -93,7 +98,7 @@ class MyTriggerTask(BaseEfTask, TriggerTask):
 
 ```python
 from src.tasks.mixin.battle_mixin import BattleMixin
-from src.tasks.mixin.map_mixin import MapMixin
+from src.tasks.navigation.mixin.map_mixin import MapMixin
 
 
 class MyBattleTask(MapMixin, BattleMixin):
@@ -119,20 +124,20 @@ class MyBattleTask(MapMixin, BattleMixin):
 运行全部测试：
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "Test*.py"
+uv run --locked python -m unittest discover -s tests -p "Test*.py"
 ```
 
-仓库的 `run_tests.ps1` 会逐个运行 `tests/*.py`，也可使用：
+仓库的 `scripts/testing/run_tests.ps1` 会逐个运行 `tests/*.py`，也可使用：
 
 ```powershell
-.\run_tests.ps1
+.\scripts\testing\run_tests.ps1
 ```
 
 新增语言引用后至少运行：
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.TestCheckLang
-.\.venv\Scripts\python.exe -m unittest tests.TestPoLocaleConsistency
+uv run --locked python -m unittest tests.TestCheckLang
+uv run --locked python -m unittest tests.TestPoLocaleConsistency
 ```
 
 涉及窗口、OCR 或游戏状态的行为仍需用 `main_debug.py` 实机验证；测试集中既有纯离线测试，也有依赖样本图片和 `ok-script` 测试工具的测试，不能概括为全部不需要项目资源。

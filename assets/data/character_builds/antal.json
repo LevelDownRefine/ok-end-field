@@ -1,0 +1,35 @@
+{
+  "character": "安塔尔",
+  "character_key": "antal",
+  "element": "电磁",
+  "stars": null,
+  "weapon": {
+    "name": "爆破单元",
+    "level_max": 90,
+    "skill_rank": 9,
+    "source": "官方游戏内武器推荐（森空岛WIKI）",
+    "evidence_level": 1,
+    "note": "官方游戏内武器推荐（森空岛WIKI 干员页），武器页反向互证=未列出（备选）"
+  },
+  "matrix": {
+    "name": null,
+    "source": "未找到官方基质推荐",
+    "evidence_level": 3,
+    "note": "基质词条=武器技能等级提升（wiki.gg），面板取武器技能 Rank9 满级值"
+  },
+  "equipment": {
+    "set_main": "长息装备组",
+    "set_off": null,
+    "pieces": [
+      "落潮轻甲",
+      "长息护手",
+      "长息蓄电核",
+      "长息蓄电核"
+    ],
+    "level_max": 70,
+    "refinement_max": 3,
+    "source": "EndSync 社区汇总",
+    "evidence_level": 2,
+    "note": "长息 5/6，同四件 3/6"
+  }
+}

@@ -1,47 +1,47 @@
 import gc
 import threading
+import time
+from contextlib import nullcontext
 from enum import Enum
-from functools import partial
-from typing import List
 
 import cv2
-import imagehash
 import numpy as np
-import win32gui
-from PIL import Image
 from ok import Box
-from skimage.metrics import structural_similarity as ssim
+from ok.core.events import communicate
+from ok.util.color import calculate_color_percentage
 
+from src.cloud import input as cloud_input
+from src.cloud.device import browser_selected
 from src.config import config as app_config
+from src.core.global_config_store import KEY_CONFIG_NAME, get_global_config
 from src.data.FeatureList import FeatureList as fL
 from src.image.frame_processes import isolate_by_hsv_ranges
+from src.image.hsv_config import HSVRange as hR
+from src.interaction.EfInteraction import EfInteraction, hold_native_ctrl, scroll_native_at_cursor
 from src.interaction.Key import move_keys as send_move_keys
+from src.interaction.KeyConfig import KeyConfigManager
 from src.interaction.Mouse import (
     active_and_send_mouse_delta as send_mouse_delta,
-    move_to_target_once as move_to_target_once_impl,
-    run_at_window_pos,
-    smooth_drag
 )
+from src.interaction.Mouse import (
+    run_at_window_pos,
+    smooth_drag,
+)
+from src.interaction.target_movement import calc_direction_step
 from src.yolo.loader import YoloModelLoader
-from src.image.rotated_template import rotated_template_match
 
 feature_values = [f.value for f in fL]
 
 
-def _back_window(prev):
-    current = win32gui.GetForegroundWindow()
-
-    if prev and win32gui.IsWindow(prev) and current != prev:
-        try:
-            win32gui.SetForegroundWindow(prev)
-        except Exception:
-            pass
-
-
 class RuntimeMixin:
     """视觉识别、按键输入、鼠标控制与模型加载能力。"""
+
     BASE_WIDTH = 1920
     BASE_HEIGHT = 1080
+    RESOLUTION_STABLE_SECONDS = 2.0
+    RESOLUTION_STABLE_TIMEOUT = 6.0
+    RESOLUTION_STABLE_INTERVAL = 0.1
+
     def normalize_pos(self, pos):
         """
         将归一化坐标转换为当前窗口坐标。
@@ -61,29 +61,167 @@ class RuntimeMixin:
             round(x * width),
             round(y * height),
         )
-    
+
     def smooth_drag(self, start, end, duration=0.12):
+        from src.cloud.input import browser_move_path
+
+        if browser_selected(self.executor):
+            browser_move_path(
+                self.executor.interaction,
+                self.normalize_pos(start),
+                self.normalize_pos(end),
+                duration,
+                check_enabled=self.executor.check_enabled,
+            )
+            return
         smooth_drag(
             self.get_game_hwnd(),
             self.normalize_pos(start),
             self.normalize_pos(end),
             duration,
         )
-        
+
     _resolution_warned = False
+
+    def feature_stable(self, feature, box, duration):
+        if duration <= 0:
+            return True
+
+        end_time = time.time() + duration
+        while time.time() < end_time:
+            if not self.find_feature(feature_name=feature, box=box, frame=self.next_frame()):
+                return False
+            self.sleep(0.05)
+
+        return True
+
+    def click_feature(
+        self,
+        feature,
+        boxes=None,
+        time_out=5,
+        after_sleep=0,
+        click_after_delay=0,
+        settle_time=0,
+        blind_point=None,
+        blind_delay=1,
+        verify_disappear=True,
+        verify_timeout=0.5,
+        max_click_retry=3,
+    ):
+        boxes = [None] + (boxes or [])
+
+        start_time = time.time()
+        last_blind_time = 0
+
+        while time.time() - start_time < time_out:
+            frame = self.next_frame()
+
+            for box in boxes:
+                result = self.find_feature(
+                    feature_name=feature,
+                    box=box,
+                    frame=frame,
+                )
+
+                if result and self.feature_stable(feature, box, settle_time):
+                    retry_count = 0
+
+                    while retry_count < max_click_retry:
+                        self.sleep(click_after_delay)
+
+                        self.click(result, after_sleep=after_sleep)
+
+                        if not verify_disappear:
+                            return True
+
+                        if self.wait_feature_disappear(
+                            feature,
+                            box,
+                            verify_timeout,
+                        ):
+                            return True
+
+                        self.log_warning(f"{feature} 点击后未消失，重试 {retry_count + 1}/{max_click_retry}")
+
+                        retry_count += 1
+
+            if blind_point and (time.time() - last_blind_time >= blind_delay):
+                self.click(
+                    blind_point[0],
+                    blind_point[1],
+                    after_sleep=after_sleep,
+                )
+                last_blind_time = time.time()
+
+        return False
+
+    def wait_feature_disappear(
+        self,
+        feature,
+        box=None,
+        timeout=1,
+    ):
+        start = time.time()
+
+        while time.time() - start < timeout:
+            frame = self.next_frame()
+
+            if not self.find_feature(
+                feature_name=feature,
+                box=box,
+                frame=frame,
+            ):
+                return True
+
+        return False
+
+    def _wait_for_stable_resolution(self):
+        """等待捕获帧尺寸稳定，避免启动阶段的中间帧触发误报。"""
+        next_frame = getattr(self, "next_frame", None)
+        if not callable(next_frame):
+            width = getattr(self, "width", self.BASE_WIDTH) or self.BASE_WIDTH
+            height = getattr(self, "height", self.BASE_HEIGHT) or self.BASE_HEIGHT
+            return int(width), int(height)
+
+        deadline = time.monotonic() + self.RESOLUTION_STABLE_TIMEOUT
+        last_resolution = None
+        stable_since = None
+        resolution = None
+
+        while time.monotonic() < deadline:
+            try:
+                frame = next_frame()
+                if frame is not None and getattr(frame, "ndim", 0) >= 2:
+                    resolution = (int(frame.shape[1]), int(frame.shape[0]))
+            except Exception:
+                # Resolution checking should not stop a task when a startup frame is unavailable.
+                pass
+
+            if resolution is None:
+                width = getattr(self, "width", self.BASE_WIDTH) or self.BASE_WIDTH
+                height = getattr(self, "height", self.BASE_HEIGHT) or self.BASE_HEIGHT
+                resolution = (int(width), int(height))
+
+            now = time.monotonic()
+            if resolution != last_resolution:
+                last_resolution = resolution
+                stable_since = now
+            elif stable_since is not None and now - stable_since >= self.RESOLUTION_STABLE_SECONDS:
+                return resolution
+
+            time.sleep(self.RESOLUTION_STABLE_INTERVAL)
+
+        return resolution or (self.BASE_WIDTH, self.BASE_HEIGHT)
 
     def check_resolution(self):
         if RuntimeMixin._resolution_warned:
             return
-        width = getattr(self, "width", self.BASE_WIDTH) or self.BASE_WIDTH
-        height = getattr(self, "height", self.BASE_HEIGHT) or self.BASE_HEIGHT
+        width, height = self._wait_for_stable_resolution()
         min_size = app_config.get("supported_resolution", {}).get("min_size", (1600, 900))
         min_w, min_h = min_size
         if width < min_w or height < min_h:
-            self.log_info(
-                f"当前分辨率 {width}x{height} 低于推荐最小值 {min_w}x{min_h}，脚本可能无法正常运行",
-                notify=True
-            )
+            self.log_info(f"当前分辨率 {width}x{height} 低于要求最小值 {min_w}x{min_h}，不保证正常运行", notify=True)
         RuntimeMixin._resolution_warned = True
 
     def resolution_scale(self) -> float:
@@ -108,7 +246,7 @@ class RuntimeMixin:
         Returns:
             int: 缩放后的距离。
         """
-        return max(minimum, int(round(value * self.resolution_scale())))
+        return max(minimum, round(value * self.resolution_scale()))
 
     def find_danger(self):
         """
@@ -125,21 +263,42 @@ class RuntimeMixin:
         danger_group = ["danger_" + str(i) for i in range(1, 3)]
         danger_group_box = self.box_of_screen(640 / 1920, 480 / 1080, 1300 / 1920, 600 / 1080)
         for danger in danger_group:
-            result = self.find_one(danger, threshold=0.8, box=danger_group_box, vertical_variance=0.01,
-                                   horizontal_variance=0.01)
+            result = self.find_one(
+                danger, threshold=0.8, box=danger_group_box, vertical_variance=0.01, horizontal_variance=0.01
+            )
             if result:
                 return True
         return False
 
-    def click(self, x=-1, y=-1, move_back=False, name=None, interval=-1, move=True, down_time=0.01, after_sleep=0,
-              key='left', hcenter=False, vcenter=False):
+    def _check_left_click_danger(self):
+        self.sleep(0.1)
+        if self.find_danger():
+            self.log_info("dangerous")
+            self.kill_game()
+            raise Exception("dangerous")
+
+    def click(
+        self,
+        x=-1,
+        y=-1,
+        move_back=None,
+        name=None,
+        interval=-1,
+        move=True,
+        down_time=0.01,
+        after_sleep=0,
+        key="left",
+        hcenter=False,
+        vcenter=False,
+        _input_target=None,
+    ):
         """
-        带危险态检查的点击封装。
+        仅在左键点击前检查危险态的点击封装。
 
         Args:
             x: 点击位置 X 或目标框。
             y: 点击位置 Y。
-            move_back: 点击后是否恢复窗口前台。
+            move_back: 点击后是否归还鼠标，默认在浏览器设备上启用。
             name: 目标名称。
             interval: 点击间隔。
             move: 是否先移动鼠标。
@@ -155,19 +314,111 @@ class RuntimeMixin:
         Raises:
             Exception: 检测到危险状态时抛出。
         """
-        self.sleep(0.1)
-        if self.find_danger():
-            self.log_info("dangerous")
-            self.kill_game()
-            raise Exception("dangerous")
-        return super().click(x, y, move_back=move_back, name=name, interval=interval, move=move,
-                             down_time=down_time, after_sleep=after_sleep, key=key,
-                             hcenter=hcenter, vcenter=vcenter)
+        if _input_target is not None:
+            if isinstance(x, Box):
+                name = x.name
+                x, y = x.relative_with_variance(0.5, 0.5)
+            self._check_left_click_danger()
+            _input_target.check()
+            communicate.emit_draw_box(
+                "left_click", [Box(max(0, x - 10), max(0, y - 10), 20, 20, name="click", confidence=-1)], "green"
+            )
+            if _input_target.page is not None:
+                with cloud_input.browser_mouse_return(_input_target.interaction):
+                    cloud_input.browser_click_bound(_input_target, x, y, down_time)
+            else:
+                _input_target.check()
+                _input_target.interaction.click(
+                    x, y, move_back=False, name=name, move=move, down_time=down_time, key="left"
+                )
+            self.executor.reset_scene()
+            return True
+        if isinstance(x, (Box, list)) and browser_selected(getattr(self, "_executor", None)):
+            return self.click_box(x, move_back=move_back, move=move, down_time=down_time, after_sleep=after_sleep)
+        if move_back is None:
+            move_back = browser_selected(getattr(self, "_executor", None))
+        if browser_selected(getattr(self, "_executor", None)) and (0 < x < 1 or 0 < y < 1):
+            # Let click_relative convert coordinates and call back into the pixel click.
+            return super().click(
+                x,
+                y,
+                move_back=move_back,
+                name=name,
+                interval=interval,
+                move=move,
+                down_time=down_time,
+                after_sleep=after_sleep,
+                key=key,
+                hcenter=hcenter,
+                vcenter=vcenter,
+            )
+        if key == "left":
+            self._check_left_click_danger()
+        mouse_return = nullcontext()
+        return_before_sleep = False
+        if move_back and browser_selected(getattr(self, "_executor", None)):
+            mouse_return = cloud_input.browser_mouse_return(self.executor.interaction)
+            move_back = False
+            return_before_sleep = True
+        with mouse_return:
+            result = super().click(
+                x,
+                y,
+                move_back=move_back,
+                name=name,
+                interval=interval,
+                move=move,
+                down_time=down_time,
+                after_sleep=0 if return_before_sleep else after_sleep,
+                key=key,
+                hcenter=hcenter,
+                vcenter=vcenter,
+            )
+        if return_before_sleep and result and after_sleep > 0:
+            self.sleep(after_sleep)
+        return result
 
-    def find_feature(self, feature_name=None, horizontal_variance=0, vertical_variance=0, threshold=0,
-                     use_gray_scale=False, x=-1, y=-1, to_x=-1, to_y=-1, width=-1, height=-1, box=None, canny_lower=0,
-                     canny_higher=0, frame_processor=None, template=None, match_method=cv2.TM_CCOEFF_NORMED,
-                     screenshot=False, mask_function=None, frame=None, limit=0, target_height=0, feature=None):
+    def click_box(
+        self,
+        box=None,
+        relative_x=0.5,
+        relative_y=0.5,
+        raise_if_not_found=False,
+        move_back=None,
+        move=True,
+        down_time=0.01,
+        after_sleep=1,
+    ):
+        return super().click_box(
+            box, relative_x, relative_y, raise_if_not_found, move_back, move, down_time, after_sleep
+        )
+
+    def find_feature(
+        self,
+        feature_name=None,
+        horizontal_variance=0,
+        vertical_variance=0,
+        threshold=0,
+        use_gray_scale=False,
+        x=-1,
+        y=-1,
+        to_x=-1,
+        to_y=-1,
+        width=-1,
+        height=-1,
+        box=None,
+        canny_lower=0,
+        canny_higher=0,
+        frame_processor=None,
+        template=None,
+        match_method=cv2.TM_CCOEFF_NORMED,
+        screenshot=False,
+        mask_function=None,
+        frame=None,
+        limit=0,
+        target_height=0,
+        feature=None,
+    ):
         """
         按当前分辨率映射后执行特征识别。
 
@@ -200,14 +451,131 @@ class RuntimeMixin:
         """
         if feature is not None and feature_name is None:
             feature_name = feature
+        if not feature_name:
+            raise ValueError("必须提供 feature_name 或 feature 参数")
+        if fL.esc in feature_name:
+            mask_function = self.make_hsv_isolator(hR.WHITE, invert=False)
         if isinstance(feature_name, (list, tuple)):
             feature_name = [self.get_feature_by_resolution(name) for name in feature_name]
         else:
             feature_name = self.get_feature_by_resolution(feature_name)
-        result = super().find_feature(feature_name, horizontal_variance, vertical_variance, threshold, use_gray_scale, x,
-                                    y, to_x, to_y, width, height, box, canny_lower, canny_higher, frame_processor,
-                                    template, match_method, screenshot, mask_function, frame, limit, target_height)
+        result = super().find_feature(
+            feature_name,
+            horizontal_variance,
+            vertical_variance,
+            threshold,
+            use_gray_scale,
+            x,
+            y,
+            to_x,
+            to_y,
+            width,
+            height,
+            box,
+            canny_lower,
+            canny_higher,
+            frame_processor,
+            template,
+            match_method,
+            screenshot,
+            mask_function,
+            frame,
+            limit,
+            target_height,
+        )
         return result
+
+    def find_one(
+        self,
+        feature_name=None,
+        horizontal_variance=0,
+        vertical_variance=0,
+        threshold=0,
+        use_gray_scale=False,
+        box=None,
+        canny_lower=0,
+        canny_higher=0,
+        frame_processor=None,
+        template=None,
+        mask_function=None,
+        frame=None,
+        match_method=cv2.TM_CCOEFF_NORMED,
+        screenshot=False,
+        limit=1,
+        target_height=0,
+        feature=None,
+    ):
+        """
+        按当前分辨率映射后执行单个特征识别。
+
+        Args:
+            feature_name: 特征名称。
+            horizontal_variance: 水平容差。
+            vertical_variance: 垂直容差。
+            threshold: 匹配阈值。
+            use_gray_scale: 是否使用灰度图。
+            box: 识别框。
+            canny_lower: Canny 下限。
+            canny_higher: Canny 上限。
+            frame_processor: 额外帧处理器。
+            template: 自定义模板。
+            mask_function: 掩码函数。
+            frame: 输入帧。
+            match_method: 模板匹配方法。
+            screenshot: 是否截图后识别。
+            limit: 返回数量限制。
+            target_height: 目标缩放高度。
+            feature: feature_name 的兼容别名。
+
+        Returns:
+            Box: 置信度最高的匹配框；未匹配到时返回 None。
+        """
+        # Validate feature/feature_name mutual exclusivity
+        if feature is not None and feature_name is not None:
+            raise ValueError("只能提供 feature 或 feature_name 中的一个参数，不能同时提供两者")
+        if feature is None and feature_name is None:
+            raise ValueError("必须提供 feature 或 feature_name 中的一个参数")
+
+        # Resolve alias
+        if feature is not None and feature_name is None:
+            feature_name = feature
+        return super().find_one(
+            feature_name,
+            horizontal_variance,
+            vertical_variance,
+            threshold,
+            use_gray_scale,
+            box,
+            canny_lower,
+            canny_higher,
+            frame_processor,
+            template,
+            mask_function,
+            frame,
+            match_method,
+            screenshot,
+            limit,
+            target_height,
+        )
+
+    def swipe(self, from_x, from_y, to_x, to_y, duration=0.5, after_sleep=0.1, settle_time=0):
+        """本地交互直接传秒，其他后端沿用框架的毫秒转换。"""
+        interaction = self.executor.interaction
+        if not isinstance(interaction, EfInteraction):
+            return super().swipe(from_x, from_y, to_x, to_y, duration, after_sleep, settle_time)
+        self.executor.reset_scene()
+        interaction.swipe(from_x, from_y, to_x, to_y, duration=duration, settle_time=settle_time)
+        self.sleep(after_sleep)
+
+    def scroll_at_cursor(self, delta: int) -> None:
+        """Scroll at the current cursor using resolution-scaled Windows wheel units."""
+        target = cloud_input.InputTarget.bind(self.executor)
+        target.check()
+        if target.page is not None:
+            cloud_input.browser_scroll_at_cursor(target, delta)
+            self.executor.reset_scene()
+        else:
+            scroll_native_at_cursor(delta)
 
     def scroll(self, x: int, y: int, count: int) -> None:
         """按屏幕绝对像素坐标滚轮。
@@ -223,6 +591,8 @@ class RuntimeMixin:
         - 地图 UI：已确定地图中心/图标附近的像素坐标时，精确缩放或平移视角。
         - 列表 UI：已通过 OCR/特征拿到某一行条目的绝对坐标时，在该条目处滚动翻页。
         """
+        if browser_selected(self.executor):
+            return super().scroll(x, y, count)
         run_at_window_pos(self.get_game_hwnd(), super().scroll, x, y, 0.5, x, y, count)
 
     def scroll_relative(self, x: float, y: float, count: int) -> None:
@@ -239,8 +609,11 @@ class RuntimeMixin:
         - 地图 UI：用 (0.5, 0.5) 等比例坐标在地图中心连续缩放，适配不同分辨率。
         - 列表 UI：在固定相对区域（如左侧列表 0.1/0.5）滚动查找条目，避免硬编码像素。
         """
-        run_at_window_pos(self.get_game_hwnd(), super().scroll_relative, int(x * self.width), int(y * self.height), 0.5, x,
-                          y, count)
+        if browser_selected(self.executor):
+            return super().scroll_relative(x, y, count)
+        run_at_window_pos(
+            self.get_game_hwnd(), super().scroll_relative, int(x * self.width), int(y * self.height), 0.5, x, y, count
+        )
 
     def get_feature_by_resolution(self, base_name: str):
         """
@@ -278,8 +651,7 @@ class RuntimeMixin:
 
         raise AttributeError(f"未找到任何可用资源: {base_name}")
 
-    def safe_back(self, match=None, feature=None,
-                  box=None, time_out: float = 30, once_time_out: float = 2):
+    def safe_back(self, match=None, feature=None, box=None, time_out: float = 30, once_time_out: float = 2):
         """
         安全返回：持续点击返回直到找到指定目标（OCR文本或特征）。
 
@@ -302,7 +674,7 @@ class RuntimeMixin:
         while True:
             # 检查是否已超时
             if self.active_time() - start_time > time_out:
-                self.log_info(f"safe_back 超时（{time_out}s），目标未出现")
+                self.log_info(self.tr("safe_back 超时（{time_out}s），目标未出现").format(time_out=time_out))
                 return False
 
             remaining = time_out - (self.active_time() - start_time)
@@ -310,19 +682,15 @@ class RuntimeMixin:
             def target_visible():
                 if match is not None and self.ocr(match=match, box=box):
                     return True
-                if feature is not None and self.find_one(
-                        feature,
-                        vertical_variance=0.05,
-                        horizontal_variance=0.05,
-                        box=box,
-                ):
-                    return True
-                return False
+                return bool(
+                    feature is not None
+                    and self.find_one(feature, vertical_variance=0.05, horizontal_variance=0.05, box=box)
+                )
 
             if self.wait_until(
-                    target_visible,
-                    time_out=max(0.01, min(once_time_out, remaining)),
-                    raise_if_not_found=False,
+                target_visible,
+                time_out=max(0.01, min(once_time_out, remaining)),
+                raise_if_not_found=False,
             ):
                 return True
 
@@ -385,9 +753,6 @@ class RuntimeMixin:
         self._yolo_model_key = None
         gc.collect()
 
-    def list_yolo_models(self) -> list[str]:
-        return self.yolo_loader().available_models()
-
     def list_yolo_targets(self, model_key: str | None = None) -> list[str]:
         return self.yolo_loader().target_names(model_key or self._yolo_model_key)
 
@@ -398,10 +763,13 @@ class RuntimeMixin:
         self._yolo_model_key = key
         return self._detector
 
-    def make_hsv_isolator(self, ranges):
+    def make_hsv_isolator(self, ranges, invert=True, kernel_size=2):
         """返回一个可直接调用的 HSV 过滤函数"""
-        return lambda frame, invert=True, kernel_size=2: isolate_by_hsv_ranges(
-            frame, ranges, invert=invert, kernel_size=kernel_size
+        return lambda frame: isolate_by_hsv_ranges(
+            frame,
+            ranges,
+            invert=invert,
+            kernel_size=kernel_size,
         )
 
     def _is_debug_overlay_enabled(self) -> bool:
@@ -431,13 +799,13 @@ class RuntimeMixin:
         return False
 
     def yolo_detect(
-            self,
-            name: str | list[str],
-            frame: np.ndarray | None = None,
-            box: Box | None = None,
-            conf: float = 0.7,
-            detections: list[Box] | None = None,
-            model_key: str | None = None,
+        self,
+        name: str | list[str],
+        frame: np.ndarray | None = None,
+        box: Box | None = None,
+        conf: float = 0.7,
+        detections: list[Box] | None = None,
+        model_key: str | None = None,
     ) -> list[Box]:
         """
         对当前帧执行 YOLO 检测并返回命中的框。
@@ -459,12 +827,8 @@ class RuntimeMixin:
         if not name:
             raise ValueError("yolo_detect 至少需要传入一个 name")
         raw_names = [name] if isinstance(name, str) else name
-        ordered_target_names = [
-            str(n.value) if isinstance(n, Enum) else str(n)
-            for n in raw_names
-            if n is not None
-        ]
-        target_names = {n for n in ordered_target_names}
+        ordered_target_names = [str(n.value) if isinstance(n, Enum) else str(n) for n in raw_names if n is not None]
+        target_names = set(ordered_target_names)
         if not ordered_target_names:
             raise ValueError("yolo_detect 至少需要一个有效 name")
 
@@ -496,7 +860,7 @@ class RuntimeMixin:
             detections = detector.detect(detect_frame, threshold=conf)
         detections = detections or []
 
-        self.log_info(f"yolo_detect: raw detections count = {len(detections)}")
+        self.log_info(self.tr("yolo_detect: raw detections count = {count}").format(count=len(detections)))
         raw_results: list[Box] = []
         filtered_results: list[Box] = []
 
@@ -505,7 +869,8 @@ class RuntimeMixin:
                 continue
             det_name = getattr(det, "name", None)
             det_conf = float(getattr(det, "confidence", 0.0) or 0.0)
-            self.log_info(f"Raw detection: name={det_name}, conf={det_conf:.3f}")
+            # 检测名是模型输出运行时文本不过 tr
+            self.log_info(self.tr("Raw detection: name={name}, conf={conf:.3f}").format(name=det_name, conf=det_conf))
 
             new_box = Box(
                 int(det.x + offset_x),
@@ -527,76 +892,19 @@ class RuntimeMixin:
             self.draw_boxes(f"yolo_raw_{debug_tag}", raw_results, color="yellow", debug=debug_overlay_enabled)
             self.draw_boxes(f"yolo_filtered_{debug_tag}", filtered_results, color="red", debug=debug_overlay_enabled)
 
-        self.log_info(f"yolo_detect: filtered detections count = {len(filtered_results)}")
+        self.log_info(self.tr("yolo_detect: filtered detections count = {count}").format(count=len(filtered_results)))
 
         return sorted(filtered_results, key=lambda item: item.confidence, reverse=True)
 
-    def rotated_template_match_runtime(
-            self,
-            template_image,
-            target_image: np.ndarray | None = None,
-            target_center: tuple | None = None,
-            template_center: tuple | None = None,
-            angle_start: float = 0.0,
-            angle_end: float = 360.0,
-            angle_step: float = 5.0,
-            roi: tuple | None = None,
-            method: int = cv2.TM_CCORR_NORMED,
+    def get_arrow_angle(
+        self,
+        center: tuple | None = None,
+        target_image: np.ndarray | None = None,
+        two_stage: bool = True,
+        benchmark_width: int = 2560,
+        max_cache_scales: int = 10,
+        smoothing_threshold: float = 0.35,
     ):
-        """
-        运行时包装：在当前帧或给定 target_image 上执行旋转模板匹配。
-
-        参数:
-          template_image: 模板图像（ndarray，支持 alpha）或模板文件路径（string）
-          target_image: 可选，若为空则使用 `self.next_frame()`
-          target_center: (x,y)，若为 None 则使用目标图中心
-          template_center: (x,y)，若为 None 则使用模板中心
-          angle_start/angle_end/angle_step: 角度范围与步进
-          roi: (x,y,w,h) 可选裁剪目标区域以提高性能
-          method: cv2.matchTemplate 方法
-
-        Returns:
-            tuple[float, float]: 最佳角度和对应分数。
-
-        Raises:
-            ValueError: 当模板文件无法读取或目标图像为空时抛出。
-        """
-        # 加载/解析 template_image
-        tpl = template_image
-        if isinstance(template_image, str):
-            tpl = cv2.imread(template_image, cv2.IMREAD_UNCHANGED)
-            if tpl is None:
-                raise ValueError(f"无法读取模板文件: {template_image}")
-
-        # 获取目标帧
-        tgt = target_image if target_image is not None else self.next_frame()
-        if tgt is None:
-            raise ValueError("target_image is None and self.next_frame() 返回 None")
-
-        # 计算默认中心：如果未提供，则使用项目约定的归一化默认点 (215/2560, 222/1440)
-        if target_center is None:
-            # 传入归一化坐标，底层 rotated_template_match 会按目标尺寸反归一化
-            target_center = (215.0 / 2560.0, 222.0 / 1440.0)
-
-        if template_center is None:
-            th, tw = tpl.shape[:2]
-            template_center = (tw // 2, th // 2)
-
-        return rotated_template_match(
-            tgt,
-            tpl,
-            target_center,
-            template_center,
-            angle_start,
-            angle_end,
-            angle_step,
-            roi=roi,
-            method=method,
-        )
-
-    def get_arrow_angle(self, center: tuple | None = None, target_image: np.ndarray | None = None,
-                        two_stage: bool = True, benchmark_width: int = 2560, max_cache_scales: int = 10,
-                        smoothing_threshold: float = 0.35):
         """
         便捷 API：使用 ArrowAngleMatcher 检测 arrow.png 在目标图中的旋转角度（二阶段搜索）。
         支持多分辨率自动适应（缓存键 (scale_key, angle)，scale_key 四舍五入避免浮点误差）。
@@ -613,8 +921,8 @@ class RuntimeMixin:
 
         Raises:
             ValueError: 当目标图像为空时抛出。
-        
-        说明: 
+
+        说明:
           - 缓存键 (scale_key, angle)：scale_key = round(scale, 4) 避免浮点误差
           - 不在每次 match() 中清空缓存，仅按需生成旋转结果
           - scaled_template 缓存避免同一分辨率重复 resize
@@ -633,8 +941,18 @@ class RuntimeMixin:
             center = (215.0 / 2560.0, 222.0 / 1440.0)
 
         # 使用缓存匹配器，支持多分辨率自适应与 LRU 限制
-        matcher = ArrowAngleMatcher(template_path=None, template_center=(12, 12),
-                                    benchmark_width=benchmark_width, max_cache_scales=max_cache_scales)
+        matcher_key = (benchmark_width, max_cache_scales)
+        cached = getattr(self, "_arrow_angle_matcher", None)
+        if cached is None or cached[0] != matcher_key:
+            matcher = ArrowAngleMatcher(
+                template_path=None,
+                template_center=(12, 12),
+                benchmark_width=benchmark_width,
+                max_cache_scales=max_cache_scales,
+            )
+            self._arrow_angle_matcher = (matcher_key, matcher)
+        else:
+            matcher = cached[1]
 
         detected_angle, score = matcher.match(tgt, center=center, two_stage=two_stage)
 
@@ -658,24 +976,26 @@ class RuntimeMixin:
         return detected_angle, score
 
     def wait_ui_stable(
-            self,
-            method="phash",
-            threshold: int = 5,
-            stable_time: float = 0.5,
-            max_wait: float = 5,
-            refresh_interval: float = 1,
-            box: Box | tuple | list | None = None,
+        self,
+        method="phash",
+        threshold: int | float = 5,
+        stable_time: float = 0.5,
+        max_wait: float = 5,
+        refresh_interval: float = 1,
+        box: Box | tuple | list | None = None,
+        ssim_threshold: float = 0.95,
     ):
         """
         等待指定区域在视觉上稳定下来。
 
         Args:
-            method: 稳定性判断方法。
-            threshold: 稳定阈值。
+            method: 稳定性判断方法（phash/dhash/pixel/ssim）。
+            threshold: 稳定阈值（phash/dhash 为汉明距离，pixel 为像素差异均值）。
             stable_time: 持续稳定时长。
             max_wait: 最长等待时间。
             refresh_interval: 帧刷新间隔。
             box: 需要监测的区域。
+            ssim_threshold: SSIM 方法专用阈值（0-1 范围，默认 0.95）。
 
         Returns:
             bool: 稳定后返回 True，超时返回 False。
@@ -683,6 +1003,7 @@ class RuntimeMixin:
         Raises:
             ValueError: 当 method 不支持或 box 非法时抛出。
         """
+
         def parse_box(frame, box: Box | tuple | list | None):
             if box is None:
                 return frame
@@ -692,29 +1013,31 @@ class RuntimeMixin:
                 y = int(box.y)
                 w = int(box.width)
                 h = int(box.height)
-                return frame[y:y + h, x:x + w]
+                return frame[y : y + h, x : x + w]
 
             if isinstance(box, (tuple, list)) and len(box) == 4:
                 x, y, w, h = map(int, box)
-                return frame[y:y + h, x:x + w]
+                return frame[y : y + h, x : x + w]
 
             raise ValueError("box must be None / (x,y,w,h) / object(x,y,width,height)")
 
         start_time = self.active_time()
         last_frame = parse_box(self.next_frame(), box)
         stable_start = None
+        # 哈希只随新帧计算一次并滚动复用，避免上一帧的哈希每轮重复计算
+        last_hash = None
+        if method in ("phash", "dhash"):
+            from src.image.stability import hamming_distance, perceptual_hash
+
+            last_hash = perceptual_hash(last_frame, method=method)
 
         while True:
             current_frame = parse_box(self.next_frame(), box)
 
             if method in ("phash", "dhash"):
-                img1 = Image.fromarray(last_frame)
-                img2 = Image.fromarray(current_frame)
-
-                h1 = imagehash.phash(img1) if method == "phash" else imagehash.dhash(img1)
-                h2 = imagehash.phash(img2) if method == "phash" else imagehash.dhash(img2)
-
-                is_stable = (h1 - h2) <= threshold
+                h2 = perceptual_hash(current_frame, method=method)
+                is_stable = hamming_distance(last_hash, h2) <= threshold
+                last_hash = h2
 
             elif method == "pixel":
                 if last_frame.shape != current_frame.shape:
@@ -724,14 +1047,12 @@ class RuntimeMixin:
                     is_stable = np.mean(diff) <= threshold
 
             elif method == "ssim":
-                last_gray = cv2.cvtColor(last_frame, cv2.COLOR_BGR2GRAY)
-                current_gray = cv2.cvtColor(current_frame, cv2.COLOR_BGR2GRAY)
+                from src.image.stability import ssim_score
 
-                if last_gray.shape != current_gray.shape:
+                if last_frame.shape != current_frame.shape:
                     is_stable = False
                 else:
-                    score, _ = ssim(last_gray, current_gray, full=True)
-                    is_stable = score >= threshold
+                    is_stable = ssim_score(last_frame, current_frame) >= ssim_threshold
 
             else:
                 raise ValueError(f"Unknown method {method}")
@@ -750,13 +1071,14 @@ class RuntimeMixin:
             last_frame = current_frame
             self.sleep(refresh_interval)
 
-    def info_set(self, key, value):
+    def info_set(self, key, value, *, log=True):
         """
         写入运行时信息，并自动追加当前账号后缀。
 
         Args:
             key: 信息键名。
             value: 信息值。
+            log: 高频状态可仅更新界面，由调用方另行汇总日志。
 
         Returns:
             Any: 基类 info_set 的返回值。
@@ -768,7 +1090,33 @@ class RuntimeMixin:
         if value is not None:
             value = str(value).replace("⭐", "")
 
-        return super().info_set(key, value)
+        if log:
+            return super().info_set(key, value)
+        self.info[key] = value
+
+    def _account_key_config(self) -> dict:
+        """全局键位配置叠加当前账号覆盖后的有效键位表（无账号上下文时为全局原值）。"""
+        base_config = get_global_config(KEY_CONFIG_NAME)
+        override = self._account_override_for(KEY_CONFIG_NAME)
+        if not override:
+            return base_config
+        effective = dict(base_config)
+        for key, value in override.items():
+            # 只应用已知键位，账号页之外的脏键不影响按键解析
+            if key in base_config:
+                effective[key] = self._coerce_override_value(base_config[key], value)
+        return effective
+
+    def _resolve_config_key(self, key: str, key_type: str) -> str:
+        """按当前账号上下文解析实际按键。"""
+        return KeyConfigManager(self._account_key_config()).resolve_key(key, key_type)
+
+    def _press_mapped_key(
+        self, key: str, *, category: str, down_time: float = 0.02, after_sleep: float = 0, interval: int = -1
+    ):
+        """按指定键位类别解析并发送按键。"""
+        actual_key = self._resolve_config_key(key, category)
+        return self.send_key(actual_key, interval=interval, down_time=down_time, after_sleep=after_sleep)
 
     def press_key(self, key: str, down_time: float = 0.02, after_sleep: float = 0, interval: int = -1):
         """
@@ -783,12 +1131,13 @@ class RuntimeMixin:
         Returns:
             Any: send_key 的返回值。
         """
-        actual_key = self.key_manager.resolve_key(key, "common")
-        return self.send_key(actual_key, interval=interval, down_time=down_time, after_sleep=after_sleep)
+        return self._press_mapped_key(
+            key, category="common", down_time=down_time, after_sleep=after_sleep, interval=interval
+        )
 
     def press_industry_key(self, key: str, down_time: float = 0.02, after_sleep: float = 0, interval: int = -1):
         """
-        按配置映射后的行业按键。
+        按配置映射后的工业按键。
 
         Args:
             key: 按键名称。
@@ -799,8 +1148,9 @@ class RuntimeMixin:
         Returns:
             Any: send_key 的返回值。
         """
-        actual_key = self.key_manager.resolve_key(key, "industry")
-        return self.send_key(actual_key, interval=interval, down_time=down_time, after_sleep=after_sleep)
+        return self._press_mapped_key(
+            key, category="industry", down_time=down_time, after_sleep=after_sleep, interval=interval
+        )
 
     def press_combat_key(self, key: str, down_time: float = 0.02, after_sleep: float = 0, interval: int = -1):
         """
@@ -815,8 +1165,9 @@ class RuntimeMixin:
         Returns:
             Any: send_key 的返回值。
         """
-        actual_key = self.key_manager.resolve_key(key, "combat")
-        return self.send_key(actual_key, interval=interval, down_time=down_time, after_sleep=after_sleep)
+        return self._press_mapped_key(
+            key, category="combat", down_time=down_time, after_sleep=after_sleep, interval=interval
+        )
 
     def move_keys(self, keys, duration, need_back=False):
         """
@@ -832,8 +1183,9 @@ class RuntimeMixin:
         """
         send_move_keys(self, keys, duration)
 
-    def _dodge_with_direction(self, direction_key: str, pre_hold: float = 0.004,
-                              dodge_down_time: float = 0.003, after_sleep: float = 0.005):
+    def _dodge_with_direction(
+        self, direction_key: str, pre_hold: float = 0.004, dodge_down_time: float = 0.003, after_sleep: float = 0.005
+    ):
         """
         按指定方向执行闪避。
 
@@ -849,7 +1201,7 @@ class RuntimeMixin:
         move_thread = threading.Thread(target=self.move_keys, args=(direction_key, pre_hold), daemon=True)
         move_thread.start()
         self.sleep(0.005)
-        self.press_key('lshift', down_time=dodge_down_time)
+        self.press_key("lshift", down_time=dodge_down_time)
         move_thread.join(timeout=max(pre_hold + 0.002, 0.05))
         if after_sleep > 0:
             self.sleep(after_sleep)
@@ -866,21 +1218,16 @@ class RuntimeMixin:
         Returns:
             None
         """
-        self._dodge_with_direction('w', pre_hold=pre_hold, dodge_down_time=dodge_down_time, after_sleep=after_sleep)
+        self._dodge_with_direction("w", pre_hold=pre_hold, dodge_down_time=dodge_down_time, after_sleep=after_sleep)
 
-    def dodge_backward(self, pre_hold: float = 0.004, dodge_down_time: float = 0.003, after_sleep: float = 0.005):
+    def screen_center(self) -> tuple[int, int]:
         """
-        向后闪避。
-
-        Args:
-            pre_hold: 闪避前预按时长。
-            dodge_down_time: 闪避键按下时长。
-            after_sleep: 闪避后等待时间。
+        返回当前屏幕中心点坐标。
 
         Returns:
-            None
+            tuple[int, int]: 屏幕中心点坐标。
         """
-        self._dodge_with_direction('s', pre_hold=pre_hold, dodge_down_time=dodge_down_time, after_sleep=after_sleep)
+        return int(self.width / 2), int(self.height / 2)
 
     def move_to_target_once(self, ocr_obj, max_step=100, min_step=20, slow_radius=200, deadzone=4):
         """
@@ -894,23 +1241,27 @@ class RuntimeMixin:
             deadzone: 误差死区。
 
         Returns:
-            Any: move_to_target_once_impl 的返回值。
+            tuple[int, int] | None: 实际接受的位移；无目标返回 None，激活失败返回 (0, 0)。
         """
         scaled_max_step = self.scale_distance(max_step)
         scaled_min_step = min(scaled_max_step, self.scale_distance(min_step))
         scaled_slow_radius = self.scale_distance(slow_radius)
         scaled_deadzone = self.scale_distance(deadzone)
-        return move_to_target_once_impl(
-            self.get_game_hwnd(),
-            ocr_obj,
-            self.screen_center,
+        if ocr_obj is None:
+            return None
+        dx, dy = calc_direction_step(
+            self.screen_center(),
+            (ocr_obj.x + ocr_obj.width // 2, ocr_obj.y + ocr_obj.height // 2),
             max_step=scaled_max_step,
             min_step=scaled_min_step,
             slow_radius=scaled_slow_radius,
             deadzone=scaled_deadzone,
         )
+        if (dx or dy) and not self.active_and_send_mouse_delta(dx, dy, steps=5, delay=0.005):
+            return 0, 0
+        return dx, dy
 
-    def active_and_send_mouse_delta(self, dx=1, dy=1, activate=True, only_activate=False, delay=0.02, steps=3):
+    def active_and_send_mouse_delta(self, dx=1, dy=1, activate=True, only_activate=False, delay=0.02, steps=3) -> bool:
         """
         激活窗口后发送鼠标位移。
 
@@ -923,24 +1274,95 @@ class RuntimeMixin:
             steps: 步进次数。
 
         Returns:
-            Any: send_mouse_delta 的返回值。
+            bool: 请求激活时窗口是否成功成为前台窗口；未请求激活时返回 True。
         """
+        if browser_selected(self.executor):
+            if only_activate or not (dx or dy):
+                return True
+            from src.cloud.input import send_browser_mouse_delta
+
+            return send_browser_mouse_delta(self.executor.interaction, dx, dy, delay, steps)
         return send_mouse_delta(self.get_game_hwnd(), dx, dy, activate, only_activate, delay, steps)
 
-    def click_with_alt(self, x: int | float | Box | List[Box] = -1, y: int | float = -1, move_back: bool = False,
-                       name: str | None = None, interval: int = -1, move: bool = True, down_time: float = 0.01,
-                       after_sleep: float = 0, key: str = 'left'):
-        self.send_key_down("alt")
-        self.sleep(0.5)
-        self.click(x=x, y=y, move_back=move_back, name=name, interval=interval, move=move, down_time=down_time,
-                   after_sleep=after_sleep, key=key)
-        self.send_key_up("alt")
+    def click_with_ctrl(self, box: Box) -> None:
+        target = cloud_input.InputTarget.bind(self.executor)
+        ctrl = cloud_input.held_key(self, "ctrl", target=target) if target.page is not None else hold_native_ctrl()
+        with ctrl:
+            self.sleep(0.03)
+            target.check()
+            self.click(box, down_time=0.03, after_sleep=0, key="left", _input_target=target)
+            self.sleep(0.03)
+        self.sleep(0.15)
 
-    def wait_click_feature(self, feature, horizontal_variance=0, vertical_variance=0, threshold=0, relative_x=0.5,
-                           relative_y=0.5, time_out=0, pre_action=None, post_action=None, box=None,
-                           raise_if_not_found=True, use_gray_scale=False, canny_lower=0, canny_higher=0,
-                           click_after_delay=0, settle_time=-1, after_sleep=0, target_height=0,
-                           alt: bool = False):
+    def click_with_alt(
+        self,
+        x: int | float | Box | list[Box] = -1,
+        y: int | float = -1,
+        move_back: bool | None = None,
+        name: str | None = None,
+        interval: int = -1,
+        move: bool = True,
+        down_time: float = 0.01,
+        after_sleep: float = 0,
+        key: str = "left",
+    ):
+        if not browser_selected(self.executor):
+            self.send_key_down("alt")
+            self.sleep(0.5)
+            self.click(
+                x=x,
+                y=y,
+                move_back=False if move_back is None else move_back,
+                name=name,
+                interval=interval,
+                move=move,
+                down_time=down_time,
+                after_sleep=after_sleep,
+                key=key,
+            )
+            self.send_key_up("alt")
+            return
+
+        from src.cloud.input import held_key
+
+        with held_key(self, "alt"):
+            self.sleep(0.5)
+            self.click(
+                x=x,
+                y=y,
+                move_back=move_back,
+                name=name,
+                interval=interval,
+                move=move,
+                down_time=down_time,
+                after_sleep=0,
+                key=key,
+            )
+        if after_sleep > 0:
+            self.sleep(after_sleep)
+
+    def wait_click_feature(
+        self,
+        feature,
+        horizontal_variance=0,
+        vertical_variance=0,
+        threshold=0,
+        relative_x=0.5,
+        relative_y=0.5,
+        time_out=0,
+        pre_action=None,
+        post_action=None,
+        box=None,
+        raise_if_not_found=True,
+        use_gray_scale=False,
+        canny_lower=0,
+        canny_higher=0,
+        click_after_delay=0,
+        settle_time=-1,
+        after_sleep=0,
+        target_height=0,
+        alt: bool = False,
+    ):
         result = self.wait_until(
             lambda: self.find_one(
                 feature,
@@ -970,10 +1392,31 @@ class RuntimeMixin:
             return True
         return False
 
-    def wait_click_ocr(self, x=0, y=0, to_x=1, to_y=1, width=0, height=0, box=None, name=None, match=None,
-                       threshold=0, frame=None, target_height=0, time_out=0, raise_if_not_found=False,
-                       recheck_time=0, after_sleep=0, post_action=None, log=False, screenshot=False,
-                       settle_time=-1, lib="default", alt: bool = False):
+    def wait_click_ocr(
+        self,
+        x=0,
+        y=0,
+        to_x=1,
+        to_y=1,
+        width=0,
+        height=0,
+        box=None,
+        name=None,
+        match=None,
+        threshold=0,
+        frame=None,
+        target_height=0,
+        time_out=0,
+        raise_if_not_found=False,
+        recheck_time=0,
+        after_sleep=0,
+        post_action=None,
+        log=False,
+        screenshot=False,
+        settle_time=-1,
+        lib="default",
+        alt: bool = False,
+    ):
         """
         等待 OCR 命中后立即点击目标。
 
@@ -1052,90 +1495,102 @@ class RuntimeMixin:
                 self.click(result, after_sleep=after_sleep)
             return result
 
-        self.log_info(f"wait ocr no box {x} {y} {width} {height} {to_x} {to_y} {match}")
+        # match 支持 str / re.Pattern / list，逐项取 .pattern 防止日志出现 re.compile(...)
+        if isinstance(match, (list, tuple)):
+            match_text = [getattr(m, "pattern", m) for m in match]
+        else:
+            match_text = getattr(match, "pattern", match)
+        self.log_info(
+            self.tr("wait ocr no box {x} {y} {width} {height} {to_x} {to_y} {match}").format(
+                x=x, y=y, width=width, height=height, to_x=to_x, to_y=to_y, match=match_text
+            )
+        )
 
-    def screen_center(self) -> tuple[int, int]:
-        """
-        返回当前屏幕中心点坐标。
+    def find_color(self, color, box, threshold=0.8, frame=None, *, inclusive=False):
+        """检查单帧颜色占比；inclusive 为真时允许占比等于阈值。"""
+        if frame is None:
+            if self.frame is None:
+                return False
+            percentage = self.calculate_color_percentage(color, box)
+        else:
+            percentage = calculate_color_percentage(frame, color, self.get_box_by_name(box))
+        return percentage >= threshold if inclusive else percentage > threshold
 
-        Returns:
-            tuple[int, int]: 屏幕中心点坐标。
-        """
-        return int(self.width / 2), int(self.height / 2)
-
-    def find_one(self, feature_name=None, horizontal_variance=0, vertical_variance=0, threshold=0,
-             use_gray_scale=False, box=None, canny_lower=0, canny_higher=0,
-             frame_processor=None, template=None, mask_function=None, frame=None,
-             match_method=cv2.TM_CCOEFF_NORMED, screenshot=False, limit=1,
-             target_height=0, feature=None):
-        """
-        按当前分辨率执行单个特征识别。
-
-        本方法为父类 ``find_one()`` 的兼容封装，支持使用 ``feature`` 作为
-        ``feature_name`` 的别名。特征名称映射逻辑由底层 ``find_feature()`` 统一处理。
+    def wait_color(
+        self,
+        color,
+        box,
+        threshold=0.8,
+        time_out=0,
+        pre_action=None,
+        post_action=None,
+        settle_time=-1,
+        raise_if_not_found=False,
+    ):
+        """等待指定区域中颜色占比达到阈值。
 
         Args:
-            feature_name: 特征名称。
-            horizontal_variance: 水平容差。
-            vertical_variance: 垂直容差。
-            threshold: 匹配阈值。
-            use_gray_scale: 是否使用灰度图匹配。
-            box: 识别区域。
-            canny_lower: Canny 边缘检测下限阈值。
-            canny_higher: Canny 边缘检测上限阈值。
-            frame_processor: 额外图像处理函数。
-            template: 自定义模板图像。
-            mask_function: 掩码处理函数。
-            frame: 输入图像，为 None 时自动截图。
-            match_method: OpenCV 模板匹配方法。
-            screenshot: 是否强制重新截图。
-            limit: 最大返回结果数量。
-            target_height: 匹配前缩放到指定高度，0 表示不缩放。
-            feature: ``feature_name`` 的兼容别名。
+            color: RGB 通道的取值范围，例如 {"r": (0, 255), "g": (0, 255), "b": (0, 255)}。
+            box: 检测区域，支持 Box 或已命名区域。
+            threshold: 匹配颜色的像素占比下限，范围 [0, 1]。
+            time_out: 等待超时秒数，0 使用框架默认值。
+            pre_action: 每次检测前执行的动作。
+            post_action: 检测未满足时执行的动作。
+            settle_time: 条件需要保持的稳定时间，-1 使用框架默认值。
+            raise_if_not_found: 超时后是否抛出异常。
 
         Returns:
-            Box: 匹配到的第一个结果；未匹配到时返回空 Box 或 None（取决于父类实现）。
+            检测成功时返回传入的区域；超时未找到时返回 None。
         """
-        if feature_name is None and feature is not None:
-            feature_name = feature
-        return super().find_one(feature_name, horizontal_variance, vertical_variance, threshold,
-                                use_gray_scale, box, canny_lower, canny_higher, frame_processor,
-                                template, mask_function, frame, match_method, screenshot,
-                                limit, target_height)
-    def send_key(
+
+        def matches():
+            return box if self.find_color(color, box, threshold=threshold, inclusive=True) else None
+
+        return self.wait_until(
+            matches,
+            time_out=time_out,
+            pre_action=pre_action,
+            post_action=post_action,
+            settle_time=settle_time,
+            raise_if_not_found=raise_if_not_found,
+        )
+
+    def click_until_color(
         self,
-        key,
-        down_time=0.1,
-        interval=0,
-        after_sleep=0
+        color,
+        box,
+        threshold=0.8,
+        time_out=0,
+        settle_time=-1,
+        raise_if_not_found=False,
+        relative_x=0.5,
+        relative_y=0.5,
+        after_sleep=1,
     ):
+        """反复点击区域，直到区域颜色占比达到阈值。
+
+        Args:
+            color: RGB 通道的取值范围。
+            box: 检测和点击区域，支持 Box 或已命名区域。
+            threshold: 匹配颜色的像素占比下限，范围 [0, 1]。
+            time_out: 等待超时秒数，0 使用框架默认值。
+            settle_time: 条件需要保持的稳定时间，-1 使用框架默认值。
+            raise_if_not_found: 超时后是否抛出异常。
+            relative_x: 点击位置在区域内的水平比例。
+            relative_y: 点击位置在区域内的垂直比例。
+            after_sleep: 点击后的等待秒数。
+
+        Returns:
+            bool: 颜色达到阈值时为 True；超时未达到时为 False。
         """
-        Sends a key event.
-
-        发送键事件。
-
-        Parameters
-        ----------
-        key:
-            Key to send. 要发送的键。
-
-        down_time:
-            Down time. 按下时间。
-
-        interval:
-            Interval check. 间隔检查。
-
-        after_sleep:
-            Sleep after. 后睡眠。
-
-        Returns
-        -------
-        bool:
-            True if sent. 如果发送返回 True。
-        """
-        return super().send_key(
-            key,
-            down_time,
-            interval,
-            after_sleep
+        return bool(
+            self.wait_color(
+                color,
+                box,
+                threshold=threshold,
+                time_out=time_out,
+                settle_time=settle_time,
+                raise_if_not_found=raise_if_not_found,
+                post_action=lambda: self.click_box(box, relative_x, relative_y, after_sleep=after_sleep),
+            )
         )

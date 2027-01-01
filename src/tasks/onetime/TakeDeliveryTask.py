@@ -1,10 +1,9 @@
 import re
-from qfluentwidgets import FluentIcon
-from src.icons import Icons
-from ok import TriggerTask, Logger
-from src.core.BaseEfTask import BaseEfTask
 
-logger = Logger.get_logger(__name__)
+from ok import TriggerTask
+
+from src.core.BaseEfTask import BaseEfTask
+from src.icons import Icons
 
 
 class TakeDeliveryTask(BaseEfTask, TriggerTask):
@@ -19,21 +18,38 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
     - `min_reward`: 最低报酬金额（万）。
     """
 
+    CFG_ACCEPT_VALLEY = "接取谷地券"
+    CFG_VALLEY_MIN = "接取谷地券最低金额(万)"
+    CFG_VALLEY_MAX = "接取谷地券最高金额(万)"
+    CFG_ACCEPT_WULING = "接取武陵券"
+    CFG_WULING_MIN = "接取武陵券最低金额(万)"
+    CFG_WULING_MAX = "接取武陵券最高金额(万)"
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.name = "运送委托接取"
+        self.name = "接取委托"
+        self.icon = Icons.Fetch
         self.group_name = "运输委托"
-        self.group_icon = Icons.DELIVERY
-        self.description = "自动抢单"
-        self.icon = FluentIcon.ACCEPT
-        self.default_config = {
-            '接取谷地券': False,
-            '接取谷地券最低金额(万)': 5.0,
-            '接取谷地券最高金额(万)': 40.0,
-            '接取武陵券': True,
-            '接取武陵券最低金额(万)': 5.0,
-            '接取武陵券最高金额(万)': 15.0
+        self.group_icon = Icons.Deliver
+        self.description = "自动抢送货委托单"
+
+        self.default_config.update(
+            {
+                self.CFG_ACCEPT_VALLEY: False,
+                self.CFG_VALLEY_MIN: 5.0,
+                self.CFG_VALLEY_MAX: 40.0,
+                self.CFG_ACCEPT_WULING: True,
+                self.CFG_WULING_MIN: 5.0,
+                self.CFG_WULING_MAX: 15.0,
+            }
+        )
+        self.config_type[self.CFG_ACCEPT_VALLEY] = {
+            "sub_configs": {True: [self.CFG_VALLEY_MIN, self.CFG_VALLEY_MAX]},
         }
+        self.config_type[self.CFG_ACCEPT_WULING] = {
+            "sub_configs": {True: [self.CFG_WULING_MIN, self.CFG_WULING_MAX]},
+        }
+        self.validate_unique_sub_config_parents()
 
     def process_ocr_results(self, full_texts, filter_min, reward_pattern):
         """
@@ -55,12 +71,12 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
                 if match:
                     try:
                         val = float(match.group(1))
-                        if val >= filter_min and val <= 100:
-                            rewards.append((t, val))  # 保存 OCR对象 和 提取出的数值
-                        elif val > 100:
-                            self.log_debug(f"金额异常过大({val}万)，可能是OCR误识别，已过滤")
-                    except:
-                        pass
+                    except (TypeError, ValueError):
+                        continue
+                    if val >= filter_min and val <= 100:
+                        rewards.append((t, val))  # 保存 OCR对象 和 提取出的数值
+                    elif val > 100:
+                        self.log_debug(f"金额异常过大({val}万)，可能是OCR误识别，已过滤")
         return rewards, accept_btns, refresh_btn
 
     def detect_ticket_type(self, reward_obj, ticket_types, y_ceiling):
@@ -95,7 +111,7 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
             x_offset=x_offset_val,
             y_offset=y_offset_val,
             width_offset=search_width - reward_obj.width,
-            height_offset=target_real_height - reward_obj.height
+            height_offset=target_real_height - reward_obj.height,
         )
 
         # 边界检查
@@ -121,19 +137,19 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
     def run(self):
         # 前置：按Y，点击“仓储节点”，点击“运送委托列表”
         self.log_info("前置操作：按Y，点击‘仓储节点’，点击‘运送委托列表’")
-        self.press_key('y', down_time=0.05, after_sleep=0.5)
+        self.press_key("y", down_time=0.05)
         storage_box = self.wait_ocr(match=self.lang.TakeDeliveryTask.k_a72a252f, time_out=5)
         if storage_box:
-            self.click(storage_box[0], after_sleep=0.5)
+            self.click(storage_box[0])
         else:
             self.log_error("未找到‘仓储节点’按钮，任务中止。")
             return
 
-        enable_valley = self.config.get("接取谷地券", False)
-        enable_wuling = self.config.get("接取武陵券", True)
+        enable_valley = self.config.get(self.CFG_ACCEPT_VALLEY, False)
+        enable_wuling = self.config.get(self.CFG_ACCEPT_WULING, True)
         delivery_box = self.wait_ocr(match=self.lang.TakeDeliveryTask.k_ae8fb114, time_out=5)
         if delivery_box:
-            self.click(delivery_box[0], after_sleep=0.5)
+            self.click(delivery_box[0])
             # 点击后滚动到底部（多次大幅度向下滚动）
             if enable_wuling:
                 self.switch_to_area_delivery_list("武陵")
@@ -151,16 +167,16 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
         reward_pattern = re.compile(reward_regex, re.I)
 
         # 读取券种配置
-        valley_min = float(self.config.get('接取谷地券最低金额(万)', 5.0))
-        valley_max = float(self.config.get('接取谷地券最高金额(万)', 40.0))
-        wuling_min = float(self.config.get('接取武陵券最低金额(万)', 5.0))
-        wuling_max = float(self.config.get('接取武陵券最高金额(万)', 15.0))
+        valley_min = float(self.config.get(self.CFG_VALLEY_MIN, 5.0))
+        valley_max = float(self.config.get(self.CFG_VALLEY_MAX, 40.0))
+        wuling_min = float(self.config.get(self.CFG_WULING_MIN, 5.0))
+        wuling_max = float(self.config.get(self.CFG_WULING_MAX, 15.0))
 
         ticket_types = []
         if enable_valley:
-            ticket_types.append('ticket_valley')
+            ticket_types.append("ticket_valley")
         if enable_wuling:
-            ticket_types.append('ticket_wuling')
+            ticket_types.append("ticket_wuling")
 
         if not ticket_types:
             self.log_info("警告: 未启用任何券种，任务退出")
@@ -183,7 +199,6 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
                 break
 
             try:
-
                 full_texts = self.ocr(box=self.box_of_screen(0.05, 0.15, 0.95, 0.95))
                 rewards, accept_btns, refresh_btn = self.process_ocr_results(full_texts, filter_min, reward_pattern)
 
@@ -229,9 +244,17 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
                     if ticket_result:
                         # 根据具体的图标类型判断对应的金额阈值
                         is_qualified = False
-                        if ticket_result.name == 'ticket_valley' and enable_valley and val >= valley_min and val <= valley_max:
-                            is_qualified = True
-                        elif ticket_result.name == 'ticket_wuling' and enable_wuling and val >= wuling_min and val <= wuling_max:
+                        if (
+                            ticket_result.name == "ticket_valley"
+                            and enable_valley
+                            and val >= valley_min
+                            and val <= valley_max
+                        ) or (
+                            ticket_result.name == "ticket_wuling"
+                            and enable_wuling
+                            and val >= wuling_min
+                            and val <= wuling_max
+                        ):
                             is_qualified = True
 
                         if is_qualified:
@@ -249,37 +272,30 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
                     # 匹配成功后，尝试接取任务（最多3次）
                     self.log_info(f"准备接取任务：{matched_msg}")
 
-                    success = False
                     for attempt in range(1, 4):  # 尝试3次
                         self.log_debug(f"接取运送委托 (尝试 {attempt}/3)")
                         self.click(target_btn, after_sleep=0)  # 点击后不等待
-                        self.sleep(1.0)  # 等待1秒
 
                         # 检查是否出现"请尽快送达"
-                        delivery_text = self.wait_ocr(match=self.lang.TakeDeliveryTask.k_046ed3ab, time_out=1, raise_if_not_found=False)
+                        delivery_text = self.wait_ocr(
+                            match=self.lang.TakeDeliveryTask.k_046ed3ab, time_out=2, raise_if_not_found=False
+                        )
                         if delivery_text:
                             self.log_info(f"抢单成功！(第 {attempt} 次尝试)")
-                            success = True
                             return True
                         else:
                             self.log_debug(f"第 {attempt} 次尝试未成功，继续...")
 
                     # 3次都失败
-                    if not success:
-                        self.log_info("抢单失败（可能已被抢走），等待4秒后继续检测...")
-                        self.sleep(4)
-                        # 继续循环，不返回，让后面的刷新逻辑处理
+                    self.log_info("抢单失败（可能已被抢走），继续检测列表状态...")
+                    # 继续循环，不返回，让后面的刷新逻辑处理
 
                 else:
                     self.log_debug("未找到符合条件(金额+类型)的委托")
 
                     # 1. 更新刷新按钮位置记忆
-                    if refresh_btn:
-                        last_refresh_box = refresh_btn
-                    else:
-                        last_refresh_box = getattr(self, 'last_known_refresh_btn', None)
+                    last_refresh_box = refresh_btn or getattr(self, "last_known_refresh_btn", None)
 
-                    # 2. 检查是否需要滚动 (每轮刷新之间最多滚动1次)
                     # 2. 检查是否需要滚动 (每轮刷新之间最多滚动1次)
                     if scroll_step < 1:
                         scroll_step += 1
@@ -290,17 +306,21 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
                         cx = int(self.width * 0.5)
                         cy = int(self.height * 0.5)
                         self.scroll(cx, cy, scroll_direction * 3)
-                        self.sleep(1.0)  # 等待滚动动画
+                        # 等列表画面稳定即走（持续 0.2s 无变化），
+                        # 替代固定 sleep(1.0)，画面本就稳定时几乎不耗时。
+                        self.wait_ui_stable(
+                            box=self.box_of_screen(0.05, 0.15, 0.95, 0.95),
+                            stable_time=0.2,
+                            max_wait=5,
+                            refresh_interval=0.1,
+                        )
                         continue  # 滚动后重新OCR
 
                     # 3. 滚动次数已满，准备刷新
                     self.log_debug("已完成当前列表扫描，准备检测刷新")
 
-                    refresh_not_found_count = 0  # 重置计数
-
                     if last_refresh_box:
-
-                        last_click = getattr(self, 'last_refresh_time', 0)
+                        last_click = getattr(self, "last_refresh_time", 0)
                         elapsed = self.active_time() - last_click
 
                         if elapsed < 5.6:
@@ -310,14 +330,22 @@ class TakeDeliveryTask(BaseEfTask, TriggerTask):
 
                         # CD已好（或睡醒），执行点击
                         self.log_info(f"执行刷新 (坐标: {int(last_refresh_box.x)}, {int(last_refresh_box.y)})")
-                        self.click(last_refresh_box,  )
+                        self.click(
+                            last_refresh_box,
+                        )
                         self.last_refresh_time = self.active_time()
 
                         # 刷新成功后，滚动状态反转
                         scroll_direction *= -1
                         scroll_step = 0  # 重置计数
 
-                        self.sleep(1.0)  # 等待刷新内容加载
+                        # 刷新后等列表画面稳定即走，替代固定 sleep(1.0)。
+                        self.wait_ui_stable(
+                            box=self.box_of_screen(0.05, 0.15, 0.95, 0.95),
+                            stable_time=0.2,
+                            max_wait=5,
+                            refresh_interval=0.1,
+                        )
                     else:
                         refresh_not_found_count += 1
                         self.log_info(f"警告: 尚未定位到刷新按钮位置 ({refresh_not_found_count}/10)")

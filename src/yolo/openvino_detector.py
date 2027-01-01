@@ -1,27 +1,24 @@
-from typing import Tuple
+import gc
 
 import cv2
-import gc
 import numpy as np
-from openvino import Core
-
 from ok import Box, Logger, sort_boxes
+from openvino import Core
 
 logger = Logger.get_logger(__name__)
 
 
 class OpenVinoYolo8Detect:
     def __init__(
-            self,
-            weights="echo.onnx",
-            labels: dict[int, str] | None = None,
-            model_h=640,
-            model_w=640,
-            iou_thres=0.45,
+        self,
+        weights="echo.onnx",
+        labels: dict[int, str] | None = None,
+        model_h=640,
+        model_w=640,
+        iou_thres=0.45,
     ):
         self.dic_labels = labels or {0: "battle_end"}
         self.weights = weights
-        self.model_size = (model_w, model_h)
         self.iou_threshold = iou_thres
         self.openfile_name_model = weights
 
@@ -63,18 +60,18 @@ class OpenVinoYolo8Detect:
             logger.error(f"Error initializing OpenVINO: {e}")
             raise RuntimeError("Could not initialize OpenVINO model") from e
 
-    def letterbox(self, img: np.ndarray, new_shape: Tuple[int, int] = (640, 640)) -> Tuple[np.ndarray, Tuple[int, int]]:
+    def letterbox(self, img: np.ndarray, new_shape: tuple[int, int] = (640, 640)) -> tuple[np.ndarray, tuple[int, int]]:
         shape = img.shape[:2]
 
         r = min(new_shape[0] / shape[0], new_shape[1] / shape[1])
 
-        new_unpad = int(round(shape[1] * r)), int(round(shape[0] * r))
+        new_unpad = round(shape[1] * r), round(shape[0] * r)
         dw, dh = (new_shape[1] - new_unpad[0]) / 2, (new_shape[0] - new_unpad[1]) / 2
 
         if shape[::-1] != new_unpad:
             img = cv2.resize(img, new_unpad, interpolation=cv2.INTER_LINEAR)
-        top, bottom = int(round(dh - 0.1)), int(round(dh + 0.1))
-        left, right = int(round(dw - 0.1)), int(round(dw + 0.1))
+        top, bottom = round(dh - 0.1), round(dh + 0.1)
+        left, right = round(dw - 0.1), round(dw + 0.1)
         img = cv2.copyMakeBorder(img, top, bottom, left, right, cv2.BORDER_CONSTANT, value=(114, 114, 114))
 
         return img, (top, left)

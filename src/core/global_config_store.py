@@ -1,57 +1,220 @@
 from __future__ import annotations
 
-import threading
 import shutil
+import threading
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
 from ok import ConfigOption
 from ok.util.config import Config
-from ok.util.file import get_relative_path, read_json_file, write_json_file
+from ok.util.file import read_json_file, write_json_file
+from qfluentwidgets import FluentIcon
 
-from src.interaction.KeyConfig import DEFAULT_COMBAT_KEYS, DEFAULT_COMMON_KEYS, DEFAULT_INDUSTRY_KEYS
 from src.core.BattleConfig import (
     BATTLE_CONFIG_DESCRIPTION,
     BATTLE_CONFIG_NAME,
     BATTLE_CONFIG_TYPE,
     DEFAULT_BATTLE_CONFIG,
+    KEY_COND_ENABLED,
+    KEY_DAMAGE_ROTATION,
+    KEY_ENABLE_ROTATION,
+    KEY_LEGACY_COMBAT_MODE,
+    KEY_SKILL_ALLOWLIST,
+    infer_legacy_combat_mode,
 )
-
+from src.core.config_migration import copy_migrated_config_keys
+from src.core.NavConfig import (
+    DEFAULT_NAV_CONFIG,
+    NAV_CONFIG_DESCRIPTION,
+    NAV_CONFIG_NAME,
+    NAV_CONFIG_TYPE,
+    NAV_CONTENT_KEY,
+    NAV_WS_ACCOUNT_KEY,
+)
+from src.core.paths import config_path
+from src.core.PositionConfig import (
+    DEFAULT_POSITION_CONFIG,
+    POSITION_CONFIG_DESCRIPTION,
+    POSITION_CONFIG_NAME,
+    POSITION_CONFIG_TYPE,
+)
+from src.data.delivery_area import DELIVERY_AREA_CONFIG
+from src.data.world_map import STAGE_CATEGORY_ENERGY_POOLING, stages_dict
+from src.icons import Icons
+from src.interaction.KeyConfig import DEFAULT_COMBAT_KEYS, DEFAULT_COMMON_KEYS, DEFAULT_INDUSTRY_KEYS
 
 KEY_CONFIG_NAME = "Game Hotkey Config"
 ENSURE_MAIN_ONCE_ACTION_SLEEP_NAME = "Ensure Main Once Action Sleep"
+TOPMOST_ENABLED_KEY = "窗口置顶"
+ZIP_LINE_CONFIG_NAME = "Zip Line Config"
+ZIP_LINE_SCROLL_KEY = "是否启用滚动放大视角"
+ZIP_LINE_TARGET_SELECT_KEY = "滑索目标选择方式"
+ZIP_LINE_TARGET_SELECT_OCR = "OCR"
+ZIP_LINE_TARGET_SELECT_DIRECT = "直接对准"
+ZIP_LINE_GROUP_KEY = "滑索配置分类"
+ZIP_LINE_DELIVERY_GROUP = "送货滑索"
+ZIP_LINE_GATHER_GROUP = "淤积点滑索"
+
+
+def _delivery_entry_name(entry: Any) -> str | None:
+    if isinstance(entry, Mapping):
+        entry = entry.get("name")
+    if entry is None:
+        return None
+    name = str(entry).strip()
+    return name or None
+
+
+def _zip_line_route_keys() -> list[str]:
+    keys = []
+    for area in DELIVERY_AREA_CONFIG.values():
+        locations = area.get("delivery_locations", [])
+        location_names = [name for location in locations if (name := _delivery_entry_name(location))]
+        keys.extend(location_names)
+        keys.extend(f"通向{location}送货点" for location in location_names)
+        for targets in area.get("delivery_targets_by_location", {}).values():
+            for target in targets:
+                if name := _delivery_entry_name(target):
+                    keys.append(name)
+    keys.extend(stages_dict.get(STAGE_CATEGORY_ENERGY_POOLING, []))
+    return list(dict.fromkeys(str(key) for key in keys if key))
+
+
+ZIP_LINE_ROUTE_KEYS = _zip_line_route_keys()
+ZIP_LINE_GATHER_KEYS = list(stages_dict.get(STAGE_CATEGORY_ENERGY_POOLING, []))
+ZIP_LINE_DELIVERY_KEYS = [key for key in ZIP_LINE_ROUTE_KEYS if key not in ZIP_LINE_GATHER_KEYS]
+ZIP_LINE_DEFAULT_CONFIG = {
+    ZIP_LINE_SCROLL_KEY: False,
+    ZIP_LINE_TARGET_SELECT_KEY: ZIP_LINE_TARGET_SELECT_DIRECT,
+    **dict.fromkeys(ZIP_LINE_ROUTE_KEYS, ""),
+    ZIP_LINE_GROUP_KEY: ZIP_LINE_DELIVERY_GROUP,
+}
+ZIP_LINE_CONFIG_DESCRIPTION = {
+    ZIP_LINE_SCROLL_KEY: (
+        "启用后在对齐滑索时会自动滚动放大视角\n"
+        "可能会提高对齐成功率，但也可能导致对齐成功率下降较为明显\n"
+        "建议启用此项时不要使用非白发或有白帽角色"
+    ),
+    ZIP_LINE_TARGET_SELECT_KEY: (
+        "选择如何寻找下一滑索：\n"
+        "直接对准：使用滑索世界坐标计算方位，误差在 ±3° 内后执行；"
+        "点击未生效时调整俯仰角重试\n"
+        "OCR：使用画面中的距离数字进行对中和点击"
+    ),
+    ZIP_LINE_GROUP_KEY: "选择要显示的滑索配置分类。",
+    **dict.fromkeys(ZIP_LINE_ROUTE_KEYS, "滑索距离序列，用逗号分隔。"),
+}
+ZIP_LINE_CONFIG_TYPE = {
+    ZIP_LINE_GROUP_KEY: {
+        "type": "drop_down",
+        "options": [ZIP_LINE_DELIVERY_GROUP, ZIP_LINE_GATHER_GROUP],
+        "sub_configs": {
+            ZIP_LINE_DELIVERY_GROUP: [
+                ZIP_LINE_SCROLL_KEY,
+                ZIP_LINE_TARGET_SELECT_KEY,
+                *ZIP_LINE_DELIVERY_KEYS,
+            ],
+            ZIP_LINE_GATHER_GROUP: [
+                ZIP_LINE_SCROLL_KEY,
+                ZIP_LINE_TARGET_SELECT_KEY,
+                *ZIP_LINE_GATHER_KEYS,
+            ],
+        },
+    },
+    ZIP_LINE_TARGET_SELECT_KEY: {
+        "type": "drop_down",
+        "options": [ZIP_LINE_TARGET_SELECT_DIRECT, ZIP_LINE_TARGET_SELECT_OCR],
+    },
+}
+
+KEY_CONFIG_DEFAULTS = {**DEFAULT_COMMON_KEYS, **DEFAULT_INDUSTRY_KEYS, **DEFAULT_COMBAT_KEYS}
 
 key_config_option = ConfigOption(
     KEY_CONFIG_NAME,
-    {**DEFAULT_COMMON_KEYS, **DEFAULT_INDUSTRY_KEYS, **DEFAULT_COMBAT_KEYS},
-    description="In Game Hotkey Config",
+    KEY_CONFIG_DEFAULTS,
+    description="游戏内快捷键配置",
+    icon=Icons.Keyboard,
 )
 battle_config_option = ConfigOption(
     BATTLE_CONFIG_NAME,
     DEFAULT_BATTLE_CONFIG,
-    description="Battle Config",
+    description="全局战斗配置",
     config_description=BATTLE_CONFIG_DESCRIPTION,
     config_type=BATTLE_CONFIG_TYPE,
+    icon=Icons.Battle,
 )
 ensure_main_once_action_sleep_option = ConfigOption(
     ENSURE_MAIN_ONCE_ACTION_SLEEP_NAME,
-    {"SingleActionWithDelay": 1.5},
-    description="Ensure Main Once Action Sleep",
+    {"SingleActionWithDelay": 1.5, TOPMOST_ENABLED_KEY: True},
+    description="基础配置",
+    icon=FluentIcon.DATE_TIME,
 )
-
+zip_line_config_option = ConfigOption(
+    ZIP_LINE_CONFIG_NAME,
+    ZIP_LINE_DEFAULT_CONFIG,
+    description="滑索路线与距离序列配置",
+    config_description=ZIP_LINE_CONFIG_DESCRIPTION,
+    config_type=ZIP_LINE_CONFIG_TYPE,
+    icon=Icons.Zipline,
+)
+nav_config_option = ConfigOption(
+    NAV_CONFIG_NAME,
+    DEFAULT_NAV_CONFIG,
+    description="导航配置：定位真值、分辨率比例尺，以及网格、滑索、规划和行走参数",
+    config_description=NAV_CONFIG_DESCRIPTION,
+    config_type=NAV_CONFIG_TYPE,
+    icon=Icons.Navigation,
+)
+position_config_option = ConfigOption(
+    POSITION_CONFIG_NAME,
+    DEFAULT_POSITION_CONFIG,
+    description="应用级世界定位服务：标定地图与视觉锚定链，或抓包后端",
+    config_description=POSITION_CONFIG_DESCRIPTION,
+    config_type=POSITION_CONFIG_TYPE,
+    icon=Icons.Navigation,
+)
 GLOBAL_CONFIG_OPTIONS = [
     key_config_option,
     battle_config_option,
     ensure_main_once_action_sleep_option,
+    zip_line_config_option,
+    nav_config_option,
+    position_config_option,
 ]
 
 _LOCK = threading.Lock()
 _CONFIGS: dict[str, Config] = {}
 _OPTIONS = {option.name: option for option in GLOBAL_CONFIG_OPTIONS}
 _MIGRATION_MARKER = "global_config_store_v2_task_scoped"
-_MIGRATION_STATE_PATH = get_relative_path("configs", "_global_config_migrations.json")
-_MIGRATION_BACKUP_DIR = get_relative_path("configs", "global_config_migration_backup")
 _BATTLE_LEGACY_TASK_CONFIGS = ["DailyTask", "AutoCombatTask", "BattleTask"]
+_ZIP_LINE_LEGACY_TASK_CONFIGS = ["DeliveryTask", "DailyTask", "BattleTask"]
+_ITEM_NAVIGATOR_TASK = "ItemNavigatorTask"
+_ITEM_NAVIGATOR_MAP_SOURCE_KEY = "地图数据来源"
+_ITEM_NAVIGATOR_MAP_SOURCE_ACCOUNT = "账号配置"
+_ITEM_NAVIGATOR_MAP_SOURCE_MANUAL = "手动 content"
+_ITEM_NAVIGATOR_CONTENT_KEY = "content"
+_ITEM_NAVIGATOR_ACCOUNT_KEY = "地图账号"
+_ZIP_LINE_ACCOUNT_MIGRATION_MARKER = "zip_line_account_overrides_v1"
+_ZIP_LINE_KEY_MIGRATIONS = {
+    # 历史任务配置中的固定键名，保留明确映射以确保迁移稳定。
+    "通向送货点": "通向武陵城送货点",
+    "通向送货点试验园区": "通向试验园区送货点",
+}
+_BATTLE_KEY_MIGRATIONS = {
+    # 历史全局战斗配置键名：后台结束战斗通知 → 完成通知（不限前后台）。
+    "后台结束战斗通知": "完成通知",
+}
+
+
+def get_migration_state_path() -> str:
+    """全局配置迁移状态文件路径；目录名取 config_folder，避免写死 configs。"""
+    return config_path("_global_config_migrations.json")
+
+
+def get_migration_backup_dir() -> str:
+    """全局配置迁移备份目录路径；目录名取 config_folder。"""
+    return config_path("global_config_migration_backup")
 
 
 def _same_type(value: Any, default_value: Any) -> bool:
@@ -60,18 +223,19 @@ def _same_type(value: Any, default_value: Any) -> bool:
 
 def _coerce_legacy_value(key: str, value: Any, default_value: Any) -> Any:
     if key == "技能释放" and isinstance(default_value, list) and isinstance(value, str):
+        # 旧格式为无逗号连续字符（如 "31" → ["3", "1"]）。
         skills = [char for char in value if char.strip()]
         return skills or default_value
     return value
 
 
 def _read_migration_state() -> dict[str, Any]:
-    state = read_json_file(_MIGRATION_STATE_PATH)
+    state = read_json_file(get_migration_state_path())
     return state if isinstance(state, dict) else {}
 
 
 def _write_migration_state(state: dict[str, Any]) -> None:
-    write_json_file(_MIGRATION_STATE_PATH, state)
+    write_json_file(get_migration_state_path(), state)
 
 
 def _backup_legacy_task_configs(state: dict[str, Any]) -> None:
@@ -79,10 +243,10 @@ def _backup_legacy_task_configs(state: dict[str, Any]) -> None:
     if state.get(backup_marker):
         return
 
-    backup_dir = Path(_MIGRATION_BACKUP_DIR)
+    backup_dir = Path(get_migration_backup_dir())
     backup_dir.mkdir(parents=True, exist_ok=True)
     for task_config_name in _BATTLE_LEGACY_TASK_CONFIGS:
-        source_path = Path(get_relative_path("configs", f"{task_config_name}.json"))
+        source_path = Path(config_path(f"{task_config_name}.json"))
         if source_path.is_file():
             shutil.copy2(source_path, backup_dir / source_path.name)
 
@@ -91,22 +255,33 @@ def _backup_legacy_task_configs(state: dict[str, Any]) -> None:
 
 
 def _iter_legacy_config_data(option: ConfigOption):
-    if option.name == BATTLE_CONFIG_NAME:
-        task_config_names = _BATTLE_LEGACY_TASK_CONFIGS
-    else:
-        task_config_names = []
+    task_config_names = _BATTLE_LEGACY_TASK_CONFIGS if option.name == BATTLE_CONFIG_NAME else []
 
     for task_config_name in task_config_names:
-        config_path = Path(get_relative_path("configs", f"{task_config_name}.json"))
-        data = read_json_file(str(config_path))
+        legacy_path = Path(config_path(f"{task_config_name}.json"))
+        data = read_json_file(str(legacy_path))
         if isinstance(data, dict):
-            mtime = config_path.stat().st_mtime if config_path.is_file() else -1
+            mtime = legacy_path.stat().st_mtime if legacy_path.is_file() else -1
             yield data, mtime
+
+
+def _iter_legacy_zip_line_task_data():
+    """遍历 legacy 任务配置文件中的滑索键值（不含账号覆盖，避免账号路线污染全局迁移）。"""
+    for task_config_name in _ZIP_LINE_LEGACY_TASK_CONFIGS:
+        legacy_path = Path(config_path(f"{task_config_name}.json"))
+        data = read_json_file(str(legacy_path))
+        if isinstance(data, dict):
+            yield data, legacy_path.stat().st_mtime if legacy_path.is_file() else -1
 
 
 def _collect_legacy_values(option: ConfigOption) -> dict[str, Any]:
     candidates_by_key: dict[str, list[tuple[float, Any]]] = {}
     for data, mtime in _iter_legacy_config_data(option) or []:
+        if option.name == BATTLE_CONFIG_NAME:
+            data = dict(data)
+            copy_migrated_config_keys(data, _BATTLE_KEY_MIGRATIONS)
+            if KEY_LEGACY_COMBAT_MODE not in data and any(key in data for key in _BATTLE_MODE_LEGACY_KEYS):
+                data[KEY_LEGACY_COMBAT_MODE] = infer_legacy_combat_mode(data)
         for key, default_value in option.default_config.items():
             if key not in data:
                 continue
@@ -120,27 +295,274 @@ def _collect_legacy_values(option: ConfigOption) -> dict[str, Any]:
     return legacy_values
 
 
-def _migrate_legacy_task_config(config: Config, option: ConfigOption) -> None:
+def _collect_legacy_zip_line_values() -> dict[str, Any]:
+    candidates_by_key: dict[str, list[tuple[float, Any]]] = {}
+    for data, mtime in _iter_legacy_zip_line_task_data() or []:
+        for raw_key, value in data.items():
+            key = _ZIP_LINE_KEY_MIGRATIONS.get(raw_key, raw_key)
+            default_value = ZIP_LINE_DEFAULT_CONFIG.get(key)
+            if key not in ZIP_LINE_DEFAULT_CONFIG:
+                continue
+            if type(value) is type(default_value) and value != default_value:
+                candidates_by_key.setdefault(key, []).append((mtime, value))
+    return {key: max(candidates, key=lambda item: item[0])[1] for key, candidates in candidates_by_key.items()}
+
+
+def _migrate_legacy_zip_line_account_overrides() -> None:
+    """Copy per-task legacy routes into the shared per-account namespace."""
+    from src.tasks.account.account_scope_store import update_overrides
+
+    def apply(data):
+        """Apply migration to account override data."""
+        accounts = data.get("accounts") or {}
+        if not isinstance(accounts, dict):
+            return data
+        for account_tasks in accounts.values():
+            if not isinstance(account_tasks, dict):
+                continue
+            candidates: dict[str, list[Any]] = {}
+            for task_name in _ZIP_LINE_LEGACY_TASK_CONFIGS:
+                task_config = account_tasks.get(task_name, {})
+                if not isinstance(task_config, dict):
+                    continue
+                for raw_key, value in task_config.items():
+                    key = _ZIP_LINE_KEY_MIGRATIONS.get(raw_key, raw_key)
+                    default_value = ZIP_LINE_DEFAULT_CONFIG.get(key)
+                    if key == ZIP_LINE_GROUP_KEY or key not in ZIP_LINE_DEFAULT_CONFIG:
+                        continue
+                    if type(value) is type(default_value):
+                        candidates.setdefault(key, []).append(value)
+            migrated = {}
+            for key, values in candidates.items():
+                default_value = ZIP_LINE_DEFAULT_CONFIG[key]
+                migrated[key] = next(
+                    (value for value in values if value != default_value),
+                    values[0],
+                )
+            if migrated:
+                shared = account_tasks.setdefault(ZIP_LINE_CONFIG_NAME, {})
+                if not isinstance(shared, dict):
+                    shared = {}
+                    account_tasks[ZIP_LINE_CONFIG_NAME] = shared
+                for key, value in migrated.items():
+                    shared.setdefault(key, value)
+        return data
+
+    update_overrides(apply)
+
+
+def _migrate_key_names_in_file(option_name: str, migrations: dict[str, str], defaults: dict[str, Any]) -> None:
+    """文件级键名迁移：旧键值复制到新键，旧键保留（回滚安全）。
+
+    - 旧键存在且值非默认，新键缺失或为默认值 → 用旧值填充新键。
+      这样即使文件里新键已被框架补全成空默认值，旧值也能搬入。
+    - 反向（新键 → 旧键）：旧键缺失时补一份，保证回滚安全。
+
+    使用本模块的 config_path，避免跨模块补丁遗漏读写真实配置目录。
+    """
+    if not migrations:
+        return
+
+    config_file = config_path(f"{option_name}.json")
+    config = read_json_file(config_file)
+    if not isinstance(config, dict):
+        return
+
+    if copy_migrated_config_keys(config, migrations, defaults=defaults, copy_policy="replace_defaults"):
+        write_json_file(config_file, config)
+
+
+_BATTLE_MODE_LEGACY_KEYS = (
+    KEY_COND_ENABLED,
+    KEY_ENABLE_ROTATION,
+    KEY_SKILL_ALLOWLIST,
+    KEY_DAMAGE_ROTATION,
+)
+
+
+def _migrate_battle_mode_selector_in_file(config_name: str) -> None:
+    """Populate the new single mode selector before framework verification."""
+    config_file = config_path(f"{config_name}.json")
+    data = read_json_file(config_file)
+    if not isinstance(data, dict) or KEY_LEGACY_COMBAT_MODE in data:
+        return
+    if not any(key in data for key in _BATTLE_MODE_LEGACY_KEYS):
+        return
+    data[KEY_LEGACY_COMBAT_MODE] = infer_legacy_combat_mode(data)
+    write_json_file(config_file, data)
+
+
+def migrate_task_battle_mode_selector(task_class_name: str) -> None:
+    """Migrate one task's historical strategy booleans to the mode selector."""
+    _migrate_battle_mode_selector_in_file(task_class_name)
+
+
+def migrate_account_battle_mode_selectors() -> None:
+    """Migrate account-scoped task overrides without deleting legacy keys."""
+    from src.tasks.account.account_scope_store import update_overrides
+
+    def apply(data):
+        accounts = data.get("accounts") or {}
+        if not isinstance(accounts, dict):
+            return data
+        for task_map in accounts.values():
+            if not isinstance(task_map, dict):
+                continue
+            for task_config in task_map.values():
+                if not isinstance(task_config, dict) or KEY_LEGACY_COMBAT_MODE in task_config:
+                    continue
+                # Sparse account overrides must keep inheriting the omitted
+                # flags. BattleMixin combines them with the active base mode.
+                if all(key in task_config for key in _BATTLE_MODE_LEGACY_KEYS):
+                    task_config[KEY_LEGACY_COMBAT_MODE] = infer_legacy_combat_mode(task_config)
+        return data
+
+    update_overrides(apply)
+
+
+def _migrate_legacy_config_file(option: ConfigOption) -> None:
+    """在框架 Config 构造之前，对配置文件做文件级迁移。
+
+    先做键名复制（旧键值 → 新键，旧键保留），再从 legacy 任务配置文件
+    收集旧值写入新键，最后写回文件。这样框架 Config 构造（verify_config
+    会删除文件中不在 default 的键并写回）读到的是已迁移好的文件，
+    避免「先删后迁移」导致旧值丢失。
+    """
+    if option.name == POSITION_CONFIG_NAME:
+        from src.localization.position_config_migration import backup_retired_position_settings, migrate_visual_map_root
+
+        backup_retired_position_settings()
+        migrate_visual_map_root()
+    if option.name == NAV_CONFIG_NAME:
+        from src.localization.position_config_migration import migrate_grid_navigation_root
+
+        migrate_grid_navigation_root()
     state = _read_migration_state()
     if option.name == BATTLE_CONFIG_NAME:
         _backup_legacy_task_configs(state)
+        _migrate_battle_mode_selector_in_file(BATTLE_CONFIG_NAME)
+
+    # Battle Config 键名迁移：幂等执行（旧键值复制到新键，旧键保留），
+    # 放在迁移状态标记检查之前，保证已迁移过的安装也能完成本次键名重命名。
+    if option.name == BATTLE_CONFIG_NAME:
+        _migrate_key_names_in_file(option.name, _BATTLE_KEY_MIGRATIONS, DEFAULT_BATTLE_CONFIG)
 
     migrated_options = state.setdefault(_MIGRATION_MARKER, [])
     if not isinstance(migrated_options, list):
         migrated_options = []
         state[_MIGRATION_MARKER] = migrated_options
+    if option.name == ZIP_LINE_CONFIG_NAME and not state.get(_ZIP_LINE_ACCOUNT_MIGRATION_MARKER):
+        _migrate_legacy_zip_line_account_overrides()
+        state[_ZIP_LINE_ACCOUNT_MIGRATION_MARKER] = True
+        _write_migration_state(state)
+
     if option.name in migrated_options:
         return
 
-    for key, value in _collect_legacy_values(option).items():
-        if config.get(key) == option.default_config.get(key):
+    # 1. 键名迁移：把配置文件中不在 default 的旧键值复制到新键（旧键保留，回滚安全）
+    if option.name == ZIP_LINE_CONFIG_NAME:
+        _migrate_key_names_in_file(option.name, _ZIP_LINE_KEY_MIGRATIONS, ZIP_LINE_DEFAULT_CONFIG)
+
+    # 2. 读取当前配置文件（键名复制后）
+    config_file = config_path(f"{option.name}.json")
+    config = read_json_file(config_file)
+    if not isinstance(config, dict):
+        config = {}
+
+    # 3. 从 legacy 任务配置文件收集旧值写入新键（仅当前值缺失或等于默认值时覆盖）
+    values = (
+        _collect_legacy_zip_line_values() if option.name == ZIP_LINE_CONFIG_NAME else _collect_legacy_values(option)
+    )
+    modified = False
+    for key, value in values.items():
+        default_value = option.default_config.get(key)
+        if key not in config or config.get(key) == default_value:
             config[key] = value
+            modified = True
+    if modified:
+        write_json_file(config_file, config)
 
     migrated_options.append(option.name)
     _write_migration_state(state)
 
 
+def migrate_task_zip_line_values_to_global(task_class_name: str) -> None:
+    """任务侧 load_config 时调用：在框架 verify_config 删除任务文件滑索键之前，
+    把任务文件中的滑索键值转存到全局 Zip Line Config.json。
+
+    背景：任务 default_config 不含滑索键，框架 Config 构造（verify_config）会
+    丢弃并写回删除任务文件中不在 default 的键。若先让任务加载，全局侧
+    _collect_legacy_zip_line_values 就再也读不到这些滑索值。
+
+    本函数在 super().load_config()（触发框架删键）之前执行，把滑索值写入
+    全局（setdefault 语义：全局已有非默认值则不覆盖）。不依赖迁移标记，
+    因此迁移标记已打的历史场景也能兜底继承。
+    """
+    config_file = config_path(f"{task_class_name}.json")
+    data = read_json_file(config_file)
+    if not isinstance(data, dict):
+        return
+
+    candidates = {}
+    for raw_key, value in data.items():
+        key = _ZIP_LINE_KEY_MIGRATIONS.get(raw_key, raw_key)
+        default_value = ZIP_LINE_DEFAULT_CONFIG.get(key)
+        if key not in ZIP_LINE_DEFAULT_CONFIG:
+            continue
+        if type(value) is type(default_value) and value != default_value:
+            candidates[key] = value
+    if not candidates:
+        return
+
+    zlc = get_global_config(ZIP_LINE_CONFIG_NAME)
+    for key, value in candidates.items():
+        default_value = ZIP_LINE_DEFAULT_CONFIG.get(key)
+        if key not in zlc or zlc.get(key) == default_value:
+            zlc[key] = value
+
+
+def migrate_task_nav_values_to_global(task_class_name: str) -> None:
+    """Migrate published item-navigation map credentials into global Nav Config."""
+
+    if task_class_name != _ITEM_NAVIGATOR_TASK:
+        return
+
+    config_file = config_path(f"{task_class_name}.json")
+    data = read_json_file(config_file)
+    if not isinstance(data, dict):
+        return
+
+    nav_config = get_global_config(NAV_CONFIG_NAME)
+
+    source = str(data.get(_ITEM_NAVIGATOR_MAP_SOURCE_KEY) or "").strip()
+    content = str(data.get(_ITEM_NAVIGATOR_CONTENT_KEY) or "").strip()
+    account = str(data.get(_ITEM_NAVIGATOR_ACCOUNT_KEY) or "").strip()
+
+    # Master treated the selected source as authoritative and ignored stale values
+    # hidden under the other branches. Only migrate the branch that was active.
+    candidates: dict[str, str] = {}
+    if source == _ITEM_NAVIGATOR_MAP_SOURCE_MANUAL:
+        if content:
+            candidates[NAV_CONTENT_KEY] = content
+    elif source == _ITEM_NAVIGATOR_MAP_SOURCE_ACCOUNT:
+        if account:
+            candidates[NAV_WS_ACCOUNT_KEY] = account
+    elif not source:
+        if content:
+            candidates[NAV_CONTENT_KEY] = content
+        if account:
+            candidates[NAV_WS_ACCOUNT_KEY] = account
+
+    if not candidates:
+        return
+
+    for key, value in candidates.items():
+        if key not in nav_config or nav_config.get(key) == DEFAULT_NAV_CONFIG.get(key):
+            nav_config[key] = value
+
+
 def get_global_config(name: str) -> Config:
+    """Get a global configuration object by name, loading it if not yet cached."""
     with _LOCK:
         option = _OPTIONS.get(name)
         if option is None:
@@ -151,13 +573,16 @@ def get_global_config(name: str) -> Config:
 
         config = _CONFIGS.get(option.name)
         if config is None:
+            # 先做文件级迁移，再让框架 Config 构造（verify_config 会删掉不在 default 的键）。
+            # 这样旧键值在框架删除前就已复制到新键，避免「先删后迁移」导致旧值丢失。
+            _migrate_legacy_config_file(option)
             config = Config(option.name, option.default_config, validator=option.validator)
-            _migrate_legacy_task_config(config, option)
             _CONFIGS[option.name] = config
         return config
 
 
 def get_all_visible_configs():
+    """Get all visible (non-internal) global configurations as a sorted list."""
     configs = []
     for option in GLOBAL_CONFIG_OPTIONS:
         if not option.name.startswith("_"):

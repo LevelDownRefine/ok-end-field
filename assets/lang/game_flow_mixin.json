@@ -1,82 +1,46 @@
 {
-  "k_d6b103ab": {
-    "zh_CN": {
-      "pattern": "建设"
-    },
-    "zh_TW": {
-      "pattern": "建設"
-    },
-    "en_US": {
-      "pattern": "construction"
-    },
-    "ja_JP": {
-      "pattern": "工事"
-    },
-    "ko_KR": {
-      "pattern": "건설"
-    },
-    "es_ES": {
-      "pattern": "construcción"
-    }
-  },
-  "k_b1a3fede": {
-    "zh_CN": {
-      "pattern": "更换"
-    },
-    "zh_TW": {
-      "pattern": "更換"
-    },
-    "en_US": {
-      "pattern": "replace"
-    },
-    "ja_JP": {
-      "pattern": "交換する"
-    },
-    "ko_KR": {
-      "pattern": "바꾸다"
-    },
-    "es_ES": {
-      "pattern": "reemplazar"
-    }
-  },
   "k_8b2ca27a": {
     "zh_CN": {
       "pattern": "点击空白处继续"
     },
     "zh_TW": {
-      "pattern": "點擊空白處繼續"
+      "pattern": "按下空白處繼續"
     },
     "en_US": {
-      "pattern": "Click on the blank space to continue"
+      "pattern": "Click to continue"
     },
     "ja_JP": {
-      "pattern": "続行するには空白をクリックしてください"
+      "pattern": "クリックして続ける"
     },
     "ko_KR": {
-      "pattern": "계속하려면 빈 공간을 클릭하세요."
+      "pattern": "빈 곳을 눌러 계속하기"
     },
     "es_ES": {
-      "pattern": "Haga clic en el espacio en blanco para continuar"
-    }
-  },
-  "k_b56d9ac6": {
-    "zh_CN": {
-      "pattern": "确认"
+      "pattern": "Haz clic para continuar"
     },
-    "zh_TW": {
-      "pattern": "確定"
+    "pt_BR": {
+      "pattern": "Clique para continuar"
     },
-    "en_US": {
-      "pattern": "confirm"
+    "de_DE": {
+      "pattern": "Zum Fortfahren klicken"
     },
-    "ja_JP": {
-      "pattern": "確認する"
+    "fr_FR": {
+      "pattern": "Cliquer pour continuer"
     },
-    "ko_KR": {
-      "pattern": "확인하다"
+    "id_ID": {
+      "pattern": "Klik untuk melanjutkan"
     },
-    "es_ES": {
-      "pattern": "confirmar"
+    "it_IT": {
+      "pattern": "Fai clic per continuare"
+    },
+    "ru_RU": {
+      "pattern": "Нажмите, чтобы продолжить"
+    },
+    "th_TH": {
+      "pattern": "คลิก​เพื่อ​ดำเนินการ​ต่อ"
+    },
+    "vi_VN": {
+      "pattern": "Nhấn để tiếp tục"
     }
   },
   "k_7cd2e0c0": {
@@ -87,96 +51,40 @@
       "pattern": "結束拜訪"
     },
     "en_US": {
-      "pattern": "end visit"
+      "pattern": "End Visit"
     },
     "ja_JP": {
-      "pattern": "訪問を終了する"
+      "pattern": "訪問終了"
     },
     "ko_KR": {
-      "pattern": "방문 종료"
+      "pattern": "방문을 종료하기"
     },
     "es_ES": {
-      "pattern": "finalizar la visita"
-    }
-  },
-  "k_f546849b": {
-    "zh_CN": {
-      "pattern": "会客室"
+      "pattern": "Terminar visita"
     },
-    "zh_TW": {
-      "pattern": "會客室"
+    "pt_BR": {
+      "pattern": "Encerrar Visita"
     },
-    "en_US": {
-      "pattern": "reception room"
+    "de_DE": {
+      "pattern": "Besuch beenden"
     },
-    "ja_JP": {
-      "pattern": "応接室"
+    "fr_FR": {
+      "pattern": "Terminer la visite"
     },
-    "ko_KR": {
-      "pattern": "응접실"
+    "id_ID": {
+      "pattern": "Akhiri Kunjungan"
     },
-    "es_ES": {
-      "pattern": "sala de recepción"
-    }
-  },
-  "k_04afbdcd": {
-    "zh_CN": {
-      "pattern": "制造"
+    "it_IT": {
+      "pattern": "Termina visita"
     },
-    "zh_TW": {
-      "pattern": "製造"
+    "ru_RU": {
+      "pattern": "Завершить посещение"
     },
-    "en_US": {
-      "pattern": "manufacture"
+    "th_TH": {
+      "pattern": "สิ้นสุด​การเยี่ยม​เยียน"
     },
-    "ja_JP": {
-      "pattern": "製造"
-    },
-    "ko_KR": {
-      "pattern": "제조"
-    },
-    "es_ES": {
-      "pattern": "fabricar"
-    }
-  },
-  "k_d3ade189": {
-    "zh_CN": {
-      "pattern": "事务"
-    },
-    "zh_TW": {
-      "pattern": "事務"
-    },
-    "en_US": {
-      "pattern": "affairs"
-    },
-    "ja_JP": {
-      "pattern": "事務"
-    },
-    "ko_KR": {
-      "pattern": "사무"
-    },
-    "es_ES": {
-      "pattern": "negocios"
-    }
-  },
-  "k_0ba18905": {
-    "zh_CN": {
-      "pattern": "离开"
-    },
-    "zh_TW": {
-      "pattern": "離開"
-    },
-    "en_US": {
-      "pattern": "leave"
-    },
-    "ja_JP": {
-      "pattern": "離れる"
-    },
-    "ko_KR": {
-      "pattern": "떠나다"
-    },
-    "es_ES": {
-      "pattern": "dejar"
+    "vi_VN": {
+      "pattern": "Kết Thúc Thăm"
     }
   }
 }

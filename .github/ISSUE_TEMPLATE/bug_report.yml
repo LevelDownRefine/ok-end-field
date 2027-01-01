@@ -3,8 +3,7 @@ description: 创建一个报告以帮助我们修复问题 / Create a report to 
 title: "[Bug]: "
 labels: ["bug"]
 assignees:
-  - AliceJump
-
+  - LevelDownRefine
 body:
   # --- 1. 引导信息 / Guide ---
   - type: markdown

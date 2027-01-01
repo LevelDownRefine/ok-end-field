@@ -38,25 +38,5 @@
     "es_ES": {
       "pattern": "último tiempo"
     }
-  },
-  "k_8c73d90e": {
-    "zh_CN": {
-      "pattern": "最近"
-    },
-    "zh_TW": {
-      "pattern": "最近"
-    },
-    "en_US": {
-      "pattern": "recent"
-    },
-    "ja_JP": {
-      "pattern": "最近の"
-    },
-    "ko_KR": {
-      "pattern": "최근의"
-    },
-    "es_ES": {
-      "pattern": "reciente"
-    }
   }
 }

@@ -1,6 +1,6 @@
 # ok-ef 开发指南
 
-返回：[文档索引](../README.md) / [README](../../README.md)
+返回：[文档索引](../zh-CN/index.md) / [README](https://github.com/AliceJump/ok-end-field/blob/master/README.md)
 
 本文以当前源码、`src/config.py`、测试目录和 workflow 为准，说明项目结构和贡献流程。具体项目自有接口见 [API 参考](API.md)。
 
@@ -26,16 +26,30 @@ flowchart TD
 
 当前关键技术配置：
 
-| 领域 | 当前实现 |
-|------|----------|
-| Python | CI 和 China 打包使用 3.12 |
-| 平台 | Windows；游戏进程 `Endfield.exe`、窗口类 `UnityWndClass` |
-| 捕获 | 优先 WGC，后备 `BitBlt_RenderFull` |
-| OCR | `onnxocr`，启用 OpenVINO 和 NPU 参数 |
-| Feature | COCO 标注区域 + OpenCV 模板匹配 |
-| YOLO | ONNX/OpenVINO，多模型注册和按目标路由 |
-| UI | ok-script GUI + qfluentwidgets 自定义页 |
-| 打包 | PyAppify；China/Global profile |
+| 领域    | 当前实现                                                 |
+| ------- | -------------------------------------------------------- |
+| Python  | CI 和 China 打包使用 3.12                                |
+| 平台    | Windows；游戏进程 `Endfield.exe`、窗口类 `UnityWndClass` |
+| 捕获    | 优先 WGC，后备 `BitBlt_RenderFull`                       |
+| OCR     | `onnxocr`，启用 OpenVINO 和 NPU 参数                     |
+| Feature | 独立 PNG + OpenCV 模板匹配                          |
+| YOLO    | ONNX/OpenVINO，多模型注册和按目标路由                    |
+| UI      | ok-script GUI + qfluentwidgets 自定义页                  |
+| 打包    | PyAppify；China/Global profile                           |
+
+云游戏作为可选浏览器设备注册。浏览器取帧优先使用 WebRTC，无法取得视频帧时
+回退到页面截图。设备识别和少量输入适配位于 `src/cloud/`，进程隔离集中在
+`src/patches/`。本地客户端继续使用原有截图和交互方式。
+
+`src/cloud/window.py` 测量浏览器客户端与实际渲染区域，按配置调整实际窗口尺寸。
+仅处理框架当前浏览器捕获进程所属的窗口，调整后复核并在渲染区仍被裁切时有限重调。
+若目标视口超过显示器尺寸，会记录警告，需使用能够容纳视口的显示器。
+
+收邮件和日常奖励可作为首批云端实机验证用例，一键日常沿用原有任务开关和顺序。
+本地模拟测试中，网页遮罩会拦截点击，WebRTC 取帧仍可返回被遮挡的视频内容；
+停帧也不会改变已有视频帧。相对转镜经 CDP 发送，接近视口边缘时临时拦截回中移动事件，
+随后恢复事件传递。已在云游戏画面验证连续转镜及反向移动。
+受控浏览器启动时启用 Chromium 沙箱。
 
 ## 2. 基类与组合
 
@@ -56,19 +70,19 @@ BaseEfTask(
 
 职责：
 
-| 类 | 文件 | 职责 |
-|----|------|------|
-| `WindowArrowDrawingMixin` | `src/core/base_mixin/window_arrow_drawing_mixin.py` | 导航箭头窗口绘制 |
-| `AccountOverrideMixin` | `src/core/base_mixin/account_override_mixin.py` | 按稳定账号 ID 覆盖任务配置 |
-| `GameFlowMixin` | `src/core/base_mixin/game_flow_mixin.py` | 主界面、地图、登录截图、弹窗和场景流程 |
-| `RuntimeMixin` | `src/core/base_mixin/runtime_mixin.py` | Feature、点击、按键、移动、UI 稳定、YOLO |
-| `ProcessManager` | `src/core/base_mixin/process_manager.py` | 游戏进程终止能力 |
+| 类                        | 文件                                                | 职责                                     |
+| ------------------------- | --------------------------------------------------- | ---------------------------------------- |
+| `WindowArrowDrawingMixin` | `src/core/base_mixin/window_arrow_drawing_mixin.py` | 导航箭头窗口绘制                         |
+| `AccountOverrideMixin`    | `src/core/base_mixin/account_override_mixin.py`     | 按稳定账号 ID 覆盖任务配置               |
+| `GameFlowMixin`           | `src/core/base_mixin/game_flow_mixin.py`            | 主界面、地图、登录截图、弹窗和场景流程   |
+| `RuntimeMixin`            | `src/core/base_mixin/runtime_mixin.py`              | Feature、点击、按键、移动、UI 稳定、YOLO |
+| `ProcessManager`          | `src/core/base_mixin/process_manager.py`            | 游戏进程终止能力                         |
 
 不要再引用旧的 `src/tasks/mixin/runtime_mixin.py`、`game_flow_mixin.py`、`process_manager.py` 或 `window_arrow_drawing_mixin.py` 路径。
 
 ### 2.2 业务 Mixin
 
-`src/tasks/mixin/` 保留跨任务业务能力：
+`src/tasks/mixin/` 保留跨领域通用能力，`src/tasks/navigation/mixin/` 保留导航领域能力：
 
 ```text
 BaseEfTask
@@ -83,78 +97,33 @@ BaseEfTask
     └── AccountMixin
 ```
 
-`EndCommandMixin`、`WsPositionMixin` 是无 `BaseEfTask` 基类的协作 Mixin，通过最终任务组合获得任务能力。
+`EndCommandMixin`、`WsPositionMixin`、`RuntimeStateMixin` 是无 `BaseEfTask` 基类的
+协作 Mixin，通过最终任务组合获得任务能力。`WsPositionMixin` 是定位底层的南向适配器，
+业务任务读取实时位置时应使用 `RuntimeStateMixin`，不要直接消费 WS。
 
-### 2.3 实际任务 MRO
+### 2.3 任务组合与日常编排
 
-主要组合以类声明顺序为准：
+任务的继承关系以各类声明为准，例如 [DailyTask](../../src/tasks/onetime/DailyTask.py)、[BattleTask](../../src/tasks/onetime/BattleTask.py) 和 [AutoCombatTask](../../src/tasks/trigger/AutoCombatTask.py)。不在文档中维护完整 MRO 副本；新增基类前应检查实际 `__mro__`，避免 C3 线性化冲突。
 
-```text
-DailyTask(
-    Common, MapMixin, ZipLineMixin, BattleMixin, LiaisonMixin,
-    EndCommandMixin, AccountMixin, MouseScanMixin
-)
+`DailyTask` 在初始化时通过 [DailyFeature](../../src/tasks/daily/daily_feature.py) 包装独立任务类，由 `build_task_plan()` 提供执行顺序，再交给 [DailyTaskRunner](../../src/tasks/daily/daily_task_runner.py) 执行。日常子任务的配置由对应任务类维护。
 
-BattleTask(Common, MapMixin, ZipLineMixin, BattleMixin)
-DeliveryTask(AccountMixin, ZipLineMixin, MapMixin)
-AutoCombatTask(BattleMixin, TriggerTask)
-ItemNavigatorTask(WsPositionMixin, BaseEfTask, TriggerTask)
-```
+所有协作式 `__init__` 都应调用 `super()`。配置字典使用 `update` 增量合并，避免覆盖前序类注册的数据。
 
-`DailyTask` 的日常子功能不再全部作为 Python 基类混入。它在 `__init__` 中组合 `DailyBuyFeature`、`DailyBattleFeature`、`DailyTradeFeature`、`DailyShopFeature`、`DailyRoutineFeature`、`DailyLiaisonFeature`、`DailyDemoFeature` 对象，并由 `DailyTaskRunner` 执行 `build_task_plan()`。
+## 3. 任务与页面注册
 
-所有协作式 `__init__` 都应调用 `super()`。配置字典使用 `update` 增量合并，避免破坏 MRO 前序类注册的数据。
-
-## 3. 注册清单
-
-`src/config.py` 是 GUI 注册的唯一权威来源。
-
-### 一次性任务
-
-| 顺序 | 类 | 模块 |
-|------|----|------|
-| 1 | `DailyTask` | `src.tasks.onetime.DailyTask` |
-| 2 | `TakeDeliveryTask` | `src.tasks.onetime.TakeDeliveryTask` |
-| 3 | `WarehouseTransferTask` | `src.tasks.onetime.WarehouseTransferTask` |
-| 4 | `DeliveryTask` | `src.tasks.onetime.DeliveryTask` |
-| 5 | `BattleTask` | `src.tasks.onetime.BattleTask` |
-| 6 | `DemoDrawTask` | `src.tasks.onetime.DemoDrawTask` |
-| 7 | `Test` | `src.tasks.onetime.Test` |
-| 8 | `YingTuoTask` | `src.tasks.onetime.YingTuoTask` |
-| 9 | `TestStartGame` | `src.tasks.onetime.TestStartGame` |
-| 10 | `RealtimeDetectTask` | `src.tasks.onetime.RealtimeDetectTask` |
-| 11 | `DiagnosisTask` | `src.tasks.onetime.DiagnosisTask` |
-
-`PeriodicScreenshotTask.py` 存在但未注册。`TakeDeliveryTask` 的类声明还包含 `TriggerTask`，但它当前只注册在一次性任务列表中。
-
-### 触发式任务
-
-| 顺序 | 类 | 模块 |
-|------|----|------|
-| 1 | `AutoCombatTask` | `src.tasks.trigger.AutoCombatTask` |
-| 2 | `AutoInteractionTask` | `src.tasks.trigger.AutoInteractionTask` |
-| 3 | `AutoPickTask` | `src.tasks.trigger.AutoPickTask` |
-| 4 | `ItemNavigatorTask` | `src.tasks.trigger.ItemNavigatorTask` |
-
-当前没有 `AutoLoginTask.py` 或触发式自动登录注册。登录切换能力由 `LoginMixin`/`AccountMixin` 供多账号任务调用。
-
-### 自定义页
-
-- `GlobalConfigTab`：全局战斗、键位和基础配置。
-- `AccountConfigTab`：账号数据及按任务覆盖配置。
+[src/config.py](../../src/config.py) 是 GUI 注册的权威来源：一次性任务查看 `onetime_tasks`，触发式任务查看 `trigger_tasks`，自定义页面查看对应配置项。任务是否启用、排列顺序和导入路径均以配置及实际类声明为准，不在此重复维护完整注册表。
 
 ## 4. 当前目录
 
-以下只列开发时需要理解和维护的文件，不包含运行缓存、日志、截图、IDE 元数据和生成目录。
+以下只列开发时需要理解和维护的文件，不包含运行缓存、日志、截图、IDE 元数据和生成的文件、目录。
 
 ```text
 ok-end-field/
 ├── main.py / main_debug.py       # 正式/调试入口，均安装启动补丁
-├── requirements.in/.txt         # 顶层依赖和锁定依赖
-├── run_tests.ps1                 # 逐个运行 tests/*.py
+├── pyproject.toml                # 项目 Python 依赖声明
+├── requirements.txt              # 由 uv 针对平台生成，供发布流水线 pip 使用
 ├── pyappify.yml                  # China/Global 打包 profile
 ├── deploy.txt                    # tag 构建时同步到更新仓库的清单
-├── auto_release.py/.ps1/.sh      # tag 辅助脚本
 ├── src/
 │   ├── config.py                 # ok-script 应用配置、任务和 tab 注册
 │   ├── globals.py                # 应用级共享对象
@@ -162,6 +131,7 @@ ok-end-field/
 │   ├── core/
 │   │   ├── BaseEfTask.py
 │   │   ├── BattleConfig.py
+│   │   ├── NavConfig.py
 │   │   ├── config_migration.py
 │   │   ├── global_config_store.py
 │   │   ├── sequence_parser.py
@@ -171,9 +141,15 @@ ok-end-field/
 │   │       ├── process_manager.py
 │   │       ├── runtime_mixin.py
 │   │       └── window_arrow_drawing_mixin.py
+│   ├── localization/             # 小地图定位、融合、朝向与位置接口
+│   ├── nav/                      # 二维网格、A* 规划与路线跟随
+│   ├── runtime_state/            # 进程内 latest-value 状态网关与主题契约
 │   ├── tasks/
 │   │   ├── onetime/              # 一次性任务和 AutoCombatLogic
-│   │   ├── trigger/              # 四个已注册后台任务
+│   │   ├── localization/         # 定位、标定和朝向任务
+│   │   ├── navigation/           # 导航任务与导航领域 Mixin
+│   │   ├── trigger/              # 通用后台触发任务
+│   │   ├── test/                 # 通用诊断与算法测试任务
 │   │   ├── mixin/                # 业务能力 Mixin
 │   │   ├── account/              # 账号解析、稳定 ID 和覆盖存储
 │   │   └── daily/                # Feature 组合、runner、汇总和 misc 子功能
@@ -188,12 +164,10 @@ ok-end-field/
 │   ├── interaction/              # Win32 输入、键位、鼠标、屏幕区域
 │   ├── image/                    # HSV、登录截图、旋转模板
 │   ├── yolo/                     # 模型定义、注册、加载和 OpenVINO 检测
-│   ├── essence/                  # 装备词条 OCR 纯算法轮子
 │   ├── patches/                  # 启动 monkey patches
 │   └── gui/                      # 全局/账号配置页、WebView 对话框
 ├── assets/
-│   ├── coco_annotations.json
-│   ├── images/                   # Feature 图片
+│   ├── templates/                # 独立 PNG 模板
 │   ├── items/                    # 物品和地图数据
 │   ├── lang/*.json              # 每模块一个统一多 locale JSON
 │   ├── models/yolo/              # ONNX 模型
@@ -201,10 +175,17 @@ ok-end-field/
 ├── i18n/<locale>/LC_MESSAGES/   # gettext ok.po/ok.mo
 ├── configs/                      # 任务、全局、账号作用域配置
 ├── tests/                        # unittest 测试
-├── tools/                        # 辅助工具；部分语言工具仍针对旧 schema
-├── scripts/                      # 下载统计、迁移等脚本
+├── scripts/                      # 维护/CI 脚本，按功能分目录
+│   ├── i18n/                     # 语言与翻译维护（sync_* 官方译名同步、gen_lang_stubs、lang_fill_missing 等）
+│   ├── data-capture/             # 官方 API / Wiki 数据抓取（capture_*、dump_*）
+│   ├── release/                  # tag 辅助、requirements 生成、tag 冒烟
+│   ├── docs/                     # mkdocs 构建辅助（mkdocs_mermaid）
+│   ├── stats/                    # 下载统计 SVG 生成
+│   ├── testing/                  # run_tests.ps1 测试运行
+│   └── maintenance/              # 日志截图恢复、邮件工具
+├── tools/                        # 脚本产出的本地数据（wiki_catalog 等，gitignored）
 ├── ok_tasks/                     # 用户自定义任务
-├── ok_templates/                 # 模板标注子模块
+├── ok_templates/                 # 原始截图和标注，仅供开发
 └── .github/workflows/            # 构建、统计、地图数据和维护 workflow
 ```
 
@@ -213,18 +194,17 @@ ok-end-field/
 ```powershell
 git clone --recurse-submodules https://github.com/AliceJump/ok-end-field.git
 Set-Location ok-end-field
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main_debug.py
+uv sync --locked
+uv run --locked python main_debug.py
 ```
 
 约束：
 
 - 使用 Python 3.12 与当前 CI/打包环境保持一致。
+- 依赖通过 [uv](https://docs.astral.sh/uv/) 管理：`uv sync --locked` 依照 `uv.lock` 创建 `.venv`；`uv run --locked python ...` 在该环境中执行 Python。`requirements.txt` 是面向发布流水线的派生产物，不要手动编辑。
 - Windows 交互需要进程权限不低于游戏，开发时通常以管理员权限启动 IDE/终端。
 - 从仓库根目录运行，资源和配置路径大量以当前工作目录解析。
-- 游戏窗口配置要求 16:9，最低 `1600x900`。
+- 游戏窗口配置要求 16:9，最低 `1600x900`（900P）。
 - WGC 常规截图不适合登录界面；登录 Mixin 使用 Win32 屏幕捕获，通常需要窗口可见并可激活。
 
 ## 6. 开发流程
@@ -252,14 +232,15 @@ class MyTask(BaseEfTask):
 注册格式：
 
 ```python
-["src.tasks.onetime.MyTask", "MyTask"],
+["src.tasks.onetime.MyTask", "MyTask"]
 ```
 
 触发式任务还需在最终 MRO 中包含 `ok.TriggerTask`，并注册到 `trigger_tasks`。完整最小示例见 [QUICKSTART](QUICKSTART.md)。
 
 ### 6.2 新增业务 Mixin
 
-- 跨任务业务能力放 `src/tasks/mixin/`。
+- 跨领域通用能力放 `src/tasks/mixin/`。
+- 导航、定位和滑索能力放 `src/tasks/navigation/mixin/`。
 - 基础运行时能力才放 `src/core/base_mixin/`。
 - Mixin 不定义最终任务的 `name`、`description` 或 `run()`。
 - 若继承 `BaseEfTask`，使用协作式 `super()`。
@@ -284,12 +265,19 @@ self.default_config_group.update({...})
 - `Game Hotkey Config`
 - `Battle Config`
 - `Ensure Main Once Action Sleep`
+- `Zip Line Config`
+- `Nav Config`
+- `Position Config`
 
-战斗任务通过 `BattleMixin.get_battle_config()` 读取。任务可选择全局或独立战斗配置；绑定账号上下文后，账号任务覆盖优先级最高。不要在多个任务中复制全局战斗默认值。
+战斗任务通过 `BattleMixin.get_battle_config()` 读取。任务可通过「使用独立配置」开关选择全局或独立战斗配置；「使用独立配置」关闭时，`get_battle_config()` 直接返回全局配置，账号任务覆盖不会生效。仅当「使用独立配置」开启时，绑定账号上下文后，账号任务覆盖才为最高优先级。不要在多个任务中复制全局战斗默认值。
+
+网格导航的定位真值、分辨率档位比例尺与轴映射，以及网格规划、行走和脱困参数均由 `Nav Config` 统一提供；导航任务侧只保留目标 X/Z 等单次目标参数。定位链路见[小地图定位](小地图定位.md)，规划与执行见[网格导航](网格导航.md)。
+
+`Position Config` 保存应用级 `WorldPoseService` 的运行参数（WS、里程计、融合、视觉校正和抓包后端）。该服务不是 TriggerTask，首次有消费者读取 `world_pose` 时才创建和采样；没有消费者时不会后台取帧。
 
 ### 6.4 Feature 资源
 
-`src/config.py` 的 `template_tab` 会生成 `src/data/FeatureList` 标签枚举，Feature 图像和标注以 `assets/images/`、`assets/coco_annotations.json` 及 `ok_templates/` 数据为准。
+`src/config.py` 的 `template_tab` 会生成 `src/data/FeatureList` 标签枚举，Feature 图像和标注以 `ok_templates/` 目录为准。用 Split 导出到 `assets/templates/`，原图不随安装包发布。
 
 ```python
 from src.data.FeatureList import FeatureList as fL
@@ -315,57 +303,80 @@ self.wait_ocr(match=self.lang.login_mixin.k_20275ef2, time_out=5)
 可改键操作不得直接发送默认字面值：
 
 ```python
-self.press_key("f")             # common
-self.press_industry_key("y")    # industry
-self.press_combat_key("e")      # combat
+self.press_key("f")  # common
+self.press_industry_key("y")  # industry
+self.press_combat_key("e")  # combat
 ```
 
 `KeyConfigManager` 只有 `resolve_key(key, key_type)`。方向移动、固定角色数字键、固定滑索键和 `alt` 等系统修饰键可按明确的不改键语义使用底层接口。若游戏设置允许改键，对应 UI 图标也不应做成固定按键字样模板。
 
 ### 6.7 登录和多账号
 
-`LoginMixin.login_flow(username, password=None)` 通过登录界面的“最近账号”列表选择账号，不输入密码。旧账号行中的逗号后密码字段会被忽略且不存储。
+`LoginMixin.login_flow(username)` 通过登录界面的“最近账号”列表选择账号，不输入密码。匹配手机号前三位和后四位；重复可见号码结合“最近”标识与切换前账号身份消歧，无法唯一确定时拒绝猜测。旧账号行中首个逗号后的内容会被忽略且不存储。
 
 多账号任务应使用 `iter_multi_account_context()` 或现有 `AccountMixin` 流程，并在读取账号覆盖配置前设置 `current_account_id`。账号覆盖优先稳定 ID，用户名仅作为后备。
 
 ## 7. 测试清单
 
-当前 `tests/` 有 18 个测试模块：
+当前 `tests/` 有 42 个测试模块：
 
-| 文件 | 主要覆盖 |
-|------|----------|
-| `TestAccountBattleConfig.py` | 账号配置可见性、快照合并、战斗配置优先级 |
-| `TestAccountConfigBlacklist.py` | 任务账号配置黑名单 |
-| `TestAutoCombat.py` | 战斗图片识别、技能条、等级和排轴解析 |
-| `TestCheckLang.py` | 源码语言 key 与统一 JSON 的 `zh_CN/zh_TW` 引用 |
-| `TestDailyTaskFinallyFile.py` | 日常汇总文件生成和清理 |
-| `TestDeliveryAreaConfig.py` | 送货地区、搜索区域、目标和券种配置 |
-| `TestEssenceImageFeatures.py` | 装备词条 Feature 资产存在性 |
-| `TestEssenceRecognizer.py` | 装备词条 OCR 纯解析和等级附加 |
-| `TestGuiI18n.py` | GUI 翻译调用和运行时采集污染 |
-| `TestItemMapQuery.py` | 物品地图查询和筛选 |
-| `TestOutpostExchange.py` | 据点兑换优先级与排除逻辑 |
-| `TestPoLocaleConsistency.py` | gettext catalog 完整性和一致性 |
-| `TestRuntimeMixinFeatureClick.py` | 普通/Alt Feature 点击路径 |
-| `TestSequenceParser.py` | 中英文逗号序列和整数序列解析 |
-| `TestTakeDeliveryFunctions.py` | 运送委托 OCR 样本处理 |
-| `TestWarehouseSwitchOCR.py` | 仓库状态 OCR 样本 |
-| `TestYoloDetect.py` | 检测注入、ROI/overlay 和参数验证 |
-| `TestYoloModelRegistry.py` | 模型配置合并及目标路由 |
+| 文件                               | 主要覆盖                                                                          |
+| ---------------------------------- | --------------------------------------------------------------------------------- |
+| `TestAccountBattleConfig.py`       | 账号配置可见性、快照合并、任务账号配置黑名单、战斗配置优先级                      |
+| `TestAccountOverrideMixin.py`      | 账号覆盖 Mixin：仅任务运行时启用覆盖、其余回退默认                                |
+| `TestAutoCombat.py`                | 排轴技能序列解析（`_parse_skill_sequence`）                                       |
+| `TestAutoPick.py`                  | 自动拾取规则（可生产植物默认跳过与开关）                                          |
+| `TestCheckLang.py`                 | 源码语言 key 与统一 JSON 的 `zh_CN/zh_TW` 引用                                    |
+| `TestConditionalRotation.py`       | 排轴条件旋转 AST 归一化与 `AutoCombatLogic.run()` 实时条件路径（含 if/else 分支） |
+| `TestConditionalRotationGui.py`    | 条件旋转 GUI 动作/条件格式化                                                      |
+| `TestDailyBattleToEnd.py`          | 日常刷本到结束：YOLO 命中禁用中键点击、奖励等待                                   |
+| `TestDailyBoatState.py`            | 日常联运状态共享范围                                                              |
+| `TestDailyConfigMigration.py`      | 日常地区布尔键合并迁移                                                            |
+| `TestDailyRegionalRunner.py`       | 日常地区执行器（仅购买/回调/重试）                                                |
+| `TestDailyRewardWaits.py`          | 日常奖励领取等待逻辑                                                              |
+| `TestDailyTaskFinallyFile.py`      | 日常汇总文件生成和清理                                                            |
+| `TestDeliveryAreaConfig.py`        | 送货地区、搜索区域、目标和券种配置                                                |
+| `TestDeliveryRewardsClaim.py`      | 送货奖励领取状态处理                                                              |
+| `TestEfInteraction.py`             | 窗口激活与后台消息交互                                                            |
+| `TestEssenceImageFeatures.py`      | 装备词条 Feature 资产存在性                                                       |
+| `TestFindZipLineBoardButton.py`    | 滑索上车站点按钮多阶段查找                                                        |
+| `TestGameWindow.py`                | 游戏窗口查找（类名与可执行文件匹配）                                              |
+| `TestGifIcon.py`                   | GIF/主题图标合成与缓存失效                                                        |
+| `TestGrayBarDetector.py`           | 灰条检测算法（合成帧）                                                            |
+| `TestGuiI18n.py`                   | GUI 翻译调用和运行时采集污染                                                      |
+| `TestItemMapQuery.py`              | 物品地图查询和筛选                                                                |
+| `TestLogZipDedup.py`               | 日志打包图片去重                                                                  |
+| `TestMapDeviceFingerprint.py`      | 地图设备指纹与注册 payload 构造                                                   |
+| `TestMouseRotationCalibration.py`  | 鼠标视角旋转系数标定角度差纯函数与任务注册                                        |
+| `TestOkWin32GdiPointPatch.py`      | Win32 GDI 坐标补丁幂等安装                                                        |
+| `TestOutpostExchange.py`           | 据点兑换优先级与排除逻辑                                                          |
+| `TestPoLocaleConsistency.py`       | gettext catalog 完整性和一致性                                                    |
+| `TestPreConfigPatch.py`            | 启动前配置环境变量补丁                                                            |
+| `TestPressEsc.py`                  | `press_esc` 走任务键盘控制器                                                      |
+| `TestQfluentNavigationPatch.py`    | qfluentwidgets 导航补丁回归                                                       |
+| `TestRealtimeGrayBarDetectTask.py` | 实时灰条检测任务常量与调试绘制                                                    |
+| `TestRuntimeMixinFeatureClick.py`  | 普通/Alt Feature 点击路径                                                         |
+| `TestScreenshotSidecar.py`         | 截图侧边数据序列化                                                                |
+| `TestSequenceParser.py`            | 中英文逗号序列和整数序列解析                                                      |
+| `TestStateDrivenWaits.py`          | 状态驱动的等待（ensure_main/ensure_map/safe_back 等）                             |
+| `TestYingTuoTask.py`               | 影拓丰碑关卡灰条识别                                                              |
+| `TestYoloDetect.py`                | 检测注入、ROI/overlay 和参数验证                                                  |
+| `TestYoloModelRegistry.py`         | 模型配置合并及目标路由                                                            |
+| `TestZipLineConfig.py`             | 滑索全局配置分组与旧配置迁移                                                      |
 
 推荐从仓库根目录运行：
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "Test*.py"
+uv run --locked python -m unittest discover -s tests -p "Test*.py"
 ```
 
 或使用仓库脚本：
 
 ```powershell
-.\run_tests.ps1
+.\scripts\testing\run_tests.ps1
 ```
 
-`run_tests.ps1` 使用命令名 `python`，不会自动选择 `.venv`；先激活虚拟环境，或直接使用上面的 `.venv` discover 命令。
+`scripts/testing/run_tests.ps1` 通过 `uv run --locked python` 在项目 `.venv` 中执行，无需手动激活虚拟环境。
 
 测试并非全是无资源的纯算法测试。部分依赖 `assets` 图片、OCR 样本、OpenCV、`ok-script` 的 `TaskTestCase` 或 Windows 相关导入。它们通常不要求正在运行游戏，但窗口交互流程仍必须实机验证。
 
@@ -376,7 +387,7 @@ self.press_combat_key("e")      # combat
 ```text
 checkout(LFS)
 -> Python 3.12
--> pip install requirements.txt
+-> pip install -r requirements.txt（requirements.txt 由 uv 从 pyproject.toml 生成）
 -> inline ok-script requirements
 -> 逐个运行 tests/*.py
 -> 按 deploy.txt 同步更新仓库
@@ -387,14 +398,14 @@ checkout(LFS)
 
 其它当前 workflow：
 
-- `download_stats.yml`：每日/手动生成并提交 `assets/downloads.svg`。
+- `download_stats.yml`：每日/手动生成并提交 `.github/stats/downloads.svg`（位于 `deploy.txt` 发版监测路径之外）。
 - `mirrorchyan_uploading.yml`、`mirrorchyan_release_note.yml`：MirrorChyan 发布流程。
 - `update-endfield-map-data.yml`：地图数据更新。
 - `stale.yml`：issue/PR 维护。
 
-`auto_release.py`、`auto_release.ps1`、`auto_release.sh` 是 tag 辅助脚本。发布行为以脚本和 workflow 当前实现为准，不要假定测试在“打 tag 前”自动运行；CI 是 tag 已推送后启动。
+`scripts/release/auto_release.py`、`scripts/release/auto_release.ps1`、`scripts/release/auto_release.sh` 是 tag 辅助脚本。发布行为以脚本和 workflow 当前实现为准，不要假定测试在“打 tag 前”自动运行；CI 是 tag 已推送后启动。
 
-语言工具状态：`tools/lang_batch_translate.py` 仍扫描旧的 locale 子目录 schema，不适用于当前统一 `assets/lang/*.json`；`scripts/migrate_lang.py` 是迁移脚本。日常语言维护不要运行它们，详见 i18n 文档。
+语言工具：`scripts/i18n/` 保留 `sync_*.py`（官方译名同步进 lang JSON 与 ok.po）、`gen_lang_stubs.py`（类型提示存根生成）、`lang_fill_missing.py`（缺失语言补全）和 `restore_empty_po_entries.py`（从 git 历史恢复被清空的翻译）；针对旧 `assets/lang/<module>/<locale>.json` 目录 schema 的批量翻译与迁移工具已随 schema 切换删除。详见 i18n 文档。
 
 ## 9. 维护检查
 
@@ -419,3 +430,8 @@ checkout(LFS)
 - OCR locale/schema：`src/data/lang/__init__.py`
 - 测试范围：`tests/*.py`
 - 发布：`.github/workflows/*.yml`
+
+
+## 常用图标模板
+
+勾、叉、旋转箭头的选型、灰度与反色复用条件，以及截图匹配实测见 [常用模板](常用模板.md)。API 示例见 [图像模板匹配示例](图像模板匹配示例.md)。

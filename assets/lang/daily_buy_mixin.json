@@ -1,42 +1,46 @@
 {
-  "k_8f834df1": {
+  "stable_materials_tab": {
     "zh_CN": {
-      "pattern": "确认购买"
+      "pattern": "稳定"
     },
     "zh_TW": {
-      "pattern": "確定購買"
+      "pattern": "穩定"
     },
     "en_US": {
-      "pattern": "Confirm purchase"
+      "pattern": "Stable"
     },
     "ja_JP": {
-      "pattern": "購入を確認する"
+      "pattern": "安定"
     },
     "ko_KR": {
-      "pattern": "구매 확인"
+      "pattern": "안정"
     },
     "es_ES": {
-      "pattern": "Confirmar compra"
-    }
-  },
-  "k_02894ea7": {
-    "zh_CN": {
-      "string": "物资调度"
+      "pattern": "Estable"
     },
-    "zh_TW": {
-      "string": "物資調度"
+    "pt_BR": {
+      "pattern": "Estável"
     },
-    "en_US": {
-      "string": "Material dispatch"
+    "de_DE": {
+      "pattern": "Stabil"
     },
-    "ja_JP": {
-      "string": "資材の発送"
+    "fr_FR": {
+      "pattern": "Stable"
     },
-    "ko_KR": {
-      "string": "자재 파견"
+    "id_ID": {
+      "pattern": "Stabil"
     },
-    "es_ES": {
-      "string": "Despacho de materiales"
+    "it_IT": {
+      "pattern": "Stabile"
+    },
+    "ru_RU": {
+      "pattern": "Стабильная"
+    },
+    "th_TH": {
+      "pattern": "เสถียร"
+    },
+    "vi_VN": {
+      "pattern": "Ổn Định"
     }
   }
 }

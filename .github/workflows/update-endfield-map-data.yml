@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-endfield-map
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   update:
+    if: ${{ github.repository_owner == 'AliceJump' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -43,15 +45,16 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         if: steps.schedule.outputs.run == 'true'
         with:
           fetch-depth: 2
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.schedule.outputs.run == 'true'
         with:
-          python-version: "3.12"
+          python-version: '3.12'
+          cache: pip
 
       - name: Backup current data
         if: steps.schedule.outputs.run == 'true'
@@ -62,7 +65,7 @@ jobs:
       - name: Generate latest map data
         if: steps.schedule.outputs.run == 'true'
         run: |
-          python scripts/dump_endfield_map_marks_public.py
+          python scripts/data-capture/dump_endfield_map_marks_public.py
 
       - name: Validate data
         if: steps.schedule.outputs.run == 'true'
@@ -128,7 +131,8 @@ jobs:
           print("Validation passed.")
           PY
 
-      - name: Commit
+      - name: Commit to branch
+        id: commit
         if: steps.schedule.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -141,9 +145,33 @@ jobs:
             exit 0
           fi
 
+          BRANCH="chore/update-map-data-$(date -u +%Y%m%d%H%M%S)"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          git checkout -b "$BRANCH"
           git commit -m "chore(map): update endfield map data"
 
-      - name: Push
-        if: steps.schedule.outputs.run == 'true'
+      - name: Push branch and open PR
+        if: steps.commit.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git push
+          set -euo pipefail
+          BRANCH="${{ steps.commit.outputs.branch }}"
+          git push -u origin "$BRANCH"
+          gh pr create --base master --head "$BRANCH" \
+            --title "chore(map): 更新地图数据" \
+            --body "由 update-endfield-map-data 工作流自动生成的地图数据更新。"
+          echo "Created new PR for $BRANCH"
+          # 启用 auto-merge：校验已在 PR 创建前完成（Validate data 步骤），
+          # checks 通过后自动 squash 合并（master ruleset approval=0，squash 允许）
+          # PR 已是 clean status（无待等待的 check）时 enablePullRequestAutoMerge 会被拒绝，
+          # 此时所有合并条件已满足，直接合并即可
+          if ! gh pr merge "$BRANCH" --auto --squash --delete-branch \
+                --subject "chore(map): 更新地图数据" \
+                --body "由 update-endfield-map-data 工作流自动生成的地图数据更新。"; then
+            echo "Auto-merge unavailable (clean status), merging directly"
+            gh pr merge "$BRANCH" --squash --delete-branch \
+              --subject "chore(map): 更新地图数据" \
+              --body "由 update-endfield-map-data 工作流自动生成的地图数据更新。"
+          fi
+          echo "Merged or auto-merge enabled for $BRANCH"

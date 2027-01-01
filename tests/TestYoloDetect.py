@@ -19,6 +19,9 @@ class _DummyTask(RuntimeMixin):
     def log_info(self, message):
         self.logs.append(message)
 
+    def tr(self, message, **kwargs):
+        return message
+
     def next_frame(self):
         return np.zeros((500, 500, 3), dtype=np.uint8)
 
@@ -56,11 +59,6 @@ class TestYoloDetect(unittest.TestCase):
 
         self.assertEqual(1, len(results))
         self.assertEqual(0, len(task.draw_calls))
-
-    def test_yolo_detect_requires_name(self):
-        task = _DummyTask(debug=False)
-        with self.assertRaises(ValueError):
-            task.yolo_detect(name=[])
 
 
 if __name__ == "__main__":

@@ -18,9 +18,43 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
-from src.data.FeatureList import FeatureList as fL
+
 from ok import Box
+
 from src.core.BaseEfTask import BaseEfTask
+from src.data.FeatureList import FeatureList as fL
+
+
+def edit_distance(left: str, right: str, max_distance: int | None = None) -> int | None:
+    """计算 Levenshtein 距离，插入、删除和替换一个字符的代价均为 1。
+
+    Args:
+        left: 待比较的字符串。
+        right: 待比较的另一个字符串。
+        max_distance: 允许的最大编辑距离，须为非负整数；None 表示不限制。
+
+    Returns:
+        阈值内的实际编辑距离（包含 0），超限时返回 None。
+        未设置阈值时返回完整编辑距离。
+    """
+    # 让较短的 left 对应滚动数组，将额外空间限制为 O(min(m, n))。
+    if len(left) > len(right):
+        return edit_distance(right, left, max_distance=max_distance)
+    # 长度差是编辑距离的下界，超限时无需继续计算。
+    if max_distance is not None and len(right) - len(left) > max_distance:
+        return None
+    previous = list(range(len(left) + 1))
+    for i, right_char in enumerate(right, 1):
+        current = [i]
+        for j, left_char in enumerate(left, 1):
+            current.append(min(current[-1] + 1, previous[j] + 1, previous[j - 1] + (left_char != right_char)))
+        # 当前 right 前缀与 left 任意前缀的距离都超限时，可以提前结束：
+        # 后续行的最小值不会减小，因此最终距离也必然超限。
+        if max_distance is not None and min(current) > max_distance:
+            return None
+        previous = current
+    distance = previous[-1]
+    return distance if max_distance is None or distance <= max_distance else None
 
 
 def build_name_patterns(find_name: str):
@@ -29,10 +63,7 @@ def build_name_patterns(find_name: str):
     """
 
     # 1️⃣ 滑窗拆分
-    if len(find_name) >= 2:
-        keys = [find_name[i: i + 2] for i in range(len(find_name) - 1)]
-    else:
-        keys = [find_name]
+    keys = [find_name[i : i + 2] for i in range(len(find_name) - 1)] if len(find_name) >= 2 else [find_name]
 
     patterns = []
 
@@ -102,7 +133,7 @@ class GoodsInfo:
 
     good_name: str
     good_price: int
-    friend_price: Optional[int]
+    friend_price: int | None
     stock_quantity: int
     name_box: "Box"
     friend_name_box: Optional["Box"]
@@ -132,14 +163,9 @@ class Common(BaseEfTask):
         """
 
         result = self.wait_ocr(
-            match=re.compile(r'^[\d.]*k?/\d+k?$', re.IGNORECASE),
-            box=self.box_of_screen(
-                1400 / 1920,
-                0,
-                1,
-                70 / 1080
-            ),
-            log=True
+            match=re.compile(r"^[\d.]*k?/\d+k?$", re.IGNORECASE),
+            box=self.box_of_screen(1400 / 1920, 0, 1, 70 / 1080),
+            log=True,
         )
 
         if result:
@@ -160,7 +186,9 @@ class Common(BaseEfTask):
 
     def plus_max(self):
         for plus_button in [fL.plus_button, fL.market_plus_button]:
-            plus_button = self.wait_feature(feature=plus_button, box=self.box.bottom_right, threshold=0.8, raise_if_not_found=False, time_out=1)
+            plus_button = self.wait_feature(
+                feature=plus_button, box=self.box.bottom_right, threshold=0.8, raise_if_not_found=False, time_out=1
+            )
             if plus_button:
                 break
 

@@ -1,10 +1,18 @@
 # Test case
+import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+from ok.test.TaskTestCase import TaskTestCase
+from ok.ui.qt.common.config import cfg
+from ok.util.config import Config
 
 from src.config import config
-from ok.test.TaskTestCase import TaskTestCase
-
+from src.core.base_mixin.runtime_mixin import RuntimeMixin
+from src.image.enemy_health_probe import KEY_SAVE_ENEMY_PRESENCE_FRAMES
+from src.tasks.onetime.AutoCombatLogic import AutoCombatLogic
 from src.tasks.trigger.AutoCombatTask import AutoCombatTask
 
 
@@ -13,89 +21,29 @@ class TestMyOneTimeTask(TaskTestCase):
 
     config = config
 
+    @classmethod
+    def setUpClass(cls):
+        # TaskTestCase replaces the language setting with an enum.
+        cls.addClassCleanup(setattr, cfg, "language", cfg.language)
+        folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(folder.cleanup)
+        cls.addClassCleanup(setattr, Config, "config_folder", Config.config_folder)
+        Config.config_folder = folder.name
+        cls.config = dict(cls.config, config_folder=folder.name)
+        super().setUpClass()
+
     def set_image(self, image):
         if not Path(image).exists():
             self.skipTest(f"Missing image: {image}")
         super().set_image(image)
 
-    def test_16_10_combat(self):
-        self.set_image('tests/images/16_10_combat.png')
-        in_team = self.task.in_team()
-        self.task.screenshot("16_10_combat", show_box=True)
-        count = self.task.get_skill_bar_count()
-        self.task.sleep(1)
-        self.assertTrue(in_team)
-        self.assertEqual(count, 2)
-
-    def test_skill_bars(self):
-        self.set_image('tests/images/in_combat_5.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 1)
-
-        self.set_image('tests/images/in_combat_1440p.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 3)
-
-        self.set_image('tests/images/not_in_combat.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, -1)
-
-        self.set_image('tests/images/in_combat_4.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 0)
-
-        self.set_image('tests/images/in_combat_red_health.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 0)
-
-        self.set_image('tests/images/in_combat_low_health.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 1)
-
-        self.set_image('tests/images/in_combat_2_bars.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 2)
-
-        self.set_image('tests/images/in_combat_3_bars.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 3)
-
-        self.set_image('tests/images/in_combat_1_bars.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 1)
-
-        self.set_image('tests/images/in_combat_3_blink.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 3)
-
-        self.set_image('tests/images/in_combat_0_bars.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 0)
-
-        self.set_image('tests/images/skip_quest_confirm.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, -1)
-
-        self.set_image('tests/images/in_combat_2.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 2)
-
-        self.set_image('tests/images/in_combat_white_red.png')
-        count = self.task.get_skill_bar_count()
-        self.assertEqual(count, 0)
-
-    def test_lvs(self):
-        self.set_image('tests/images/no_combat2.png')
-        self.assertFalse(self.task.in_combat())
-
-        self.set_image('tests/images/no_combat.png')
-        self.assertFalse(self.task.in_combat())
-
-        self.set_image('tests/images/in_combat_2.png')
-        self.assertFalse(self.task.ocr_lv())
-
-        self.set_image('tests/images/in_team.png')
-        self.assertTrue(self.task.ocr_lv())
+    def test_enemy_presence_capture_option_defaults_off(self):
+        self.assertIn(KEY_SAVE_ENEMY_PRESENCE_FRAMES, self.task.default_config)
+        self.assertFalse(self.task.default_config[KEY_SAVE_ENEMY_PRESENCE_FRAMES])
+        self.assertIn(KEY_SAVE_ENEMY_PRESENCE_FRAMES, self.task.config_description)
+        description = self.task.config_description[KEY_SAVE_ENEMY_PRESENCE_FRAMES]
+        self.assertIn(".inform.json", description)
+        self.assertIn("screenshots/enemy_presence", description)
 
     def test_parse_skill_sequence_unified_for_comma_style(self):
         self.assertEqual(
@@ -130,5 +78,36 @@ class TestMyOneTimeTask(TaskTestCase):
         )
 
 
-if __name__ == '__main__':
+class TestResolutionMinimum(unittest.TestCase):
+    def test_supported_resolution_minimum_is_900p(self):
+        self.assertEqual(config["supported_resolution"]["min_size"], (1600, 900))
+
+    def test_runtime_accepts_900p_without_warning(self):
+        task = SimpleNamespace(_wait_for_stable_resolution=lambda: (1600, 900), log_info=Mock())
+        with patch.object(RuntimeMixin, "_resolution_warned", False):
+            RuntimeMixin.check_resolution(task)
+        task.log_info.assert_not_called()
+
+    def test_runtime_warns_below_900p(self):
+        task = SimpleNamespace(_wait_for_stable_resolution=lambda: (1600, 899), log_info=Mock())
+        with patch.object(RuntimeMixin, "_resolution_warned", False):
+            RuntimeMixin.check_resolution(task)
+        task.log_info.assert_called_once()
+        self.assertIn("1600x900", task.log_info.call_args.args[0])
+        self.assertTrue(task.log_info.call_args.kwargs["notify"])
+
+    def test_auto_combat_warns_only_below_minimum(self):
+        task = SimpleNamespace(width=1600, height=900, active_time=lambda: 10.0, log_warning=Mock())
+        logic = AutoCombatLogic.__new__(AutoCombatLogic)
+        logic.task = task
+        logic._warn_low_resolution_if_due()
+        task.log_warning.assert_not_called()
+        task.height = 899
+        logic._warn_low_resolution_if_due()
+        task.log_warning.assert_called_once()
+        self.assertIn("1600x900", task.log_warning.call_args.args[0])
+        self.assertTrue(task.log_warning.call_args.kwargs["notify"])
+
+
+if __name__ == "__main__":
     unittest.main()

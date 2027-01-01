@@ -1,4 +1,4 @@
-# 配置项：主界面单次动作后延迟
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
@@ -9,584 +9,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Ensure Main Once Action Sleep"
-msgstr "主界面单次动作后延迟"
-
-msgid "valley4"
-msgstr "四号谷地"
-
-msgid "wuling"
-msgstr "武陵"
-
-msgid "一键日常"
-msgstr "一键日常"
-
-msgid "邮件"
-msgstr "邮件"
-
-msgid "领任务"
-msgstr "领任务"
-
-msgid "item_bottled_food_1"
-msgstr "柑实罐头"
-
-msgid "item_bottled_food_2"
-msgstr "优质柑实罐头"
-
-msgid "item_bottled_food_3"
-msgstr "精选柑实罐头"
-
-msgid "item_bottled_food_4"
-msgstr "锦草软饮"
-
-msgid "item_bottled_rec_hp_1"
-msgstr "荞愈胶囊"
-
-msgid "item_bottled_rec_hp_2"
-msgstr "优质荞愈胶囊"
-
-msgid "item_bottled_rec_hp_3"
-msgstr "精选荞愈胶囊"
-
-msgid "item_bottled_rec_hp_4"
-msgstr "芽针针剂"
-
-msgid "item_carbon_enr"
-msgstr "稳定碳块"
-
-msgid "item_carbon_enr_powder"
-msgstr "致密碳粉末"
-
-msgid "item_carbon_mtl"
-msgstr "碳块"
-
-msgid "item_carbon_powder"
-msgstr "碳粉末"
-
-msgid "item_crystal_enr"
-msgstr "密制晶体"
-
-msgid "item_crystal_enr_powder"
-msgstr "致密晶体粉末"
-
-msgid "item_crystal_powder"
-msgstr "晶体外壳粉末"
-
-msgid "item_crystal_shell"
-msgstr "晶体外壳"
-
-msgid "item_equip_script_1"
-msgstr "紫晶装备原件"
-
-msgid "item_equip_script_2"
-msgstr "蓝铁装备原件"
-
-msgid "item_equip_script_3"
-msgstr "高晶装备原件"
-
-msgid "item_equip_script_4"
-msgstr "息壤装备原件"
-
-msgid "item_glass_bottle"
-msgstr "紫晶质瓶"
-
-msgid "item_glass_cmpt"
-msgstr "紫晶零件"
-
-msgid "item_glass_enr_bottle"
-msgstr "高晶质瓶"
-
-msgid "item_glass_enr_cmpt"
-msgstr "高晶零件"
-
-msgid "item_iron_bottle"
-msgstr "蓝铁瓶"
-
-msgid "item_iron_cmpt"
-msgstr "铁制零件"
-
-msgid "item_iron_enr"
-msgstr "钢块"
-
-msgid "item_iron_enr_bottle"
-msgstr "钢质瓶"
-
-msgid "item_iron_enr_cmpt"
-msgstr "钢制零件"
-
-msgid "item_iron_enr_powder"
-msgstr "致密蓝铁粉末"
-
-msgid "item_iron_nugget"
-msgstr "蓝铁块"
-
-msgid "item_iron_ore"
-msgstr "蓝铁矿"
-
-msgid "item_iron_powder"
-msgstr "蓝铁粉末"
-
-msgid "item_liquid_plant_grass_1"
-msgstr "锦草溶液"
-
-msgid "item_liquid_plant_grass_2"
-msgstr "芽针溶液"
-
-msgid "item_liquid_water"
-msgstr "清水"
-
-msgid "item_liquid_xiranite"
-msgstr "液化息壤"
-
-msgid "item_muck_feces_1"
-msgstr "驮兽粪便"
-
-msgid "item_muck_xiranite_1"
-msgstr "膨地啪"
-
-msgid "item_originium_enr_powder"
-msgstr "致密源石粉末"
-
-msgid "item_originium_ore"
-msgstr "源矿"
-
-msgid "item_originium_powder"
-msgstr "源石粉末"
-
-msgid "item_plant_bbflower_1"
-msgstr "酮化灌木"
-
-msgid "item_plant_bbflower_powder_1"
-msgstr "酮化灌木粉末"
-
-msgid "item_plant_bbflower_seed_1"
-msgstr "酮化树种"
-
-msgid "item_plant_grass_1"
-msgstr "锦草"
-
-msgid "item_plant_grass_2"
-msgstr "芽针"
-
-msgid "item_plant_grass_powder_1"
-msgstr "锦草粉末"
-
-msgid "item_plant_grass_powder_2"
-msgstr "芽针粉末"
-
-msgid "item_plant_grass_seed_1"
-msgstr "锦草种子"
-
-msgid "item_plant_grass_seed_2"
-msgstr "芽针种子"
-
-msgid "item_plant_moss_1"
-msgstr "荞花"
-
-msgid "item_plant_moss_2"
-msgstr "柑实"
-
-msgid "item_plant_moss_3"
-msgstr "砂叶"
-
-msgid "item_plant_moss_enr_powder_1"
-msgstr "细磨荞花粉末"
-
-msgid "item_plant_moss_enr_powder_2"
-msgstr "细磨柑实粉末"
-
-msgid "item_plant_moss_powder_1"
-msgstr "荞花粉末"
-
-msgid "item_plant_moss_powder_2"
-msgstr "柑实粉末"
-
-msgid "item_plant_moss_powder_3"
-msgstr "砂叶粉末"
-
-msgid "item_plant_moss_seed_1"
-msgstr "荞花种子"
-
-msgid "item_plant_moss_seed_2"
-msgstr "柑实种子"
-
-msgid "item_plant_moss_seed_3"
-msgstr "砂叶种子"
-
-msgid "item_plant_sp_1"
-msgstr "灰芦麦"
-
-msgid "item_plant_sp_2"
-msgstr "苦叶椒"
-
-msgid "item_plant_sp_3"
-msgstr "琼叶参"
-
-msgid "item_plant_sp_4"
-msgstr "金石稻"
-
-msgid "item_plant_sp_seed_1"
-msgstr "灰芦麦种子"
-
-msgid "item_plant_sp_seed_2"
-msgstr "苦叶椒种子"
-
-msgid "item_plant_sp_seed_3"
-msgstr "琼叶参种子"
-
-msgid "item_plant_sp_seed_4"
-msgstr "金石稻种子"
-
-msgid "item_plant_tundra_wood"
-msgstr "原木"
-
-msgid "item_proc_battery_1"
-msgstr "低容谷地电池"
-
-msgid "item_proc_battery_2"
-msgstr "中容谷地电池"
-
-msgid "item_proc_battery_3"
-msgstr "高容谷地电池"
-
-msgid "item_proc_battery_4"
-msgstr "低容武陵电池"
-
-msgid "item_proc_bomb_1"
-msgstr "工业爆炸物"
-
-msgid "item_quartz_enr"
-msgstr "高晶纤维"
-
-msgid "item_quartz_enr_powder"
-msgstr "高晶粉末"
-
-msgid "item_quartz_glass"
-msgstr "紫晶纤维"
-
-msgid "item_quartz_powder"
-msgstr "紫晶粉末"
-
-msgid "item_quartz_sand"
-msgstr "紫晶矿"
-
-msgid "item_xiranite_powder"
-msgstr "息壤"
-
-msgid "Task Schedule"
-msgstr "计划任务"
-
-msgid "Task Name"
-msgstr "任务名称"
-
-msgid "Status"
-msgstr "状态"
-
-msgid "Trigger Type"
-msgstr "触发类型"
-
-msgid "Next Run"
-msgstr "下次运行"
-
-msgid "Enabled"
-msgstr "启用"
-
-msgid "Actions"
-msgstr "操作"
-
-msgid "Modify"
-msgstr "修改"
-
-msgid "Delete"
-msgstr "删除"
-
-msgid "Create Schedule Task"
-msgstr "创建计划任务"
-
-msgid "Select Task"
-msgstr "选择任务"
-
-msgid "No tasks available"
-msgstr "没有可用任务"
-
-msgid "Hour"
-msgstr "小时"
-
-msgid "Minute"
-msgstr "分钟"
-
-msgid "24h"
-msgstr "24小时"
-
-msgid "Timeout"
-msgstr "超时"
-
-msgid "hours (0 = unlimited)"
-msgstr "小时 (0 = 无限制)"
-
-msgid "Auto exit after task done (-e)"
-msgstr "任务完成后自动退出 (-e)"
-
-msgid "Startup Options"
-msgstr "启动选项"
-
-msgid "Create"
-msgstr "创建"
-
-msgid "Cancel"
-msgstr "取消"
-
-msgid "Modify Schedule Task"
-msgstr "修改计划任务"
-
-msgid "Task Index (-t)"
-msgstr "任务索引 (-t)"
-
-msgid "Start Time"
-msgstr "开始时间"
-
-msgid "Refresh"
-msgstr "刷新"
-
-msgid "Create Task"
-msgstr "创建任务"
-
-msgid "Schedule Tasks"
-msgstr "计划任务"
-
-msgid "Task deleted successfully"
-msgstr "任务删除成功"
-
-msgid "Failed to delete task"
-msgstr "任务删除失败"
-
-msgid "Task enabled"
-msgstr "任务已启用"
-
-msgid "Task disabled"
-msgstr "任务已禁用"
-
-msgid "Failed to toggle task"
-msgstr "切换任务状态失败"
-
-msgid "Success"
-msgstr "成功"
-
-msgid "Error"
-msgstr "错误"
-
-msgid "Tasks refreshed"
-msgstr "任务已刷新"
-
-msgid "Refresh failed"
-msgstr "刷新失败"
-
-msgid "Task not found in cache"
-msgstr "任务不在缓存中"
-
-msgid "Failed to open modify dialog"
-msgstr "打开修改对话框失败"
-
-msgid "Task modified successfully"
-msgstr "任务修改成功"
-
-msgid "Failed to modify task"
-msgstr "任务修改失败"
-
-msgid "Failed to modify task: cannot delete old task"
-msgstr "任务修改失败：无法删除旧任务"
-
-msgid "Task created successfully"
-msgstr "任务创建成功"
-
-msgid "Failed to create task"
-msgstr "任务创建失败"
-
-msgid "Delete Task"
-msgstr "删除任务"
-
-msgid "Are you sure you want to delete task"
-msgstr "确定要删除任务"
-
-msgid "日常任务"
-msgstr "日常任务"
-
-msgid "一键收菜"
-msgstr "一键收菜"
-
-msgid "运送委托接取"
-msgstr "运送委托接取"
-
-msgid "自动抢单"
-msgstr "自动抢单"
-
-msgid "仓库物品转移"
-msgstr "仓库物品转移"
-
-msgid "从发货仓库取出指定物品，切到收货仓库后一键存放 （目前只支持中文版）"
-msgstr "从发货仓库取出指定物品，切到收货仓库后一键存放 （目前只支持中文版）"
-
-msgid "自动送货"
-msgstr "自动送货"
-
-msgid "仅武陵7.31w送货,教程视频 BV1LLc7zFEF9"
-msgstr "仅武陵7.31w送货,教程视频 BV1LLc7zFEF9"
-
-msgid "毕业基质识别"
-msgstr "毕业基质识别"
-
-msgid "遍历武器基质列表，匹配 weapon_data.csv 并处理毕业基质上锁"
-msgstr "遍历武器基质列表，匹配 weapon_data.csv 并处理毕业基质上锁"
-
-msgid "测试"
-msgstr "测试"
-
-msgid "自动跳过剧情"
-msgstr "自动跳过剧情"
-
-msgid "自动拾取"
-msgstr "自动拾取"
-
-msgid "大世界自动拾取"
-msgstr "大世界自动拾取"
-
-msgid "自动登录"
-msgstr "自动登录"
-
-msgid "自动登录领月卡"
-msgstr "自动登录领月卡"
-
-msgid "自动战斗"
-msgstr "自动战斗"
-
-msgid "自动战斗(进入战斗后自动战斗直到结束)"
-msgstr "自动战斗(进入战斗后自动战斗直到结束)"
-
-msgid "Daily"
-msgstr "每天"
-
-msgid "Weekly"
-msgstr "每周"
-
-msgid "Monthly"
-msgstr "每月"
-
-msgid "Once"
-msgstr "一次"
-
-msgid "Ready"
-msgstr "就绪"
-
-msgid "Running"
-msgstr "运行中"
-
-msgid "Disabled"
-msgstr "已禁用"
-
-msgid "Unknown"
-msgstr "未知"
-
-msgid "Custom Interval"
-msgstr "自定义间隔"
-
-msgid "Custom"
-msgstr "自定义"
-
-msgid "Days"
-msgstr "天数"
-
-msgid "Hours"
-msgstr "小时数"
-
-msgid "(0 = disabled)"
-msgstr "（0 = 禁用）"
-
-msgid "Interact Key"
-msgstr "交互键"
-
-msgid "Game Hotkey Config"
-msgstr "游戏热键配置"
-
-msgid "In Game Hotkey for Skills"
-msgstr "游戏内技能热键设置"
-
-msgid "In Game Hotkey Config"
-msgstr "游戏内热键配置"
-
-msgid "Dodge Key"
-msgstr "闪避键"
-
-msgid "Jump Key"
-msgstr "跳跃键"
-
-msgid "Backpack Key"
-msgstr "背包键"
-
-msgid "Valuables Key"
-msgstr "贵重品库键"
-
-msgid "Team Key"
-msgstr "编队键"
-
-msgid "Operator Key"
-msgstr "干员键"
-
-msgid "Mission Key"
-msgstr "任务键"
-
-msgid "Track Key"
-msgstr "追踪键"
-
-msgid "Map Key"
-msgstr "地图键"
-
-msgid "Baker Key"
-msgstr "Baker键"
-
-msgid "Mail Key"
-msgstr "邮箱键"
-
-msgid "Handbook Key"
-msgstr "行动手册键"
-
-msgid "Recruitment Key"
-msgstr "寻访键"
-
-msgid "Quick Tool Key"
-msgstr "快捷工具键"
-
-msgid "Industry Plan Key"
-msgstr "工业发展规划键"
-
-msgid "Place Belt Key"
-msgstr "放置传送带键"
-
-msgid "Place Pipeline Key"
-msgstr "放置管道键"
-
-msgid "Equipment List Key"
-msgstr "设备列表键"
-
-msgid "Overview Mode Key"
-msgstr "俯瞰模式键"
-
-msgid "Storage Mode Key"
-msgstr "收纳模式键"
+msgid "0~1，值越高越严格"
+msgstr "0~1，值越高越严格"
 
 msgid "Area Build Key"
 msgstr "地区建设键"
 
+msgid "Backpack Key"
+msgstr "背包键"
+
+msgid "Baker Key"
+msgstr "Baker键"
+
 msgid "Blueprint Key"
 msgstr "蓝图键"
 
-msgid "Product Icon Toggle Key"
-msgstr "产物图标切换键"
-
-msgid "BitBlt_RenderFull"
-msgstr "BitBlt_RenderFull"
-
 msgid "D96钢"
 msgstr "D96钢"
+
+msgid "Daily Task"
+msgstr "日常任务"
+
+msgid "Dodge Key"
+msgstr "闪避键"
+
+msgid "Equipment List Key"
+msgstr "设备列表键"
 
 msgid "F10"
 msgstr "F10"
@@ -600,381 +48,101 @@ msgstr "F12"
 msgid "F9"
 msgstr "F9"
 
+msgid "Handbook Key"
+msgstr "行动手册键"
+
+msgid "Industry Plan Key"
+msgstr "工业发展规划键"
+
+msgid "Interact Key"
+msgstr "交互键"
+
+msgid "Jump Key"
+msgstr "跳跃键"
+
+msgid "Link Skill Key"
+msgstr "连携技键"
+
+msgid "Mail Key"
+msgstr "邮箱键"
+
+msgid "Map Key"
+msgstr "地图键"
+
+msgid "Mission Key"
+msgstr "任务键"
+
+msgid "Operator Key"
+msgstr "干员键"
+
+msgid "Overview Mode Key"
+msgstr "俯瞰模式键"
+
+msgid "Place Belt Key"
+msgstr "放置传送带键"
+
+msgid "Place Pipeline Key"
+msgstr "放置管道键"
+
+msgid "Product Icon Toggle Key"
+msgstr "产物图标切换键"
+
+msgid "Quick Tool Key"
+msgstr "快捷工具键"
+
+msgid "Recruitment Key"
+msgstr "寻访键"
+
 msgid "SingleActionWithDelay"
 msgstr "单次返回后睡眠时间"
 
-msgid "Test"
-msgstr "测试"
+msgid "Storage Mode Key"
+msgstr "收纳模式键"
 
-msgid "WGC"
-msgstr "WGC"
+msgid "Team Key"
+msgstr "编队键"
 
-msgid "三位一体"
-msgstr "三位一体"
+msgid "Track Key"
+msgstr "追踪键"
 
-msgid "三相纳米片"
-msgstr "三相纳米片"
+msgid "Upload Logs"
+msgstr "上传日志"
 
-msgid "上锁毕业基质"
-msgstr "上锁毕业基质"
+msgid "Valuables Key"
+msgstr "贵重品库键"
 
-msgid "买信用商店"
-msgstr "买信用商店"
+msgid "YOLO模型"
+msgstr "YOLO模型"
 
-msgid "买卖货"
-msgstr "买卖货"
+msgid "battle_end"
+msgstr "battle_end"
 
-msgid "仅接取"
-msgstr "仅接取"
+msgid "battle_end_default"
+msgstr "battle_end_default"
 
-msgid "仅武陵7.98w/7.31w送货,教程视频 BV1LLc7zFEF9"
-msgstr "仅武陵7.98w/7.31w送货,教程视频 BV1LLc7zFEF9"
+msgid "content"
+msgstr "content"
 
-msgid "仅送货"
-msgstr "仅送货"
-
-msgid "从这个仓库拿货"
-msgstr "从这个仓库拿货"
-
-msgid "优先送礼对象"
-msgstr "优先送礼对象"
-
-msgid "余烬"
-msgstr "余烬"
-
-msgid "佩丽卡"
-msgstr "佩丽卡"
-
-msgid "供能高地"
-msgstr "供能高地"
-
-msgid "保存目录"
-msgstr "保存目录"
-
-msgid "倒货的轮次"
-msgstr "倒货的轮次"
-
-msgid "别礼"
-msgstr "别礼"
-
-msgid "刷体力"
-msgstr "刷体力"
-
-msgid "刷体力任务"
-msgstr "刷体力任务"
-
-msgid ""
-"前置是选择测试对象部分选择\"无\"\n"
-"仅接取7.31w武陵委托，不送货"
-msgstr ""
-"前置是选择测试对象部分选择\"无\"\n"
-"仅接取7.31w武陵委托，不送货"
-
-msgid ""
-"前置是选择测试对象部分选择\"无\"\n"
-"接取武陵委托后启动自动识别送货"
-msgstr ""
-"前置是选择测试对象部分选择\"无\"\n"
-"接取武陵委托后启动自动识别送货"
-
-msgid "发货仓库"
-msgstr "发货仓库"
-
-msgid "后台结束战斗通知"
-msgstr "后台结束战斗通知"
-
-msgid "启动技能点数"
-msgstr "启动技能点数"
-
-msgid ""
-"启用后在对齐滑索时会自动滚动放大视角\n"
-"可能会提高对齐成功率，但也可能导致对齐成功率下降较为明显\n"
-"建议启用此项时不要使用非白发或有白帽角色"
-msgstr ""
-"启用后在对齐滑索时会自动滚动放大视角\n"
-"可能会提高对齐成功率，但也可能导致对齐成功率下降较为明显\n"
-"建议启用此项时不要使用非白发或有白帽角色"
-
-msgid "命中毕业词条后自动点击右侧小锁上锁"
-msgstr "命中毕业词条后自动点击右侧小锁上锁"
-
-msgid "四号谷地"
+msgid "valley4"
 msgstr "四号谷地"
 
-msgid "四号谷地买入价"
-msgstr "四号谷地买入价"
+msgid "wait_until"
+msgstr "wait_until"
 
-msgid "四号谷地卖出价"
-msgstr "四号谷地卖出价"
-
-msgid "在好友交流助力时，优先尝试仅收取培育室的助力,但每次至少助力一次舱室"
-msgstr "在好友交流助力时，优先尝试仅收取培育室的助力,但每次至少助力一次舱室"
-
-msgid "埃特拉"
-msgstr "埃特拉"
-
-msgid "大潘"
-msgstr "大潘"
-
-msgid "安塔尔"
-msgstr "安塔尔"
-
-msgid "完整循环测试"
-msgstr "完整循环测试"
-
-msgid "定时截图"
-msgstr "定时截图"
-
-msgid "尝试仅收培育室"
-msgstr "尝试仅收培育室"
-
-msgid "常沄"
-msgstr "常沄"
-
-msgid "干员经验"
-msgstr "干员经验"
-
-msgid "干员进阶"
-msgstr "干员进阶"
-
-msgid "弧光"
-msgstr "弧光"
-
-msgid "当技能点达到该数值时，开始执行技能序列, 1-3"
-msgstr "当技能点达到该数值时，开始执行技能序列, 1-3"
-
-msgid "彦宁"
-msgstr "彦宁"
-
-msgid "快子遴捡晶格"
-msgstr "快子遴捡晶格"
-
-msgid "战斗中周期触发锁敌+向前闪避的最小间隔(秒，最少6秒)"
-msgstr "战斗中周期触发锁敌+向前闪避的最小间隔(秒，最少6秒)"
-
-msgid "截图保存路径（相对于项目根目录）"
-msgstr "截图保存路径（相对于项目根目录）"
-
-msgid "技能提升"
-msgstr "技能提升"
-
-msgid "技能释放"
-msgstr "技能释放"
-
-msgid "据点兑换"
-msgstr "据点兑换"
-
-msgid "接取武陵券"
-msgstr "接取武陵券"
-
-msgid "接取武陵券最低金额(万)"
-msgstr "接取武陵券最低金额(万)"
-
-msgid "接取武陵券最高金额(万)"
-msgstr "接取武陵券最高金额(万)"
-
-msgid "接取谷地券"
-msgstr "接取谷地券"
-
-msgid "接取谷地券最低金额(万)"
-msgstr "接取谷地券最低金额(万)"
-
-msgid "接取谷地券最高金额(万)"
-msgstr "接取谷地券最高金额(万)"
-
-msgid "收信用"
-msgstr "收信用"
-
-msgid "收货仓库"
-msgstr "收货仓库"
-
-msgid "收集线索"
-msgstr "收集线索"
-
-msgid "教程"
-msgstr "教程"
-
-msgid "无"
-msgstr "无"
-
-msgid "无数字操作间隔"
-msgstr "无数字操作间隔"
-
-msgid "日常奖励"
-msgstr "日常奖励"
-
-msgid "是否启用滚动放大视角"
-msgstr "是否启用滚动放大视角"
-
-msgid "昼雪"
-msgstr "昼雪"
-
-msgid "枢纽区"
-msgstr "枢纽区"
-
-msgid "武器经验"
-msgstr "武器经验"
-
-msgid "武器进阶"
-msgstr "武器进阶"
-
-msgid "武陵"
+msgid "wuling"
 msgstr "武陵"
 
-msgid "武陵买入价"
-msgstr "武陵买入价"
+msgid "{keys}：出发滑索距离"
+msgstr "{keys}：出发滑索距离"
 
-msgid "武陵卖出价"
-msgstr "武陵卖出价"
+msgid "{keys}：各送货目标滑索序列"
+msgstr "{keys}：各送货目标滑索序列"
 
-msgid "武陵城"
-msgstr "武陵城"
+msgid "{keys}：能量淤积点滑索序列"
+msgstr "{keys}：能量淤积点滑索序列"
 
-msgid "每次截图的间隔时间（秒），最小 1 秒"
-msgstr "每次截图的间隔时间（秒），最小 1 秒"
-
-msgid "每隔指定秒数截图保存，用于数据采集 / YOLO 样本收集"
-msgstr "每隔指定秒数截图保存，用于数据采集 / YOLO 样本收集"
-
-msgid "洁尔佩塔"
-msgstr "洁尔佩塔"
-
-msgid "源石研究园"
-msgstr "源石研究园"
-
-msgid "源矿"
-msgstr "源矿"
-
-msgid "满技能时, 开始释放技能, 如123, 建议只放3个技能"
-msgstr "满技能时, 开始释放技能, 如123, 建议只放3个技能"
-
-msgid "物品"
-msgstr "物品"
-
-msgid "狼卫"
-msgstr "狼卫"
-
-msgid "白垩界卫"
-msgstr "白垩界卫"
-
-msgid "目标券数"
-msgstr "目标券数"
-
-msgid "矿脉源区"
-msgstr "矿脉源区"
-
-msgid "秋栗"
-msgstr "秋栗"
-
-msgid "罗丹"
-msgstr "罗丹"
-
-msgid "艾尔黛拉"
-msgstr "艾尔黛拉"
-
-msgid "艾维文娜"
-msgstr "艾维文娜"
-
-msgid "莱万汀"
-msgstr "莱万汀"
-
-msgid "萤石"
-msgstr "萤石"
-
-msgid "蓝铁矿"
-msgstr "蓝铁矿"
-
-msgid "象限拟合液"
-msgstr "象限拟合液"
-
-msgid "资源"
-msgstr "资源"
-
-msgid "赛希"
-msgstr "赛希"
-
-msgid "超距辉映管"
-msgstr "超距辉映管"
-
-msgid "转交委托奖励领取"
-msgstr "转交委托奖励领取"
-
-msgid "转交运送委托"
-msgstr "转交运送委托"
-
-msgid "转移轮次"
-msgstr "转移轮次"
-
-msgid "转运到这个仓库"
-msgstr "转运到这个仓库"
-
-msgid "进入战斗后的初始等待时间"
-msgstr "进入战斗后的初始等待时间"
-
-msgid "送礼"
-msgstr "送礼"
-
-msgid "送礼任务最多尝试次数"
-msgstr "送礼任务最多尝试次数"
-
-msgid "选择测试对象"
-msgstr "选择测试对象"
-
-msgid "选择要转移的物品"
-msgstr "选择要转移的物品"
-
-msgid "通向送货点"
-msgstr "通向送货点"
-
-msgid "造装备"
-msgstr "造装备"
-
-msgid "重复测试的次数"
-msgstr "重复测试的次数"
-
-msgid "钱币收集"
-msgstr "钱币收集"
-
-msgid "间隔秒数"
-msgstr "间隔秒数"
-
-msgid "阿列什"
-msgstr "阿列什"
-
-msgid "陈千语"
-msgstr "陈千语"
-
-msgid "非毕业基质会尝试取消上锁（已上锁的会解锁）"
-msgstr "非毕业基质会尝试取消上锁（已上锁的会解锁）"
-
-msgid "非毕业基质取消上锁"
-msgstr "非毕业基质取消上锁"
-
-msgid "非毕业基质弃置"
-msgstr "非毕业基质弃置"
-
-msgid "骏卫"
-msgstr "骏卫"
-
-msgid "高容谷地电池"
-msgstr "高容谷地电池"
-
-msgid "黎风"
-msgstr "黎风"
-
-msgid ""
-"默认是无，表示正常执行相关任务\n"
-"也可以选择特定的滑索分叉序列来测试滑索功能\n"
-"选择完整循环测试则会依次测试每个送货目标的完整流程\n"
-"(需要锁定次要任务在送货任务上或附近)"
-msgstr ""
-"默认是无，表示正常执行相关任务\n"
-"也可以选择特定的滑索分叉序列来测试滑索功能\n"
-"选择完整循环测试则会依次测试每个送货目标的完整流程\n"
-"(需要锁定次要任务在送货任务上或附近)"
-
-msgid "齐纶"
-msgstr "齐纶"
+msgid "⭐⭐⭐ 默认"
+msgstr "⭐⭐⭐ 默认"
 
 msgid "⭐买信用商店"
 msgstr "⭐买信用商店"
@@ -991,11 +159,20 @@ msgstr "⭐传送到帝江号右侧传送点"
 msgid "⭐刷体力"
 msgstr "⭐刷体力"
 
-msgid "⭐周常奖励"
-msgstr "⭐周常奖励"
+msgid "⭐地区建设"
+msgstr "⭐地区建设"
+
+msgid "⭐帝江号一键存放"
+msgstr "⭐帝江号一键存放"
+
+msgid "⭐帝江号整理"
+msgstr "⭐帝江号整理"
 
 msgid "⭐帝江号收菜"
 msgstr "⭐帝江号收菜"
+
+msgid "⭐执行外部命令"
+msgstr "⭐执行外部命令"
 
 msgid "⭐据点兑换"
 msgstr "⭐据点兑换"
@@ -1009,11 +186,17 @@ msgstr "⭐收邮件"
 msgid "⭐日常奖励"
 msgstr "⭐日常奖励"
 
+msgid "⭐活动奖励"
+msgstr "⭐活动奖励"
+
+msgid "⭐演算"
+msgstr "⭐演算"
+
 msgid "⭐简易制作"
 msgstr "⭐简易制作"
 
-msgid "⭐转交委托奖励领取"
-msgstr "⭐转交委托奖励领取"
+msgid "⭐自动送货"
+msgstr "⭐自动送货"
 
 msgid "⭐转交运送委托"
 msgstr "⭐转交运送委托"
@@ -1024,285 +207,108 @@ msgstr "⭐送礼"
 msgid "⭐造装备"
 msgstr "⭐造装备"
 
-msgid "「战技」释放角色顺序，比如123。建议只放3个技能。"
-msgstr "「战技」释放角色顺序，比如123。建议只放3个技能。"
+msgid "一次送礼个数"
+msgstr "一次送礼个数"
 
-msgid "交易货品优先序列"
-msgstr "交易货品优先序列"
+msgid "一键日常"
+msgstr "一键日常"
 
-msgid ""
-"仅接受'1,2,3,4,ult_1,ult_2,ult_3,ult_4,e,sleep_[n]'这些值的逗号分隔字符串，代表技能释放优先级顺序\n"
-"例如'ult_2,1,e,ult_1'表示优先尝试干员2的终结技，再干员1的战技，再尝试连携，再干员1的终极技\n"
-"启用排轴功能后，系统会按照该配置的顺序尝试释放技能，一旦成功释放一个技能，就会等待下一个技能，而不是继续尝试后续技能\n"
-"这可以用于更精细地控制技能释放顺序，例如优先释放某个干员的技能来配合特定的战术需求。"
-msgstr ""
-"仅接受'1,2,3,4,ult_1,ult_2,ult_3,ult_4,e,sleep_[n]'这些值的逗号分隔字符串，代表技能释放优先级顺序\n"
-"例如'ult_2,1,e,ult_1'表示优先尝试干员2的终结技，再干员1的战技，再尝试连携，再干员1的终极技\n"
-"启用排轴功能后，系统会按照该配置的顺序尝试释放技能，一旦成功释放一个技能，就会等待下一个技能，而不是继续尝试后续技能\n"
-"这可以用于更精细地控制技能释放顺序，例如优先释放某个干员的技能来配合特定的战术需求。"
+msgid "三位一体"
+msgstr "三位一体"
 
-msgid "仅站桩"
-msgstr "仅站桩"
+msgid "三相纳米片"
+msgstr "三相纳米片"
 
-msgid "伊冯"
-msgstr "伊冯"
-
-msgid "使用说明参见选项，更多用法参见 ./docs/日常任务.md"
-msgstr "使用说明参见选项，更多用法参见 ./docs/日常任务.md"
-
-msgid "信用商店保留信用"
-msgstr "信用商店保留信用"
-
-msgid "制造舱"
-msgstr "制造舱"
-
-msgid "刷取哪个副本。所选副本必须领完所有等级的首通奖励。"
-msgstr "刷取哪个副本。所选副本必须领完所有等级的首通奖励。"
-
-msgid "发生异常时终止游戏"
-msgstr "发生异常时终止游戏"
-
-msgid "只买不卖"
-msgstr "只买不卖"
-
-msgid "启动一次游戏,120s后自动关闭"
-msgstr "启动一次游戏,120s后自动关闭"
-
-msgid "启用后将只进行购买操作，不进行出售操作。"
-msgstr "启用后将只进行购买操作，不进行出售操作。"
-
-msgid "启用排轴"
-msgstr "启用排轴"
-
-msgid "四号谷地物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
-msgstr "四号谷地物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
-
-msgid "四号谷地物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
-msgstr "四号谷地物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
-
-msgid "回到主页后等待的时间"
-msgstr "回到主页后等待的时间"
-
-msgid "多账户模式"
-msgstr "多账户模式"
-
-msgid "多账户模式下，账号密码列表，每行一个账号，账号密码用逗号分隔"
-msgstr "多账户模式下，账号密码列表，每行一个账号，账号密码用逗号分隔"
-
-msgid "如果勾选，那么对于随机某项 m 个限时 n 天的体力药，使用其中的 2*m/n 个（向上取整）。"
-msgstr "如果勾选，那么对于随机某项 m 个限时 n 天的体力药，使用其中的 2*m/n 个（向上取整）。"
-
-msgid ""
-"子任务开关用⭐标出，自上而下顺序执行，最后执行『日常奖励』。\n"
-"如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
-msgstr ""
-"子任务开关用⭐标出，自上而下顺序执行，最后执行『日常奖励』。\n"
-"如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
-
-msgid "帮助"
-msgstr "帮助"
-
-msgid "当「技力条」达到该数值时，开始执行技能序列。取值范围1-3。"
-msgstr "当「技力条」达到该数值时，开始执行技能序列。取值范围1-3。"
-
-msgid "战斗中周期触发锁敌+向前闪避的最小间隔秒数。取值不小于1。"
-msgstr "战斗中周期触发锁敌+向前闪避的最小间隔秒数。取值不小于1。"
-
-msgid "排轴序列"
-msgstr "排轴序列"
-
-msgid "是否买礼物"
-msgstr "是否买礼物"
-
-msgid "是否前往「帝江号/会客室」收集全部线索。若集齐线索，则开启情报交流。"
-msgstr "是否前往「帝江号/会客室」收集全部线索。若集齐线索，则开启情报交流。"
-
-msgid "是否前往「帝江号/制造仓」收取培养材料。收取后会补足待制造数量。"
-msgstr "是否前往「帝江号/制造仓」收取培养材料。收取后会补足待制造数量。"
-
-msgid "是否前往「装备制造/套组装备制造」并制作一件列表首位的装备。请确保有足够的装备原件和调度券。"
-msgstr "是否前往「装备制造/套组装备制造」并制作一件列表首位的装备。请确保有足够的装备原件和调度券。"
-
-msgid "是否前往「邮箱」领取邮件。"
-msgstr "是否前往「邮箱」领取邮件。"
-
-msgid "是否前往好友的「帝江号」并在「访客终端」上进行助力获得信用。助力结束后，前往「采购中心/信用交易所」收取全部助力。"
-msgstr "是否前往好友的「帝江号」并在「访客终端」上进行助力获得信用。助力结束后，前往「采购中心/信用交易所」收取全部助力。"
-
-msgid "是否前往好友的「帝江号」并在「访客终端」上进行收集线索、制造舱操作"
-msgstr "是否前往好友的「帝江号」并在「访客终端」上进行收集线索、制造舱操作"
-
-msgid "是否启用「地区建设/四号谷地物资调度/弹性需求物资」交易。"
-msgstr "是否启用「地区建设/四号谷地物资调度/弹性需求物资」交易。"
-
-msgid "是否启用「地区建设/武陵物资调度/弹性需求物资」交易。"
-msgstr "是否启用「地区建设/武陵物资调度/弹性需求物资」交易。"
-
-msgid "是否启用多账户模式"
-msgstr "是否启用多账户模式"
-
-msgid "是否启用排轴功能。启用后会根据「排轴序列」配置的顺序优先释放对应角色的技能,当排轴失败时回退到非排轴状态"
-msgstr "是否启用排轴功能。启用后会根据「排轴序列」配置的顺序优先释放对应角色的技能,当排轴失败时回退到非排轴状态"
-
-msgid "是否在「地区建设/仓储结点」中转交全部运送委托。"
-msgstr "是否在「地区建设/仓储结点」中转交全部运送委托。"
-
-msgid "是否在「地区建设/据点管理」中通过交易获得调度券。"
-msgstr "是否在「地区建设/据点管理」中通过交易获得调度券。"
-
-msgid "是否在「地区建设/物资调度/稳定物资需求」中通过调度券购买物资。依次购买「日用消耗」「工业货品」「人文物产」首行某个物品。"
-msgstr "是否在「地区建设/物资调度/稳定物资需求」中通过调度券购买物资。依次购买「日用消耗」「工业货品」「人文物产」首行某个物品。"
-
-msgid ""
-"是否在「弹性需求物资」与好友交易赚取调度券。自动选择利润最高的方案，然后用价格上下限判定是否交易。（除非可购买数量即将溢出，这种情况下必定交易。）"
-msgstr ""
-"是否在「弹性需求物资」与好友交易赚取调度券。自动选择利润最高的方案，然后用价格上下限判定是否交易。（除非可购买数量即将溢出，这种情况下必定交易。）"
-
-msgid "是否在「采购中心/信用交易所」采购。自动刷新 且 仅购买「武库配额」「嵌晶玉」。"
-msgstr "是否在「采购中心/信用交易所」采购。自动刷新 且 仅购买「武库配额」「嵌晶玉」。"
-
-msgid "是否消耗所有「理智」刷取培养材料。"
-msgstr "是否消耗所有「理智」刷取培养材料。"
-
-msgid "是否购买「人文物产」。"
-msgstr "是否购买「人文物产」。"
-
-msgid ""
-"是否通过「帝江号/干员联络台/赠送礼物」提升员好感度。如果途中偶遇干员，则直接交互完成送礼。任务开始时候，角色不能位于「帝江号/剑桥」传送点附近。"
-msgstr ""
-"是否通过「帝江号/干员联络台/赠送礼物」提升员好感度。如果途中偶遇干员，则直接交互完成送礼。任务开始时候，角色不能位于「帝江号/剑桥」传送点附近。"
-
-msgid "是否领取「地区建设/仓储结点/我转交的委托」。超时委托也会被领取。"
-msgstr "是否领取「地区建设/仓储结点/我转交的委托」。超时委托也会被领取。"
-
-msgid "是否领取「活动中心/每周事物」中的奖励。"
-msgstr "是否领取「活动中心/每周事物」中的奖励。"
-
-msgid "是否领取「行动手册/日常」和「通行证」中的奖励。"
-msgstr "是否领取「行动手册/日常」和「通行证」中的奖励。"
-
-msgid "武陵物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
-msgstr "武陵物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
-
-msgid "武陵物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
-msgstr "武陵物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
-
-msgid "汤汤"
-msgstr "汤汤"
-
-msgid "洛茜"
-msgstr "洛茜"
-
-msgid "消耗限时体力药"
-msgstr "消耗限时体力药"
-
-msgid "清波寨"
-msgstr "清波寨"
-
-msgid "自动检测战斗开始和结束，使用说明参见选项"
-msgstr "自动检测战斗开始和结束，使用说明参见选项"
-
-msgid "若剩余信用小于这个数值，则终止采购。"
-msgstr "若剩余信用小于这个数值，则终止采购。"
-
-msgid "若启用，则开始挑战后角色原地不动（不输出），仅对「重度能量淤积点」生效。可以用于建好防御塔情形，避免角色离开副本区域。"
-msgstr "若启用，则开始挑战后角色原地不动（不输出），仅对「重度能量淤积点」生效。可以用于建好防御塔情形，避免角色离开副本区域。"
-
-msgid "若选项开启，则优先尝试仅助力好友「帝江号」上的「培养仓」。如果不能，至少助力一次其它舱室。"
-msgstr "若选项开启，则优先尝试仅助力好友「帝江号」上的「培养仓」。如果不能，至少助力一次其它舱室。"
-
-msgid "账号列表"
-msgstr "账号列表"
-
-msgid "购物白名单"
-msgstr "购物白名单"
-
-msgid "配合任务计划程序提前启动游戏,防止游戏更新/弹公告导致的后续问题"
-msgstr "配合任务计划程序提前启动游戏,防止游戏更新/弹公告导致的后续问题"
-
-msgid "需要设好「预刻写属性」。默认留空表示直线前往，更多用法参见 ./docs/体力本.md > 能量淤积点 。"
-msgstr "需要设好「预刻写属性」。默认留空表示直线前往，更多用法参见 ./docs/体力本.md > 能量淤积点 。"
-
-msgid "默认留空，交易货品顺序随机。更多用法参见 ./docs/日常任务.md > 优先货品交易序列 。"
-msgstr "默认留空，交易货品顺序随机。更多用法参见 ./docs/日常任务.md > 优先货品交易序列 。"
-
-msgid "默认留空，表示购买「日用消耗」「工业货品」首行首个物资。更多用法参见 ./docs/日常任务.md > 买物资 。"
-msgstr "默认留空，表示购买「日用消耗」「工业货品」首行首个物资。更多用法参见 ./docs/日常任务.md > 买物资 。"
-
-msgid "Link Skill Key"
-msgstr "连携技键"
-
-msgid "仅退出游戏"
-msgstr "仅退出游戏"
-
-msgid ""
-"是否在完成所有任务后仅退出游戏，开启后会自动关闭游戏进程,但不关闭软件\n"
-"开启发生异常时终止游戏时此选项不生效"
-msgstr ""
-"是否在完成所有任务后仅退出游戏，开启后会自动关闭游戏进程,但不关闭软件\n"
-"开启发生异常时终止游戏时此选项不生效"
-
-msgid "0~1，值越高越严格"
-msgstr "0~1，值越高越严格"
-
-msgid "YOLO模型"
-msgstr "YOLO模型"
-
-msgid "battle_end"
-msgstr "battle_end"
-
-msgid "battle_end_default"
-msgstr "battle_end_default"
-
-msgid "⭐⭐⭐ 默认"
-msgstr "⭐⭐⭐ 默认"
-
-msgid "⭐帝江号一键存放"
-msgstr "⭐帝江号一键存放"
-
-msgid "⭐执行结尾外部命令"
-msgstr "⭐执行结尾外部命令"
-
-msgid "⭐活动奖励"
-msgstr "⭐活动奖励"
+msgid "不拾取可由种植田或采种/种植流水线量产的作物：琼叶参、金石稻、芽针、锦草、苦叶椒、砂叶、灰芦麦、柑实、荞花、酮化灌木。"
+msgstr "不拾取可由种植田或采种/种植流水线量产的作物：琼叶参、金石稻、芽针、锦草、苦叶椒、砂叶、灰芦麦、柑实、荞花、酮化灌木。"
 
 msgid "不换队伍"
 msgstr "不换队伍"
 
+msgid "两者"
+msgstr "两者"
+
 msgid "中容武陵电池"
 msgstr "中容武陵电池"
+
+msgid "主界面单次动作后延迟"
+msgstr "主界面单次动作后延迟"
+
+msgid "买卖货"
+msgstr "买卖货"
+
+msgid "买物资"
+msgstr "买物资"
+
+msgid "于施"
+msgstr "于施"
+
+msgid "交易货品优先序列"
+msgstr "交易货品优先序列"
 
 msgid "仅在“完整循环测试”时生效，用于限定测试的小区域（当前地区可选地点）"
 msgstr "仅在“完整循环测试”时生效，用于限定测试的小区域（当前地区可选地点）"
 
+msgid "仅差异"
+msgstr "仅差异"
+
+msgid "仅接取"
+msgstr "仅接取"
+
 msgid ""
 "仅接受'1,2,3,4,ult_1,ult_2,ult_3,ult_4,e,sleep_[n],normal_[n]'这些值的逗号分隔字符串，\n"
-"代表技能释放优先级顺序\n"
-"例如'ult_2,1,e,ult_1'表示优先尝试干员2的终结技，再干员1的战技，\n"
-"再尝试连携，再干员1的终极技\n"
-"normal_[n] 表示临时切换为普通战斗模式 n 秒，期间按「技能释放」顺序自动出技，\n"
-"n 秒结束后自动恢复排轴模式（从下一个排轴技能继续）\n"
-"启用排轴功能后，系统会按照该配置的顺序尝试释放技能，\n"
-"一旦成功释放一个技能，就会等待下一个技能，而不是继续尝试后续技能\n"
-"这可以用于更精细地控制技能释放顺序，\n"
-"例如优先释放某个干员的技能来配合特定的战术需求。"
+"normal_[n] 表示临时切换为普通战斗模式 n 秒，期间按「技能释放」顺序自动出技。"
 msgstr ""
 "仅接受'1,2,3,4,ult_1,ult_2,ult_3,ult_4,e,sleep_[n],normal_[n]'这些值的逗号分隔字符串，\n"
-"代表技能释放优先级顺序\n"
-"例如'ult_2,1,e,ult_1'表示优先尝试干员2的终结技，再干员1的战技，\n"
-"再尝试连携，再干员1的终极技\n"
-"normal_[n] 表示临时切换为普通战斗模式 n 秒，期间按「技能释放」顺序自动出技，\n"
-"n 秒结束后自动恢复排轴模式（从下一个排轴技能继续）\n"
-"启用排轴功能后，系统会按照该配置的顺序尝试释放技能，\n"
-"一旦成功释放一个技能，就会等待下一个技能，而不是继续尝试后续技能\n"
-"这可以用于更精细地控制技能释放顺序，\n"
-"例如优先释放某个干员的技能来配合特定的战术需求。"
+"normal_[n] 表示临时切换为普通战斗模式 n 秒，期间按「技能释放」顺序自动出技。"
+
+msgid "仅站桩"
+msgstr "仅站桩"
+
+msgid "仅退出游戏"
+msgstr "仅退出游戏"
+
+msgid "仅送货"
+msgstr "仅送货"
+
+msgid "从发货仓库取出指定物品，切到收货仓库后一键存放 （目前只支持中文版）"
+msgstr "从发货仓库取出指定物品，切到收货仓库后一键存放 （目前只支持中文版）"
 
 msgid "从账号列表或已有覆盖中选择"
 msgstr "从账号列表或已有覆盖中选择"
 
+msgid "从这个仓库拿货"
+msgstr "从这个仓库拿货"
+
+msgid "仓储管理"
+msgstr "仓储管理"
+
+msgid "仓库物品转移"
+msgstr "仓库物品转移"
+
 msgid "任务"
 msgstr "任务"
+
+msgid "任务会按顺序依次对齐并滑行每段距离"
+msgstr "任务会按顺序依次对齐并滑行每段距离"
+
+msgid "任务完成后自动用系统默认程序打开汇总文件。关闭则仅创建文件不打开。"
+msgstr "任务完成后自动用系统默认程序打开汇总文件。关闭则仅创建文件不打开。"
+
+msgid "任务属性配置"
+msgstr "任务属性配置"
+
+msgid "任务最后"
+msgstr "任务最后"
+
+msgid "任务最开始"
+msgstr "任务最开始"
+
+msgid "伊冯"
+msgstr "伊冯"
+
+msgid "优先送礼对象"
+msgstr "优先送礼对象"
 
 msgid "优质芽针针剂"
 msgstr "优质芽针针剂"
@@ -1316,17 +322,53 @@ msgstr "低阶"
 msgid "体力刷完后继续刷取次数"
 msgstr "体力刷完后继续刷取次数"
 
+msgid "体力本"
+msgstr "体力本"
+
 msgid "体力本奖励档位"
 msgstr "体力本奖励档位"
 
 msgid "体力本配置"
 msgstr "体力本配置"
 
+msgid "余烬"
+msgstr "余烬"
+
+msgid "佩丽卡"
+msgstr "佩丽卡"
+
+msgid "使用全局配置"
+msgstr "使用全局配置"
+
+msgid "使用独立配置"
+msgstr "使用独立配置"
+
 msgid "使用说明参见选项，更多用法参见 ./docs/体力本.md"
 msgstr "使用说明参见选项，更多用法参见 ./docs/体力本.md"
 
+msgid "例：「{key}」= {raw} → 依次滑行 {seq}"
+msgstr "例：「{key}」= {raw} → 依次滑行 {seq}"
+
+msgid "供能高地"
+msgstr "供能高地"
+
+msgid "保存当前账号的完整任务配置快照。任务默认值变化不会影响已保存账号。"
+msgstr "保存当前账号的完整任务配置快照。任务默认值变化不会影响已保存账号。"
+
+msgid "保存当前账号配置"
+msgstr "保存当前账号配置"
+
+msgid "保存账号列表"
+msgstr "保存账号列表"
+
 msgid "保持当前"
 msgstr "保持当前"
+
+msgid "信用商店保留信用"
+msgstr "信用商店保留信用"
+
+msgid "倒货的轮次"
+msgstr "倒货的轮次"
 
 msgid "储藏箱I"
 msgstr "储藏箱I"
@@ -1340,8 +382,35 @@ msgstr "储藏箱III"
 msgid "储藏箱IV"
 msgstr "储藏箱IV"
 
+msgid "全局战斗配置"
+msgstr "全局战斗配置"
+
+msgid "全局配置"
+msgstr "全局配置"
+
+msgid "全部"
+msgstr "全部"
+
+msgid "全部配置"
+msgstr "全部配置"
+
+msgid "关卡名"
+msgstr "关卡名"
+
 msgid "其他配置"
 msgstr "其他配置"
+
+msgid "别礼"
+msgstr "别礼"
+
+msgid "刮刮乐"
+msgstr "刮刮乐"
+
+msgid "使用制造舱助力"
+msgstr "使用制造舱助力"
+
+msgid "刷体力"
+msgstr "刷体力"
 
 msgid "刷体力开始日期"
 msgstr "刷体力开始日期"
@@ -1352,6 +421,9 @@ msgid ""
 msgstr ""
 "刷体力自动切换的起始日期，格式如2026-04-05。\n"
 "用于计算今天是第几天，配合刷本序列使用。"
+
+msgid "刷取哪个副本。所选副本必须领完所有等级的首通奖励。"
+msgstr "刷取哪个副本。所选副本必须领完所有等级的首通奖励。"
 
 msgid "刷本序列"
 msgstr "刷本序列"
@@ -1370,51 +442,164 @@ msgstr ""
 "前置是选择测试对象部分选择\"无\"\n"
 "接取当前地区委托后启动自动识别送货"
 
-msgid ""
-"勾选要在帝江号收菜时执行的操作。\n"
-"收集线索：前往「会客室」收集全部线索，若集齐则开启情报交流。\n"
-"制造舱：前往「制造仓」收取培养材料并补足待制造数量。\n"
-"培养舱：前往「培养仓」收取培养材料并直接再次培养。"
-msgstr ""
-"勾选要在帝江号收菜时执行的操作。\n"
-"收集线索：前往「会客室」收集全部线索，若集齐则开启情报交流。\n"
-"制造舱：前往「制造仓」收取培养材料并补足待制造数量。\n"
-"培养舱：前往「培养仓」收取培养材料并直接再次培养。"
-
-msgid ""
-"勾选要在活动中心里领取的奖励。\n"
-"周常奖励：领取「每周事务」中的奖励。\n"
-"理智补给：领取「理智补给」中的奖励。"
-msgstr ""
-"勾选要在活动中心里领取的奖励。\n"
-"周常奖励：领取「每周事务」中的奖励。\n"
-"理智补给：领取「理智补给」中的奖励。"
-
-msgid ""
-"勾选要自动循环释放「战技」的角色编号。\n"
-"按编号从小到大的顺序依次释放，至少勾选一个。"
-msgstr ""
-"勾选要自动循环释放「战技」的角色编号。\n"
-"按编号从小到大的顺序依次释放，至少勾选一个。"
+msgid "动作列表"
+msgstr "动作列表"
 
 msgid "勾选这个选项：如果「完成后退出」被选定，那么抛出异常也会退出游戏和App。"
 msgstr "勾选这个选项：如果「完成后退出」被选定，那么抛出异常也会退出游戏和App。"
 
+msgid "雪松林"
+msgstr "雪松林"
+
+msgid "北部禁区"
+msgstr "北部禁区"
+
+msgid "区域扫描测试"
+msgstr "区域扫描测试"
+
+msgid "卡契尔"
+msgstr "卡契尔"
+
+msgid "卡缪"
+msgstr "卡缪"
+
+msgid "发生异常时终止游戏"
+msgstr "发生异常时终止游戏"
+
+msgid "发货仓库"
+msgstr "发货仓库"
+
+msgid "发送已知鼠标位移实测并标定 yaw_per_pixel 旋转系数"
+msgstr "发送已知鼠标位移实测并标定 yaw_per_pixel 旋转系数"
+
+msgid "只买不卖"
+msgstr "只买不卖"
+
+msgid "只填写 data.content 的字符串值"
+msgstr "只填写 data.content 的字符串值"
+
 msgid "可选。设置外部命令的起始目录（工作目录）；留空则使用默认目录。"
 msgstr "可选。设置外部命令的起始目录（工作目录）；留空则使用默认目录。"
+
+msgid "完成通知"
+msgstr "完成通知"
+
+msgid "战斗结束后发送系统通知。"
+msgstr "战斗结束后发送系统通知。"
+
+msgid "否"
+msgstr "否"
+
+msgid "启动一次游戏,120s后自动关闭"
+msgstr "启动一次游戏,120s后自动关闭"
+
+msgid "启动技能点数"
+msgstr "启动技能点数"
+
+msgid ""
+"启用后在对齐滑索时会自动滚动放大视角\n"
+"可能会提高对齐成功率，但也可能导致对齐成功率下降较为明显\n"
+"建议启用此项时不要使用非白发或有白帽角色"
+msgstr ""
+"启用后在对齐滑索时会自动滚动放大视角\n"
+"可能会提高对齐成功率，但也可能导致对齐成功率下降较为明显\n"
+"建议启用此项时不要使用非白发或有白帽角色"
+
+msgid "启用后将只进行购买操作，不进行出售操作。"
+msgstr "启用后将只进行购买操作，不进行出售操作。"
+
+msgid "启用后，仅当「交易货品优先序列」不为空时，据点兑换才只购买其中的商品；序列为空时按原逻辑兑换。"
+msgstr "启用后，仅当「交易货品优先序列」不为空时，据点兑换才只购买其中的商品；序列为空时按原逻辑兑换。"
+
+msgid "启用实时条件"
+msgstr "启用实时条件"
+
+msgid "启用排轴"
+msgstr "启用排轴"
 
 msgid "周常奖励"
 msgstr "周常奖励"
 
+msgid "四号谷地"
+msgstr "四号谷地"
+
+msgid "四号谷地买入价"
+msgstr "四号谷地买入价"
+
+msgid "四号谷地卖出价"
+msgstr "四号谷地卖出价"
+
+msgid "四号谷地物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
+msgstr "四号谷地物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
+
+msgid "四号谷地物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
+msgstr "四号谷地物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
+
+msgid "回到主页后等待的时间"
+msgstr "回到主页后等待的时间"
+
+msgid ""
+"在没有运行任何条件动作时生效\n"
+"当终结技可释放时立刻释放终结技"
+msgstr ""
+"在没有运行任何条件动作时生效\n"
+"当终结技可释放时立刻释放终结技"
+
+msgid ""
+"在没有运行任何条件动作时生效\n"
+"当连携技可释放时立刻释放连携技"
+msgstr ""
+"在没有运行任何条件动作时生效\n"
+"当连携技可释放时立刻释放连携技"
+
+msgid "在演武台面前自动进入演算抽牌页，循环抽取直到满足等级变化条件"
+msgstr "在演武台面前自动进入演算抽牌页，循环抽取直到满足等级变化条件"
+
 msgid "地区切换"
 msgstr "地区切换"
 
-msgid "培养舱"
-msgstr "培养舱"
+msgid "地图同步 content"
+msgstr "地图同步 content"
+
+msgid "地图账号"
+msgstr "地图账号"
+
+msgid "埃特拉"
+msgstr "埃特拉"
+
+msgid "基础配置"
+msgstr "基础配置"
+
+msgid "填写规则"
+msgstr "填写规则"
+
+msgid "外部命令"
+msgstr "外部命令"
+
+msgid "外部命令已运行时跳过"
+msgstr "外部命令已运行时跳过"
+
+msgid "外部命令执行时机"
+msgstr "外部命令执行时机"
+
+msgid "外部命令等待退出"
+msgstr "外部命令等待退出"
+
+msgid "外部命令起始于"
+msgstr "外部命令起始于"
+
+msgid "多账户模式"
+msgstr "多账户模式"
 
 msgid "多账户独立配置"
 msgstr "多账户独立配置"
 
+msgid "大世界探索时自动拾取"
+msgstr "大世界探索时自动拾取"
+
+msgid "大潘"
+msgstr "大潘"
+
 msgid ""
 "如果勾选，将优先全部用掉限时为‘小时’的体力药，\n"
 "如有‘天’单位的体力药，则按 2*m/n（向上取整）消耗。"
@@ -1428,6 +613,12 @@ msgid ""
 msgstr ""
 "子任务开关用⭐标出，自上而下顺序执行，默认展开在最前面的『⭐⭐⭐ 默认』分组，最后执行『日常奖励』。\n"
 "如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
+
+msgid "安塔尔"
+msgstr "安塔尔"
+
+msgid "完整循环测试"
+msgstr "完整循环测试"
 
 msgid "完整循环测试区域"
 msgstr "完整循环测试区域"
@@ -1438,11 +629,53 @@ msgstr "实时循环执行 YOLO 检测，用于在线观察目标识别结果。
 msgid "实时检测"
 msgstr "实时检测"
 
-msgid "帝江号收菜操作"
-msgstr "帝江号收菜操作"
+msgid "对齐滑索时自动滚动放大视角，可能提高成功率，也可能明显降低"
+msgstr "对齐滑索时自动滚动放大视角，可能提高成功率，也可能明显降低"
+
+msgid "导航到演武集算『演算』入口"
+msgstr "导航到演武集算『演算』入口"
+
+msgid "将次要目标方向蓝点对齐到屏幕中心"
+msgstr "将次要目标方向蓝点对齐到屏幕中心"
+
+msgid "尝试仅收培育室"
+msgstr "尝试仅收培育室"
+
+msgid "就绪"
+msgstr "就绪"
+
+msgid "屏蔽可量产植物"
+msgstr "屏蔽可量产植物"
+
+msgid "工具与调试"
+msgstr "工具与调试"
+
+msgid "已保存当前账号配置"
+msgstr "已保存当前账号配置"
+
+msgid "已刷新账号与任务配置（账号页账号列表与任务账号列表独立）"
+msgstr "已刷新账号与任务配置（账号页账号列表与任务账号列表独立）"
+
+msgid "帮助"
+msgstr "帮助"
+
+msgid "常沄"
+msgstr "常沄"
+
+msgid "干员经验"
+msgstr "干员经验"
+
+msgid "干员进阶"
+msgstr "干员进阶"
 
 msgid "庄方宜"
 msgstr "庄方宜"
+
+msgid "应龙关"
+msgstr "应龙关"
+
+msgid "建议启用时不要使用非白发或有白帽角色"
+msgstr "建议启用时不要使用非白发或有白帽角色"
 
 msgid "开启后仅显示与原配置不同的项"
 msgstr "开启后仅显示与原配置不同的项"
@@ -1453,6 +686,12 @@ msgstr "开启后等待外部命令执行完成；关闭则后台启动后立即
 msgid "开启后若检测到目标命令已在运行，将跳过本次启动。"
 msgstr "开启后若检测到目标命令已在运行，将跳过本次启动。"
 
+msgid "弧光"
+msgstr "弧光"
+
+msgid "弭弗"
+msgstr "弭弗"
+
 msgid ""
 "当「技力条」达到该数值时，\n"
 "开始执行技能序列。取值范围1-3。"
@@ -1460,15 +699,55 @@ msgstr ""
 "当「技力条」达到该数值时，\n"
 "开始执行技能序列。取值范围1-3。"
 
+msgid "当前视图：{view_mode} | 展示 {count} / {total} 项"
+msgstr "当前视图：{view_mode} | 展示 {count} / {total} 项"
+
+msgid "当前账号的 hg/check data.content 值，用于官方地图位置同步"
+msgstr "当前账号的 hg/check data.content 值，用于官方地图位置同步"
+
+msgid "当前账号配置没有变化"
+msgstr "当前账号配置没有变化"
+
+msgid "当条件符合时使用技能组"
+msgstr "当条件符合时使用技能组"
+
+msgid "彦宁"
+msgstr "彦宁"
+
+msgid "影拓丰碑"
+msgstr "影拓丰碑"
+
+msgid "快子遴捡晶格"
+msgstr "快子遴捡晶格"
+
+msgid "战斗"
+msgstr "战斗"
+
 msgid ""
 "战斗中周期触发锁敌+向前闪避的最小间隔秒数。\n"
 "取值不小于1。"
 msgstr ""
 "战斗中周期触发锁敌+向前闪避的最小间隔秒数。\n"
 "取值不小于1。"
+
+msgid "战斗技能位置检测"
+msgstr "战斗技能位置检测"
+
+msgid "战斗模板持续检测"
+msgstr "战斗模板持续检测"
 
 msgid "战斗相关选项"
 msgstr "战斗相关选项"
+
+msgid "战斗配置"
+msgstr "战斗配置"
+
+msgid ""
+"手机号A\n"
+"手机号B"
+msgstr ""
+"手机号A\n"
+"手机号B"
 
 msgid ""
 "打开临时帮助文档。\n"
@@ -1489,18 +768,77 @@ msgstr "打开日常任务使用说明网页。"
 msgid "扫描间隔(秒)"
 msgstr "扫描间隔(秒)"
 
+msgid "技能提升"
+msgstr "技能提升"
+
+msgid "技能释放"
+msgstr "技能释放"
+
+msgid "持续检测 skill 和 ult 模板并输出命中位置与匹配分数"
+msgstr "持续检测 skill 和 ult 模板并输出命中位置与匹配分数"
+
 msgid "持续读取并显示当前箭头的角度"
 msgstr "持续读取并显示当前箭头的角度"
 
 msgid "指定的队伍编号"
 msgstr "指定的队伍编号"
 
+msgid "按 W 刷新朝向后的画面等待时间"
+msgstr "按 W 刷新朝向后的画面等待时间"
+
 msgid ""
 "按住标记按键并持续达到这个时长后，\n"
 "才会把当前目标标记为已获取。"
 msgstr ""
 "按住标记按键并持续达到这个时长后，\n"
 "才会把当前目标标记为已获取。"
+
+msgid "按住鼠标蛇形扫描指定矩形区域"
+msgstr "按住鼠标蛇形扫描指定矩形区域"
+
+msgid ""
+"按列表顺序自动循环释放「战技」。\n"
+"可从 1/2/3/4 中选择并排序，至少保留一个。"
+msgstr ""
+"按列表顺序自动循环释放「战技」。\n"
+"可从 1/2/3/4 中选择并排序，至少保留一个。"
+
+msgid "按地区执行所选操作：先据点兑换，再执行买卖货的买；启用买物资时，买完后切换到稳定物资需求购买，最后切回弹性需求物资执行卖。"
+msgstr "按地区执行所选操作：先据点兑换，再执行买卖货的买；启用买物资时，买完后切换到稳定物资需求购买，最后切回弹性需求物资执行卖。"
+
+msgid ""
+"按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。账号页只需要填写账号名（手机号），无需填写密码。系统兼容旧格式 "
+"`账号,密码` 但不会保存密码。登录时也可只使用手机号后四位进行匹配（若唯一）。"
+msgstr ""
+"按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。账号页只需要填写账号名（手机号），无需填写密码。系统兼容旧格式 "
+"`账号,密码` 但不会保存密码。登录时也可只使用手机号后四位进行匹配（若唯一）。"
+
+msgid "据点兑换"
+msgstr "据点兑换"
+
+msgid "据点兑换仅购买优先商品"
+msgstr "据点兑换仅购买优先商品"
+
+msgid "排轴序列"
+msgstr "排轴序列"
+
+msgid "接取武陵券"
+msgstr "接取武陵券"
+
+msgid "接取武陵券最低金额(万)"
+msgstr "接取武陵券最低金额(万)"
+
+msgid "接取武陵券最高金额(万)"
+msgstr "接取武陵券最高金额(万)"
+
+msgid "接取谷地券"
+msgstr "接取谷地券"
+
+msgid "接取谷地券最低金额(万)"
+msgstr "接取谷地券最低金额(万)"
+
+msgid "接取谷地券最高金额(万)"
+msgstr "接取谷地券最高金额(万)"
 
 msgid ""
 "接近目标后用于标记“已获取”的键位。\n"
@@ -1509,6 +847,37 @@ msgstr ""
 "接近目标后用于标记“已获取”的键位。\n"
 "默认按键为 f。"
 
+msgid "收货仓库"
+msgstr "收货仓库"
+
+msgid "收集线索"
+msgstr "收集线索"
+
+msgid "教程"
+msgstr "教程"
+
+msgid "无"
+msgstr "无"
+
+msgid "无数字操作间隔"
+msgstr "无数字操作间隔"
+
+msgid "日常任务"
+msgstr "日常任务"
+
+msgid "是"
+msgstr "是"
+
+msgid "是否买礼物"
+msgstr "是否买礼物"
+
+msgid ""
+"是否前往「帝江号/简易制作」制作物品。\n"
+"与「帝江号一键存放」合并执行，共享传送与开背包。"
+msgstr ""
+"是否前往「帝江号/简易制作」制作物品。\n"
+"与「帝江号一键存放」合并执行，共享传送与开背包。"
+
 msgid ""
 "是否前往「装备制造/套组装备制造」并制作一件列表首位的装备。\n"
 "请确保有足够的装备原件和调度券。"
@@ -1516,12 +885,21 @@ msgstr ""
 "是否前往「装备制造/套组装备制造」并制作一件列表首位的装备。\n"
 "请确保有足够的装备原件和调度券。"
 
+msgid "是否前往「邮箱」领取邮件。"
+msgstr "是否前往「邮箱」领取邮件。"
+
 msgid ""
 "是否前往好友的「帝江号」并在「访客终端」上进行助力获得信用。\n"
 "助力结束后，前往「采购中心/信用交易所」收取全部助力。"
 msgstr ""
 "是否前往好友的「帝江号」并在「访客终端」上进行助力获得信用。\n"
 "助力结束后，前往「采购中心/信用交易所」收取全部助力。"
+
+msgid "是否启用「地区建设/四号谷地物资调度/弹性需求物资」交易。"
+msgstr "是否启用「地区建设/四号谷地物资调度/弹性需求物资」交易。"
+
+msgid "是否启用「地区建设/武陵物资调度/弹性需求物资」交易。"
+msgstr "是否启用「地区建设/武陵物资调度/弹性需求物资」交易。"
 
 msgid ""
 "是否启用多账户模式\n"
@@ -1533,11 +911,14 @@ msgstr ""
 msgid ""
 "是否启用排轴功能。\n"
 "启用后会根据「排轴序列」配置的顺序优先释放对应角色的技能，\n"
-"当排轴失败时回退到非排轴状态"
+"当排轴失败时回退到非排轴状态。"
 msgstr ""
 "是否启用排轴功能。\n"
 "启用后会根据「排轴序列」配置的顺序优先释放对应角色的技能，\n"
-"当排轴失败时回退到非排轴状态"
+"当排轴失败时回退到非排轴状态。"
+
+msgid "是否启用滚动放大视角"
+msgstr "是否启用滚动放大视角"
 
 msgid ""
 "是否启用账号独立配置覆盖\n"
@@ -1546,28 +927,17 @@ msgstr ""
 "是否启用账号独立配置覆盖\n"
 "开启后同一任务可按账号使用不同参数"
 
-msgid ""
-"是否在「地区建设/物资调度/稳定物资需求」中通过调度券购买物资。\n"
-"依次购买「日用消耗」「工业货品」「人文物产」首行某个物品。"
-msgstr ""
-"是否在「地区建设/物资调度/稳定物资需求」中通过调度券购买物资。\n"
-"依次购买「日用消耗」「工业货品」「人文物产」首行某个物品。"
+msgid "是否在「地区建设/仓储结点」中转交全部运送委托，并领取一次转交委托奖励。"
+msgstr "是否在「地区建设/仓储结点」中转交全部运送委托，并领取一次转交委托奖励。"
 
 msgid ""
 "是否在「帝江号」打开背包并点击「一键存放」。\n"
+"与「简易制作」合并执行，共享传送与开背包。\n"
 "确认不会自动存可用道具导致治疗药被存入后再开启"
 msgstr ""
 "是否在「帝江号」打开背包并点击「一键存放」。\n"
+"与「简易制作」合并执行，共享传送与开背包。\n"
 "确认不会自动存可用道具导致治疗药被存入后再开启"
-
-msgid ""
-"是否在「弹性需求物资」与好友交易赚取调度券。\n"
-"自动选择利润最高的方案，然后用价格上下限判定是否交易。\n"
-"（除非可购买数量即将溢出，这种情况下必定交易。）"
-msgstr ""
-"是否在「弹性需求物资」与好友交易赚取调度券。\n"
-"自动选择利润最高的方案，然后用价格上下限判定是否交易。\n"
-"（除非可购买数量即将溢出，这种情况下必定交易。）"
 
 msgid ""
 "是否在「采购中心/信用交易所」采购。\n"
@@ -1576,8 +946,27 @@ msgstr ""
 "是否在「采购中心/信用交易所」采购。\n"
 "自动刷新 且 仅购买「武库配额」「嵌晶玉」。"
 
-msgid "是否执行一次外部命令行程序（可在「结尾外部命令执行时机」选择在最开始或最后执行）。"
-msgstr "是否执行一次外部命令行程序（可在「结尾外部命令执行时机」选择在最开始或最后执行）。"
+msgid ""
+"是否在完成所有任务后仅退出游戏，开启后会自动关闭游戏进程,但不关闭软件\n"
+"开启发生异常时终止游戏时此选项不生效"
+msgstr ""
+"是否在完成所有任务后仅退出游戏，开启后会自动关闭游戏进程,但不关闭软件\n"
+"开启发生异常时终止游戏时此选项不生效"
+
+msgid "是否在日常任务结束后传送到帝江号右侧传送点。"
+msgstr "是否在日常任务结束后传送到帝江号右侧传送点。"
+
+msgid "是否执行一次外部命令行程序（可在「外部命令执行时机」选择在最开始或最后执行）。"
+msgstr "是否执行一次外部命令行程序（可在「外部命令执行时机」选择在最开始或最后执行）。"
+
+msgid "是否执行演武集算任务"
+msgstr "是否执行演武集算任务"
+
+msgid "是否执行自动接取并完成运输委托。"
+msgstr "是否执行自动接取并完成运输委托。"
+
+msgid "是否消耗所有「理智」刷取培养材料。"
+msgstr "是否消耗所有「理智」刷取培养材料。"
 
 msgid "是否购买「人文物产」（同样应用购物白名单序列）。"
 msgstr "是否购买「人文物产」（同样应用购物白名单序列）。"
@@ -1591,15 +980,35 @@ msgstr ""
 "如果途中偶遇干员，则直接交互完成送礼。\n"
 "任务开始时候，角色不能位于「帝江号/剑桥」传送点附近。"
 
-msgid ""
-"是否领取「地区建设/仓储结点/我转交的委托」。\n"
-"超时委托也会被领取。"
-msgstr ""
-"是否领取「地区建设/仓储结点/我转交的委托」。\n"
-"超时委托也会被领取。"
+msgid "是否领取「行动手册/日常」和「通行证」中的奖励。"
+msgstr "是否领取「行动手册/日常」和「通行证」中的奖励。"
 
-msgid "是否领取「活动中心」中的每周事务和理智补给奖励。"
-msgstr "是否领取「活动中心」中的每周事务和理智补给奖励。"
+msgid "昼雪"
+msgstr "昼雪"
+
+msgid "普里莫"
+msgstr "普里莫"
+
+msgid "暂停时间应超过此值，用于观察恢复后的行为"
+msgstr "暂停时间应超过此值，用于观察恢复后的行为"
+
+msgid "暂停计时验证"
+msgstr "暂停计时验证"
+
+msgid "最低置信度"
+msgstr "最低置信度"
+
+msgid "最多重开次数"
+msgstr "最多重开次数"
+
+msgid "枢纽区"
+msgstr "枢纽区"
+
+msgid "标定位移dx"
+msgstr "标定位移dx"
+
+msgid "标定采样次数，正负方向交替"
+msgstr "标定采样次数，正负方向交替"
 
 msgid "标记按住时长"
 msgstr "标记按住时长"
@@ -1607,11 +1016,18 @@ msgstr "标记按住时长"
 msgid "标记按键"
 msgstr "标记按键"
 
-msgid "根据 assets 目录下的 weapon_data*.csv 自动生成可选语言"
-msgstr "根据 assets 目录下的 weapon_data*.csv 自动生成可选语言"
+msgid "根据地区配置自动送货，教程视频 BV1LLc7zFEF9"
+msgstr "根据地区配置自动送货，教程视频 BV1LLc7zFEF9"
 
-msgid "根据地区配置自动送货,教程视频 BV1LLc7zFEF9"
-msgstr "根据地区配置自动送货,教程视频 BV1LLc7zFEF9"
+msgid ""
+"根据实时情况释放技能\n"
+"启用时自动忽略排轴配置"
+msgstr ""
+"根据实时情况释放技能\n"
+"启用时自动忽略排轴配置"
+
+msgid "梨诺"
+msgstr "梨诺"
 
 msgid "检测目标"
 msgstr "检测目标"
@@ -1619,8 +1035,38 @@ msgstr "检测目标"
 msgid "检测置信度"
 msgstr "检测置信度"
 
-msgid "武器数据语言"
-msgstr "武器数据语言"
+msgid "检测间隔(秒)"
+msgstr "检测间隔(秒)"
+
+msgid "武器经验"
+msgstr "武器经验"
+
+msgid "武器进阶"
+msgstr "武器进阶"
+
+msgid "武陵"
+msgstr "武陵"
+
+msgid "武陵买入价"
+msgstr "武陵买入价"
+
+msgid "武陵卖出价"
+msgstr "武陵卖出价"
+
+msgid "武陵城"
+msgstr "武陵城"
+
+msgid "武陵物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
+msgstr "武陵物资买入价格上限，超出则拒绝买入。若必买，则设大数。"
+
+msgid "武陵物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
+msgstr "武陵物资卖出价格下限，不足则拒绝卖出。若必卖，则设1。"
+
+msgid "每个 sample 的测试方向位移量，正负交替测试"
+msgstr "每个 sample 的测试方向位移量，正负交替测试"
+
+msgid "每个键对应一条滑索路线，值为距离序列，用英文逗号分隔"
+msgstr "每个键对应一条滑索路线，值为距离序列，用英文逗号分隔"
 
 msgid "每次检测后的等待时间"
 msgstr "每次检测后的等待时间"
@@ -1628,23 +1074,104 @@ msgstr "每次检测后的等待时间"
 msgid "每行一个账号名（手机号），无需密码"
 msgstr "每行一个账号名（手机号），无需密码"
 
+msgid "每轮最多抽牌5次；未满足条件时点击左下角『放弃』并重新开始。"
+msgstr "每轮最多抽牌5次；未满足条件时点击左下角『放弃』并重新开始。"
+
+msgid "每轮模板检测之间的等待时间，最小 0.05 秒"
+msgstr "每轮模板检测之间的等待时间，最小 0.05 秒"
+
+msgid "汤汤"
+msgstr "汤汤"
+
 msgid "油猴脚本帮助"
 msgstr "油猴脚本帮助"
 
-msgid "活动奖励"
-msgstr "活动奖励"
+msgid "洁尔佩塔"
+msgstr "洁尔佩塔"
+
+msgid "洛茜"
+msgstr "洛茜"
+
+msgid "测试"
+msgstr "测试"
+
+msgid "测试模式"
+msgstr "测试模式"
+
+msgid "测试超时(秒)"
+msgstr "测试超时(秒)"
 
 msgid "浏览器油猴脚本帮助"
 msgstr "浏览器油猴脚本帮助"
 
+msgid "消耗限时体力药"
+msgstr "消耗限时体力药"
+
+msgid "淤积点滑索"
+msgstr "淤积点滑索"
+
 msgid "淤积点相关选项"
 msgstr "淤积点相关选项"
+
+msgid "淤积点相关键"
+msgstr "淤积点相关键"
+
+msgid "清波寨"
+msgstr "清波寨"
+
+msgid "清空当前任务覆盖"
+msgstr "清空当前任务覆盖"
+
+msgid "清空当前账号全部覆盖"
+msgstr "清空当前账号全部覆盖"
 
 msgid "游戏内开启全屏模式时请确保游戏内分辨率与你的屏幕分辨率一致"
 msgstr "游戏内开启全屏模式时请确保游戏内分辨率与你的屏幕分辨率一致"
 
+msgid "游戏内快捷键配置"
+msgstr "游戏内快捷键配置"
+
+msgid "源石研究园"
+msgstr "源石研究园"
+
+msgid "源矿"
+msgstr "源矿"
+
+msgid "滑索距离序列在「全局配置 → 滑索配置」中设置"
+msgstr "滑索距离序列在「全局配置 → 滑索配置」中设置"
+
+msgid "滑索距离序列，用逗号分隔。"
+msgstr "滑索距离序列，用逗号分隔。"
+
+msgid "滑索路线与距离序列配置"
+msgstr "滑索路线与距离序列配置"
+
+msgid "滑索配置"
+msgstr "滑索配置"
+
+msgid "滑索配置分类"
+msgstr "滑索配置分类"
+
+msgid "滑索配置说明"
+msgstr "滑索配置说明"
+
+msgid "演算入口导航测试"
+msgstr "演算入口导航测试"
+
+msgid "演算抽牌"
+msgstr "演算抽牌"
+
+msgid "物品"
+msgstr "物品"
+
 msgid "物品导航"
 msgstr "物品导航"
+
+msgid "状态"
+msgstr "状态"
+
+msgid "狼卫"
+msgstr "狼卫"
 
 msgid "理智补给"
 msgstr "理智补给"
@@ -1658,29 +1185,66 @@ msgstr ""
 "保持当前：不切换。\n"
 "低阶/高阶：点击『前往』后自动打开『自选』并切换。"
 
+msgid "留空表示该路线不乘滑索"
+msgstr "留空表示该路线不乘滑索"
+
+msgid "白垩界卫"
+msgstr "白垩界卫"
+
 msgid "监听本地 WebSocket 位置数据，指向已选物品的最近点并支持按键标记"
 msgstr "监听本地 WebSocket 位置数据，指向已选物品的最近点并支持按键标记"
 
-msgid "简体中文"
-msgstr "简体中文"
+msgid "目标券数"
+msgstr "目标券数"
+
+msgid "目标券数优先级序列，用逗号分隔多个券数。"
+msgstr "目标券数优先级序列，用逗号分隔多个券数。"
+
+msgid ""
+"目标券数优先级序列，用逗号分隔多个券数。按列表中顺序优先抢前面的券数。\n"
+"默认：119000。可选：73100、79800、119000、159000、163000"
+msgstr ""
+"目标券数优先级序列，用逗号分隔多个券数。按列表中顺序优先抢前面的券数。\n"
+"默认：119000。可选：73100、79800、119000、159000、163000"
+
+msgid "矿脉源区"
+msgstr "矿脉源区"
+
+msgid "秋栗"
+msgstr "秋栗"
+
+msgid "立即释放终结技"
+msgstr "立即释放终结技"
+
+msgid "立即释放连携技"
+msgstr "立即释放连携技"
+
+msgid "终结技释放方式"
+msgstr "终结技释放方式"
+
+msgid "配置终结技的释放方式"
+msgstr "配置终结技的释放方式"
+
+msgid "长按技能按键"
+msgstr "长按技能按键"
+
+msgid "Alt + 技能按键"
+msgstr "Alt + 技能按键"
+
+msgid "等级读取测试"
+msgstr "等级读取测试"
+
+msgid "管理员"
+msgstr "管理员"
 
 msgid "箭头角度实时读取"
 msgstr "箭头角度实时读取"
 
+msgid "箭头角度检测的最低置信度，低于此值该 sample 作废"
+msgstr "箭头角度检测的最低置信度，低于此值该 sample 作废"
+
 msgid "精选荞愈胶囊"
 msgstr "精选荞愈胶囊"
-
-msgid "结尾外部命令"
-msgstr "结尾外部命令"
-
-msgid "结尾外部命令已运行时跳过"
-msgstr "结尾外部命令已运行时跳过"
-
-msgid "结尾外部命令等待退出"
-msgstr "结尾外部命令等待退出"
-
-msgid "结尾外部命令起始于"
-msgstr "结尾外部命令起始于"
 
 msgid ""
 "结算时点击「放弃」而非「领取」，不消耗体力。\n"
@@ -1690,13 +1254,70 @@ msgstr ""
 "结算时点击「放弃」而非「领取」，不消耗体力。\n"
 "只支持能量淤积点。\n"
 "0 表示不启用。"
+
+msgid "编辑"
+msgstr "编辑"
+
+msgid "阿莱克琉斯"
+msgstr "阿莱克琉斯"
+
+msgid "罗丹"
+msgstr "罗丹"
 
 msgid "聂菲斯"
 msgstr "聂菲斯"
 
+msgid "自写循环"
+msgstr "自写循环"
+
+msgid "自动交互"
+msgstr "自动交互"
+
+msgid "自动完成当前所有普通影拓丰碑关卡"
+msgstr "自动完成当前所有普通影拓丰碑关卡"
+
+msgid "自动战斗"
+msgstr "自动战斗"
+
+msgid "自动打开汇总文件"
+msgstr "自动打开汇总文件"
+
+msgid "自动抢送货委托单"
+msgstr "自动抢送货委托单"
+
+msgid "自动拾取"
+msgstr "自动拾取"
+
+msgid "自动检测战斗开始和结束，使用说明参见选项"
+msgstr "自动检测战斗开始和结束，使用说明参见选项"
+
+msgid "自动跳过剧情和点击传送按钮"
+msgstr "自动跳过剧情和点击传送按钮"
+
+msgid "自动点击传送"
+msgstr "自动点击传送"
+
+msgid "自动跳过剧情"
+msgstr "自动跳过剧情"
+
+msgid "自动送货"
+msgstr "自动送货"
+
 msgid "致密源石粉末"
 msgstr "致密源石粉末"
 
+msgid "艾尔黛拉"
+msgstr "艾尔黛拉"
+
+msgid "艾维文娜"
+msgstr "艾维文娜"
+
+msgid "苏白易"
+msgstr "苏白易"
+
+msgid "若剩余信用小于这个数值，则终止采购。"
+msgstr "若剩余信用小于这个数值，则终止采购。"
+
 msgid ""
 "若启用，则开始挑战后角色原地不动（不输出），\n"
 "仅对「重度能量淤积点」生效。可以用于建好防御塔情形，避免角色离开副本区域。"
@@ -1710,6 +1331,24 @@ msgid ""
 msgstr ""
 "若选项开启，则优先尝试仅助力好友「帝江号」上的「培养仓」。\n"
 "如果不能，至少助力一次其它舱室。"
+
+msgid "荞愈胶囊"
+msgstr "荞愈胶囊"
+
+msgid "莱万汀"
+msgstr "莱万汀"
+
+msgid "萤石"
+msgstr "萤石"
+
+msgid "蓝点归中测试"
+msgstr "蓝点归中测试"
+
+msgid "蓝铁矿"
+msgstr "蓝铁矿"
+
+msgid "藏剑谷"
+msgstr "藏剑谷"
 
 msgid "裴令容"
 msgstr "裴令容"
@@ -1717,14 +1356,35 @@ msgstr "裴令容"
 msgid "视图"
 msgstr "视图"
 
+msgid "角度刷新等待(秒)"
+msgstr "角度刷新等待(秒)"
+
+msgid "诀"
+msgstr "诀"
+
 msgid "试验园区"
 msgstr "试验园区"
+
+msgid "请先选择账号与任务"
+msgstr "请先选择账号与任务"
+
+msgid "读取演武集算关卡界面的当前等级"
+msgstr "读取演武集算关卡界面的当前等级"
+
+msgid "象限拟合液"
+msgstr "象限拟合液"
 
 msgid "账号"
 msgstr "账号"
 
 msgid "账号任务覆盖操作"
 msgstr "账号任务覆盖操作"
+
+msgid "账号任务选择"
+msgstr "账号任务选择"
+
+msgid "账号列表"
+msgstr "账号列表"
 
 msgid "账号列表操作"
 msgstr "账号列表操作"
@@ -1738,20 +1398,86 @@ msgstr ""
 "兼容旧格式：每行可写成 `账号, 密码`，但密码字段会被忽略且不会被存储。\n"
 "登录时也可使用手机号后四位进行匹配（若唯一）。"
 
+msgid "账号基础设置"
+msgstr "账号基础设置"
+
+msgid "账号配置"
+msgstr "账号配置"
+
+msgid "账号配置中心"
+msgstr "账号配置中心"
+
+msgid "购物白名单"
+msgstr "购物白名单"
+
+msgid "资源"
+msgstr "资源"
+
+msgid "赛希"
+msgstr "赛希"
+
 msgid "赫铜零件"
 msgstr "赫铜零件"
 
 msgid "赵昭"
 msgstr "赵昭"
 
+msgid "超距辉映管"
+msgstr "超距辉映管"
+
+msgid "转移轮次"
+msgstr "转移轮次"
+
+msgid "转运到这个仓库"
+msgstr "转运到这个仓库"
+
+msgid "运输委托"
+msgstr "运输委托"
+
+msgid "接取委托"
+msgstr "接取委托"
+
+msgid "进入战斗后开始自动操作前的等待秒数。"
+msgstr "进入战斗后开始自动操作前的等待秒数。"
+
+msgid "进入战斗后的初始等待时间"
+msgstr "进入战斗后的初始等待时间"
+
+msgid "送礼任务最多尝试次数"
+msgstr "送礼任务最多尝试次数"
+
+msgid "送货滑索"
+msgstr "送货滑索"
+
+msgid "送货相关键"
+msgstr "送货相关键"
+
 msgid "选择任务后自动渲染属性控件"
 msgstr "选择任务后自动渲染属性控件"
+
+msgid ""
+"选择帝江号收菜内容：\n"
+"收集线索：前往会客室收集线索，集齐后开启情报交流。\n"
+"使用制造舱助力：好友可为你的制造舱提供助力，你可在制造时使用这些助力。"
+msgstr ""
+"选择帝江号收菜内容：\n"
+"收集线索：前往会客室收集线索，集齐后开启情报交流。\n"
+"使用制造舱助力：好友可为你的制造舱提供助力，你可在制造时使用这些助力。"
+
+msgid "勾选后使用当前任务的独立战斗配置，否则使用全局战斗配置。"
+msgstr "勾选后使用当前任务的独立战斗配置，否则使用全局战斗配置。"
+
+msgid "选择执行时机：任务最开始时最先执行，或任务最后执行。"
+msgstr "选择执行时机：任务最开始时最先执行，或任务最后执行。"
 
 msgid "选择模型 labels 的 value 作为目标类别"
 msgstr "选择模型 labels 的 value 作为目标类别"
 
 msgid "选择模型配置（来自 src/yolo/models.py）"
 msgstr "选择模型配置（来自 src/yolo/models.py）"
+
+msgid "选择测试对象"
+msgstr "选择测试对象"
 
 msgid "选择物品"
 msgstr "选择物品"
@@ -1763,14 +1489,46 @@ msgstr ""
 "选择要参与导航的物品列表。\n"
 "只会在当前地图里匹配这些物品。"
 
+msgid "选择要显示的滑索配置分类。"
+msgstr "选择要显示的滑索配置分类。"
+
 msgid "选择要更换的队伍编号。"
 msgstr "选择要更换的队伍编号。"
 
-msgid "通向送货点试验园区"
-msgstr "通向送货点试验园区"
+msgid "选择要转移的物品"
+msgstr "选择要转移的物品"
+
+msgid "选择要运行的暂停计时测试"
+msgstr "选择要运行的暂停计时测试"
+
+msgid ""
+"选择要领取的活动奖励：\n"
+"周常奖励：领取每周事务奖励。\n"
+"理智补给：领取理智补给。\n"
+"刮刮乐：执行刮刮乐。"
+msgstr ""
+"选择要领取的活动奖励：\n"
+"周常奖励：领取每周事务奖励。\n"
+"理智补给：领取理智补给。\n"
+"刮刮乐：执行刮刮乐。"
+
+msgid "逐个检测四个技能位置并输出模板匹配结果"
+msgstr "逐个检测四个技能位置并输出模板匹配结果"
+
+msgid "通向武陵城送货点"
+msgstr "通向武陵城送货点"
+
+msgid "通向试验园区送货点"
+msgstr "通向试验园区送货点"
 
 msgid "通过下拉框切换送货地区配置"
 msgstr "通过下拉框切换送货地区配置"
+
+msgid "通过下拉框切换送货地区配置。"
+msgstr "通过下拉框切换送货地区配置。"
+
+msgid "配合任务计划程序提前启动游戏,防止游戏更新/弹公告导致的后续问题"
+msgstr "配合任务计划程序提前启动游戏,防止游戏更新/弹公告导致的后续问题"
 
 msgid "配置选择"
 msgstr "配置选择"
@@ -1778,14 +1536,35 @@ msgstr "配置选择"
 msgid "配置默认隐藏，选择后展开对应配置项。"
 msgstr "配置默认隐藏，选择后展开对应配置项。"
 
+msgid "醚质"
+msgstr "醚质"
+
+msgid "重复次数"
+msgstr "重复次数"
+
+msgid "重复测试的次数"
+msgstr "重复测试的次数"
+
 msgid "重息壤"
 msgstr "重息壤"
+
+msgid "钱币收集"
+msgstr "钱币收集"
+
+msgid "键位配置"
+msgstr "键位配置"
 
 msgid "阮一"
 msgstr "阮一"
 
+msgid "阿列什"
+msgstr "阿列什"
+
 msgid "阿禾"
 msgstr "阿禾"
+
+msgid "陈千语"
+msgstr "陈千语"
 
 msgid "隐藏"
 msgstr "隐藏"
@@ -1793,27 +1572,43 @@ msgstr "隐藏"
 msgid ""
 "需要执行的命令行内容。\n"
 "建议：优先绝对路径；路径或参数含空格时按系统 shell 规则加引号。\n"
-"开启『结尾外部命令等待退出』可支持多账户模式。\n"
-"可选填写『结尾外部命令起始于』作为命令工作目录。"
+"开启『外部命令等待退出』可支持多账户模式。\n"
+"可选填写『外部命令起始于』作为命令工作目录。"
 msgstr ""
 "需要执行的命令行内容。\n"
 "建议：优先绝对路径；路径或参数含空格时按系统 shell 规则加引号。\n"
-"开启『结尾外部命令等待退出』可支持多账户模式。\n"
-"可选填写『结尾外部命令起始于』作为命令工作目录。"
-
-msgid ""
-"需要设好「预刻写属性」。默认留空表示不使用滑索前往，\n"
-"更多用法参见 ./docs/体力本.md > 能量淤积点 。"
-msgstr ""
-"需要设好「预刻写属性」。默认留空表示不使用滑索前往，\n"
-"更多用法参见 ./docs/体力本.md > 能量淤积点 。"
+"开启『外部命令等待退出』可支持多账户模式。\n"
+"可选填写『外部命令起始于』作为命令工作目录。"
 
 msgid "首墩"
 msgstr "首墩"
 
+msgid "验证暂停任务期间活动计时是否冻结"
+msgstr "验证暂停任务期间活动计时是否冻结"
+
+msgid "骏卫"
+msgstr "骏卫"
+
+msgid "高容谷地电池"
+msgstr "高容谷地电池"
+
 msgid "高阶"
 msgstr "高阶"
 
+msgid "黎风"
+msgstr "黎风"
+
+msgid ""
+"默认是无，表示正常执行相关任务\n"
+"也可以选择特定的滑索分叉序列来测试滑索功能\n"
+"选择完整循环测试则会依次测试每个送货目标的完整流程\n"
+"(需要锁定次要任务在送货任务上或附近)"
+msgstr ""
+"默认是无，表示正常执行相关任务\n"
+"也可以选择特定的滑索分叉序列来测试滑索功能\n"
+"选择完整循环测试则会依次测试每个送货目标的完整流程\n"
+"(需要锁定次要任务在送货任务上或附近)"
+
 msgid ""
 "默认留空，交易货品顺序随机。\n"
 "更多用法参见 ./docs/日常任务.md > 优先货品交易序列 。"
@@ -1828,87 +1623,290 @@ msgstr ""
 "默认留空，表示购买「日用消耗」「工业货品」「人文物产」首行首个物资。\n"
 "更多用法参见 ./docs/日常任务.md > 买物资 。"
 
-msgid "Upload Logs"
-msgstr "上传日志"
+msgid "鼠标视角旋转系数标定"
+msgstr "鼠标视角旋转系数标定"
 
-msgid "Log"
-msgstr "日志"
+msgid "齐纶"
+msgstr "齐纶"
+
+msgid "关卡灰条实测扫描"
+msgstr "关卡灰条实测扫描"
+
+msgid "持续检测关卡灰条；X 始终搜索整张屏幕，并可调整长度和归一化 Y 范围。"
+msgstr "持续检测关卡灰条；X 始终搜索整张屏幕，并可调整长度和归一化 Y 范围。"
+
+msgid "最小长度比例"
+msgstr "最小长度比例"
+
+msgid "最大长度比例"
+msgstr "最大长度比例"
+
+msgid "Y最小比例"
+msgstr "Y最小比例"
+
+msgid "Y最大比例"
+msgstr "Y最大比例"
+
+msgid "灰条最小长度占屏幕宽度的比例；默认 34/1920，约为 0.017708。"
+msgstr "灰条最小长度占屏幕宽度的比例；默认 34/1920，约为 0.017708。"
+
+msgid "灰条最大长度占屏幕宽度的比例；默认 78/1920，约为 0.040625。"
+msgstr "灰条最大长度占屏幕宽度的比例；默认 78/1920，约为 0.040625。"
+
+msgid "搜索区域的上边界，范围为 0~1。"
+msgstr "搜索区域的上边界，范围为 0~1。"
+
+msgid "搜索区域的下边界，范围为 0~1，必须大于 Y最小比例。"
+msgstr "搜索区域的下边界，范围为 0~1，必须大于 Y最小比例。"
+
+msgid "每次检测后的等待时间。"
+msgstr "每次检测后的等待时间。"
+
+msgid "失败消息:"
+msgstr "失败消息:"
+
+msgid "失败任务:"
+msgstr "失败任务:"
+
+msgid "未设置失败消息"
+msgstr "未设置失败消息"
+
+msgid "制造舱任务失败"
+msgstr "制造舱任务失败"
+
+msgid "培养舱任务失败"
+msgstr "培养舱任务失败"
+
+msgid "收集线索任务失败"
+msgstr "收集线索任务失败"
+
+msgid "未找到会客室，任务失败"
+msgstr "未找到会客室，任务失败"
+
+msgid "未找到制造舱，任务失败"
+msgstr "未找到制造舱，任务失败"
+
+msgid "未找到培养舱，任务失败"
+msgstr "未找到培养舱，任务失败"
+
+msgid "未找到全部收取、培养或停工字样，任务失败"
+msgstr "未找到全部收取、培养或停工字样，任务失败"
+
+msgid "未找到再次培养按钮，再次培养失败"
+msgstr "未找到再次培养按钮，再次培养失败"
+
+msgid "二次寻路失败：无法进入『能量淤积点』详情页"
+msgstr "二次寻路失败：无法进入『能量淤积点』详情页"
+
+msgid "未找到『重新挑战』按钮，可能战斗尚未结束"
+msgstr "未找到『重新挑战』按钮，可能战斗尚未结束"
+
+msgid "点击随机按钮后等级未变化，可能未点中按钮"
+msgstr "点击随机按钮后等级未变化，可能未点中按钮"
+
+msgid "未能进入总览界面"
+msgstr "未能进入总览界面"
+
+msgid "未找到『进入演算』目标，可能尚未找到正确路线"
+msgstr "未找到『进入演算』目标，可能尚未找到正确路线"
+
+msgid "未能进入『进入演算』目标，可能尚未找到正确路线"
+msgstr "未能进入『进入演算』目标，可能尚未找到正确路线"
+
+msgid "未找到『进入演算』按钮，可能还没到关卡入口页"
+msgstr "未找到『进入演算』按钮，可能还没到关卡入口页"
+
+msgid "未找到等级信息标志，可能没有进入演武集算关卡界面"
+msgstr "未找到等级信息标志，可能没有进入演武集算关卡界面"
+
+msgid "传送失败，无法开始送礼任务"
+msgstr "传送失败，无法开始送礼任务"
+
+msgid "多次收礼失败，停止重试"
+msgstr "多次收礼失败，停止重试"
+
+msgid "干员联络任务失败"
+msgstr "干员联络任务失败"
+
+msgid "前往联络站失败"
+msgstr "前往联络站失败"
+
+msgid "送礼任务最终失败"
+msgstr "送礼任务最终失败"
+
+msgid "信用商店刷新失败：未找到确认按钮"
+msgstr "信用商店刷新失败：未找到确认按钮"
+
+msgid "传送到帝江号失败，无法执行帝江号整理"
+msgstr "传送到帝江号失败，无法执行帝江号整理"
+
+msgid "未能找到简易制作入口"
+msgstr "未能找到简易制作入口"
+
+msgid "未能找到简易制作按钮"
+msgstr "未能找到简易制作按钮"
+
+msgid "未找到装备按钮，任务失败"
+msgstr "未找到装备按钮，任务失败"
+
+msgid "未找到制作按钮，任务失败"
+msgstr "未找到制作按钮，任务失败"
+
+msgid "未完成任何转交运送委托操作"
+msgstr "未完成任何转交运送委托操作"
+
+msgid "未找到日常奖励按钮，任务失败"
+msgstr "未找到日常奖励按钮，任务失败"
+
+msgid "未找到通行证奖励入口，任务失败"
+msgstr "未找到通行证奖励入口，任务失败"
+
+msgid "领取失败"
+msgstr "领取失败"
+
+msgid "未找到进入战斗按钮"
+msgstr "未找到进入战斗按钮"
+
+msgid "未找到『演算』入口，可能界面未加载完全"
+msgstr "未找到『演算』入口，可能界面未加载完全"
+
+msgid "未能找到传送点，无法继续"
+msgstr "未能找到传送点，无法继续"
 
 msgid ""
-"['送礼', '帝江号一键存放', '收邮件', '据点兑换', '转交运送委托', '转交委托奖励领取', '造装备', '简易制作', '收信用',"
-" '帝江号收菜', '买信用商店', '买卖货', '刷体力', '买物资', '活动奖励', '日常奖励', '传送到帝江号右侧传送点', "
-"'执行结尾外部命令']"
+"地图设备ID(dId)暂不可用：自动铸造失败（需安装 Edge/Chrome 且可访问 fp-it.portal101.cn），30 秒后将自动重试"
 msgstr ""
-"['送礼', '帝江号一键存放', '收邮件', '据点兑换', '转交运送委托', '转交委托奖励领取', '造装备', '简易制作', '收信用',"
-" '帝江号收菜', '买信用商店', '买卖货', '刷体力', '买物资', '活动奖励', '日常奖励', '传送到帝江号右侧传送点', "
-"'执行结尾外部命令']"
+"地图设备ID(dId)暂不可用：自动铸造失败（需安装 Edge/Chrome 且可访问 fp-it.portal101.cn），30 秒后将自动重试"
 
-msgid "current task"
-msgstr "当前任务"
+msgid "HG 授权接口没有返回 oauth code"
+msgstr "HG 授权接口没有返回 oauth code"
 
-msgid "wait main esc=True"
-msgstr "等待主界面 esc=True"
+msgid "地图 cred 换取接口缺少 cred 或 token"
+msgstr "地图 cred 换取接口缺少 cred 或 token"
 
-msgid "卡契尔"
-msgstr "卡契尔"
+msgid "Alt点击小地图测试"
+msgstr "Alt点击小地图测试"
 
-msgid "影拓丰碑"
-msgstr "影拓丰碑"
+msgid "验证 alt+点击小地图中心能否替代 send_key('m') 打开地图（后台输入可行性）"
+msgstr "验证 alt+点击小地图中心能否替代 send_key('m') 打开地图（后台输入可行性）"
 
-msgid "未处理的任务列表"
-msgstr "未处理的任务列表"
+msgid "测试次数"
+msgstr "测试次数"
 
-msgid "点击确认超时"
-msgstr "点击确认超时"
+msgid "测试前前置游戏"
+msgstr "测试前前置游戏"
 
-msgid "管理员"
-msgstr "管理员"
+msgid "重复测试次数，每次先关闭地图再重新打开"
+msgstr "重复测试次数，每次先关闭地图再重新打开"
 
-msgid "自动完成当前所有普通影拓丰碑关卡"
-msgstr "自动完成当前所有普通影拓丰碑关卡"
+msgid "勾选后每次测试前先把游戏窗口置前（对比前台/后台行为）"
+msgstr "勾选后每次测试前先把游戏窗口置前（对比前台/后台行为）"
+
+msgid "后台按键测试"
+msgstr "后台按键测试"
+
+msgid "验证后台模式下按键能否送达游戏（置顶+等待+按键+恢复），输出诊断日志"
+msgstr "验证后台模式下按键能否送达游戏（置顶+等待+按键+恢复），输出诊断日志"
+
+msgid "要测试的按键（仅支持 m 打开地图，结果可观察）"
+msgstr "要测试的按键（仅支持 m 打开地图，结果可观察）"
+
+msgid "按键后等待结果出现的时间"
+msgstr "按键后等待结果出现的时间"
+
+msgid "勾选后只测试窗口置顶是否成功（不按键），用于隔离置顶问题"
+msgstr "勾选后只测试窗口置顶是否成功（不按键），用于隔离置顶问题"
+
+msgid "武库配额"
+msgstr "武库配额"
+
+msgid "嵌晶玉"
+msgstr "嵌晶玉"
+
+msgid "购买优先商品时信用不足"
+msgstr "购买优先商品时信用不足"
+
+msgid "Action List"
+msgstr "动作列表"
 
 msgid "Auto"
 msgstr "自动"
 
 msgid "Auto Resize Game Window"
-msgstr "自动调整游戏窗口"
+msgstr "自动调整游戏窗口大小"
 
 msgid "Auto Start Game When App Starts"
-msgstr "启动时自动启动游戏"
+msgstr "应用启动时自动开始游戏"
 
 msgid "Basic Options"
 msgstr "基础选项"
 
+msgid ""
+"Choose where notifications are delivered. Notifications always appear in the"
+" app; enable any additional providers you want to receive them."
+msgstr "选择通知发送渠道。通知始终会在程序内显示；可额外勾选想要接收通知的渠道。"
+
 msgid "Diagnosis"
 msgstr "诊断"
 
+msgid "Discord Notification"
+msgstr "Discord 通知"
+
+msgid "Discord Webhook"
+msgstr "Discord Webhook"
+
+msgid "Discord channel webhook URL"
+msgstr "Discord 频道 Webhook URL"
+
+msgid "Email Config"
+msgstr "邮件配置"
+
+msgid "Enterprise WeChat Webhook Notification"
+msgstr "企业微信 Webhook 通知"
+
+msgid "Enterprise WeChat Webhook URL"
+msgstr "企业微信 Webhook URL"
+
+msgid "Enterprise WeChat group bot webhook URL"
+msgstr "企业微信群机器人 Webhook URL"
+
+msgid "Exact QQ contact nickname"
+msgstr "QQ 联系人的精确昵称"
+
+msgid "Exact WeChat contact nickname"
+msgstr "微信联系人的精确昵称"
+
 msgid "Exit After Task"
-msgstr "完成后退出"
+msgstr "任务后退出"
 
 msgid "Exit App when Game Exits"
-msgstr "游戏退出时退出应用"
+msgstr "游戏结束时关闭程序"
 
 msgid "Exit the Game and the App after Successfully Executing the Task"
-msgstr "任务执行成功后退出游戏和应用程序"
+msgstr "任务成功执行后退出游戏与本程序"
 
 msgid "HotKey"
-msgstr "快捷键"
+msgstr "热键"
 
 msgid ""
 "Increase Delay between Trigger Tasks to Reduce CPU/GPU Usage(Milliseconds)"
-msgstr "增加任务触发间隔以减少 CPU/GPU 使用率（毫秒）"
+msgstr "增加触发任务间隔以降低 CPU/GPU 占用（毫秒）"
 
-msgid "Kill Launcher after Start"
+msgid ""
+"Key to test (only m is supported to open the map, result is observable)"
+msgstr "要测试的按键（仅支持 m 开启地图，结果可观察）"
+
+msgid "Kill Launcher After Start"
 msgstr "启动后关闭启动器"
 
 msgid "Launch with DX11"
-msgstr "使用 DX11 启动"
+msgstr "以 DX11 启动"
 
 msgid "Minimize Window to System Tray when Closing"
-msgstr "关闭时最小化到系统托盘"
+msgstr "关闭窗口时最小化到系统托盘"
 
 msgid "Mute Game while in Background"
-msgstr "后台时静音游戏"
+msgstr "后台模式时将游戏静音"
 
 msgid "No"
 msgstr "否"
@@ -1916,14 +1914,104 @@ msgstr "否"
 msgid "None"
 msgstr "无"
 
+msgid "Notification"
+msgstr "通知"
+
 msgid "Operation"
 msgstr "操作"
 
 msgid "Performance Test"
 msgstr "性能测试"
 
+msgid "QQ Bot API App ID"
+msgstr "QQ 机器人 API App ID"
+
+msgid "QQ Bot API Channel ID"
+msgstr "QQ 机器人 API 频道 ID"
+
+msgid "QQ Bot API Notification"
+msgstr "QQ 机器人 API 通知"
+
+msgid "QQ Bot API Token"
+msgstr "QQ 机器人 API Token"
+
+msgid "QQ Bot application ID"
+msgstr "QQ 机器人应用 ID"
+
+msgid "QQ Bot application token"
+msgstr "QQ 机器人应用 Token"
+
+msgid "QQ Desktop Nickname"
+msgstr "QQ 桌面版昵称"
+
+msgid "QQ Desktop Notification (Not Reliable)"
+msgstr "QQ 桌面版通知（不可靠）"
+
+msgid "QQ channel ID to receive notifications"
+msgstr "接收通知的 QQ 频道 ID"
+
+msgid "Requires the local QQ client window to be open and running"
+msgstr "需要本机 QQ 客户端窗口保持开启并运行"
+
+msgid "Requires the local WeChat client window to be open and running"
+msgstr "需要本机微信客户端窗口保持开启并运行"
+
+msgid "SMTP 授权码/密码。请勿在公开仓库中提交真实授权码。"
+msgstr "SMTP 授权码/密码。请勿在公开仓库中提交真实授权码。"
+
+msgid "SMTP 服务器地址，例如 smtp.qq.com / smtp.163.com / smtp.gmail.com"
+msgstr "SMTP 服务器地址，例如 smtp.qq.com / smtp.163.com / smtp.gmail.com"
+
+msgid "SMTP 端口。SSL 通常为 465，STARTTLS 通常为 587。"
+msgstr "SMTP 端口。SSL 通常为 465，STARTTLS 通常为 587。"
+
+msgid "SMTP 连接与发送的超时时间（秒）。"
+msgstr "SMTP 连接与发送的超时时间（秒）。"
+
+msgid "SMTP服务器"
+msgstr "SMTP服务器"
+
+msgid "SMTP端口"
+msgstr "SMTP端口"
+
+msgid "Send notifications through an Enterprise WeChat group bot"
+msgstr "通过企业微信群机器人发送通知"
+
+msgid "Send notifications through the QQ Guild Bot API"
+msgstr "通过 QQ 频道机器人 API 发送通知"
+
+msgid "Send notifications through the Telegram Bot API"
+msgstr "通过 Telegram Bot API 发送通知"
+
+msgid "Send notifications to a Discord webhook"
+msgstr "发送通知到 Discord Webhook"
+
+msgid "Show notifications using the Windows system tray"
+msgstr "使用 Windows 系统托盘显示通知"
+
 msgid "Start/Stop"
-msgstr "启动/停止"
+msgstr "开始/停止"
+
+msgid "System Notification"
+msgstr "系统通知"
+
+msgid "Telegram Bot Token"
+msgstr "Telegram Bot Token"
+
+msgid "Telegram Chat ID"
+msgstr "Telegram 聊天 ID"
+
+msgid "Telegram Notification"
+msgstr "Telegram 通知"
+
+msgid "Telegram bot token from BotFather"
+msgstr "来自 BotFather 的 Telegram 机器人 Token"
+
+msgid "Telegram user, group, or channel chat ID"
+msgstr "Telegram 用户、群组或频道的聊天 ID"
+
+msgid "Time to wait for the result after pressing the key"
+msgstr "按下按键后等待结果的时间"
 
 msgid "Trigger Interval"
 msgstr "触发间隔"
@@ -1934,337 +2022,185 @@ msgstr "使用 DirectML"
 msgid "Use GPU to Improve Performance"
 msgstr "使用 GPU 提升性能"
 
+msgid "Use the skill set when conditions are met"
+msgstr "满足条件时使用该技能组"
+
+msgid "WeChat Desktop Nickname"
+msgstr "微信桌面版昵称"
+
+msgid "WeChat Desktop Notification (Not Reliable)"
+msgstr "微信桌面版通知（不可靠）"
+
+msgid ""
+"When checked, only tests whether the window comes to the foreground (no key "
+"press), to isolate foreground issues"
+msgstr "勾选后仅测试窗口能否置前（不按按键），用于排查置前问题"
+
+msgid "W长按时间(秒)"
+msgstr "W长按时间(秒)"
+
 msgid "Yes"
 msgstr "是"
 
-msgid "⭐演算"
-msgstr "⭐演算"
+msgid "一次标定多个位移量（如 200, 400, 800），每个位移正负各测一次，覆盖多量程；留空则只用 标定位移dx 单值"
+msgstr "一次标定多个位移量（如 200, 400, 800），每个位移正负各测一次，覆盖多量程；留空则只用 标定位移dx 单值"
 
-msgid "于施"
-msgstr "于施"
+msgid "一次验证多个角度（如 30, 90, 180, -90），每个角度都实测；留空则只用 验证目标角度(度) 单角度"
+msgstr "一次验证多个角度（如 30, 90, 180, -90），每个角度都实测；留空则只用 验证目标角度(度) 单角度"
 
-msgid "仓库与物资"
-msgstr "仓库与物资"
+msgid "主题前缀"
+msgstr "主题前缀"
 
-msgid "体力本"
-msgstr "体力本"
+msgid "仅测试置顶"
+msgstr "仅测试置顶"
 
-msgid "在演武台面前自动进入演算抽牌页，循环抽取直到满足等级变化条件"
-msgstr "在演武台面前自动进入演算抽牌页，循环抽取直到满足等级变化条件"
+msgid "任务完成后是否将最终执行汇总通过邮件发送（收件人取“设置 → 邮件发送配置”中的默认收件人）。"
+msgstr "任务完成后是否将最终执行汇总通过邮件发送（收件人取“设置 → 邮件发送配置”中的默认收件人）。"
 
-msgid "工具与调试"
-msgstr "工具与调试"
+msgid "使用 SSL/TLS 加密连接发送邮件。"
+msgstr "使用 SSL/TLS 加密连接发送邮件。"
 
-msgid "战斗"
-msgstr "战斗"
+msgid "发件邮箱"
+msgstr "发件邮箱"
 
-msgid "是否执行演武集算任务"
-msgstr "是否执行演武集算任务"
+msgid "发送时自动添加到邮件主题前面的前缀。"
+msgstr "发送时自动添加到邮件主题前面的前缀。"
 
-msgid "普里莫"
-msgstr "普里莫"
+msgid "发送测试邮件"
+msgstr "发送测试邮件"
 
-msgid "最多重开次数"
-msgstr "最多重开次数"
+msgid "发送鼠标位移后、按 W 刷新前等待转向完成的时间；太短可能在转向未完成时就按 W 刷新朝向"
+msgstr "发送鼠标位移后、按 W 刷新前等待转向完成的时间；太短可能在转向未完成时就按 W 刷新朝向"
 
-msgid "每轮最多抽牌5次；未满足条件时点击左下角『放弃』并重新开始。"
-msgstr "每轮最多抽牌5次；未满足条件时点击左下角『放弃』并重新开始。"
+msgid "后台模式启用"
+msgstr "后台模式启用"
 
-msgid "演算抽牌"
-msgstr "演算抽牌"
+msgid "后台模式启用：勾选后该任务强制后台模式（按键用完即恢复窗口，禁用移动/战斗/视角操作）；不勾选则跟随全局输入模式。"
+msgstr "后台模式启用：勾选后该任务强制后台模式（按键用完即恢复窗口，禁用移动/战斗/视角操作）；不勾选则跟随全局输入模式。"
 
-msgid "自动交互"
-msgstr "自动交互"
+msgid "启用SSL"
+msgstr "启用SSL"
 
-msgid "自动点击传送"
-msgstr "自动点击传送"
+msgid "周常"
+msgstr "周常"
 
-msgid "苏白易"
-msgstr "苏白易"
+msgid "填写完上方 SMTP/发件邮箱/授权码/收件人后，点击此按钮发送一封测试邮件。"
+msgstr "填写完上方 SMTP/发件邮箱/授权码/收件人后，点击此按钮发送一封测试邮件。"
 
-msgid "蓝点归中测试"
-msgstr "蓝点归中测试"
+msgid "实测角度与目标角度误差超过该值判 FAIL"
+msgstr "实测角度与目标角度误差超过该值判 FAIL"
 
-msgid "运输委托"
-msgstr "运输委托"
+msgid "左右方向成对验证"
+msgstr "左右方向成对验证"
 
-msgid "醚质"
-msgstr "醚质"
+msgid "开启后每个验证角度自动补上相反方向（如 44 会自动补 -44），左右两方向都实测；关闭则只测列表里的方向"
+msgstr "开启后每个验证角度自动补上相反方向（如 44 会自动补 -44），左右两方向都实测；关闭则只测列表里的方向"
 
-msgid "Task"
-msgstr "任务"
+msgid "手动yaw_per_pixel(留空用标定)"
+msgstr "手动yaw_per_pixel(留空用标定)"
 
-msgid "仅差异"
-msgstr "仅差异"
+msgid "手动填标定系数可直接跳过标定只做验证；留空则先用本次标定结果"
+msgstr "手动填标定系数可直接跳过标定只做验证；留空则先用本次标定结果"
 
-msgid "任务属性配置"
-msgstr "任务属性配置"
+msgid "按 W 刷新朝向时的长按时长，太短则朝向不刷新"
+msgstr "按 W 刷新朝向时的长按时长，太短则朝向不刷新"
 
-msgid "保存当前账号任务覆盖"
-msgstr "保存当前账号任务覆盖"
+msgid "按键后等待(秒)"
+msgstr "按键后等待(秒)"
 
-msgid "保存账号列表"
-msgstr "保存账号列表"
+msgid "授权码"
+msgstr "授权码"
 
-msgid "全局配置"
-msgstr "全局配置"
+msgid "收件人列表"
+msgstr "收件人列表"
 
-msgid "全部"
-msgstr "全部"
+msgid "松开 W 后等待画面更新的时间"
+msgstr "松开 W 后等待画面更新的时间"
 
-msgid "刷新"
-msgstr "刷新"
+msgid "标定位移列表(逗号分隔)"
+msgstr "标定位移列表(逗号分隔)"
 
-msgid "刷新任务下拉"
-msgstr "刷新任务下拉"
+msgid "标定采样次数，正负方向交替（仅单位移模式生效）"
+msgstr "标定采样次数，正负方向交替（仅单位移模式生效）"
 
-msgid "刷新账号下拉"
-msgstr "刷新账号下拉"
+msgid "每个 sample 的测试方向位移量，正负交替测试（标定位移列表留空时生效）"
+msgstr "每个 sample 的测试方向位移量，正负交替测试（标定位移列表留空时生效）"
 
-msgid "就绪"
-msgstr "就绪"
+msgid "每个目标角度的验证重复次数"
+msgstr "每个目标角度的验证重复次数"
+
+msgid "测试按键"
+msgstr "测试按键"
+
+msgid "用于登录 SMTP 的邮箱地址，同时也是发件人地址。"
+msgstr "用于登录 SMTP 的邮箱地址，同时也是发件人地址。"
 
 msgid ""
-"手机号A\n"
-"手机号B"
+"用户别名到邮箱的映射，每行一个，格式：别名=邮箱（或 别名:邮箱）。\n"
+"例如：\n"
+"洛茜=rossi@endfiled.com\n"
+"洁尔佩塔=gilberta@endfiled.com\n"
+"发送时可用 --to 洛茜 直接按别名发送。"
 msgstr ""
-"手机号A\n"
-"手机号B"
+"用户别名到邮箱的映射，每行一个，格式：别名=邮箱（或 别名:邮箱）。\n"
+"例如：\n"
+"洛茜=rossi@endfiled.com\n"
+"洁尔佩塔=gilberta@endfiled.com\n"
+"发送时可用 --to 洛茜 直接按别名发送。"
 
-msgid ""
-"按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。账号页只需要填写账号名（手机号），无需填写密码。系统兼容旧格式 "
-"`账号,密码` 但不会保存密码。登录时也可只使用手机号后四位进行匹配（若唯一）。"
-msgstr ""
-"按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。账号页只需要填写账号名（手机号），无需填写密码。系统兼容旧格式 "
-"`账号,密码` 但不会保存密码。登录时也可只使用手机号后四位进行匹配（若唯一）。"
+msgid "用标定系数反算位移并实测验证的角度；正值=向左转(鼠标左移)，负值=向右转，0=不验证"
+msgstr "用标定系数反算位移并实测验证的角度；正值=向左转(鼠标左移)，负值=向右转，0=不验证"
 
-msgid "清空当前任务覆盖"
-msgstr "清空当前任务覆盖"
+msgid "调用发送工具但未指定 --to 时使用的默认收件人邮箱。"
+msgstr "调用发送工具但未指定 --to 时使用的默认收件人邮箱。"
 
-msgid "清空当前账号全部覆盖"
-msgstr "清空当前账号全部覆盖"
+msgid "转向后等待(秒)"
+msgstr "转向后等待(秒)"
 
-msgid "状态"
-msgstr "状态"
+msgid "连接超时秒数"
+msgstr "连接超时秒数"
 
-msgid "请先选择账号与任务"
-msgstr "请先选择账号与任务"
+msgid "邮件发送汇总"
+msgstr "邮件发送汇总"
 
-msgid "账号任务选择"
-msgstr "账号任务选择"
+msgid "邮件发送配置"
+msgstr "邮件发送配置"
 
-msgid "账号基础设置"
-msgstr "账号基础设置"
+msgid "重复测试次数"
+msgstr "重复测试次数"
 
-msgid "账号配置"
-msgstr "账号配置"
+msgid "锁闭储藏箱"
+msgstr "锁闭储藏箱"
 
-msgid "账号配置中心"
-msgstr "账号配置中心"
+msgid "验证次数"
+msgstr "验证次数"
 
-# auto-translated
-msgid "item_fbottle_glass_grass_1"
-msgstr "紫晶瓶 (锦草)"
+msgid "验证目标角度(度)"
+msgstr "验证目标角度(度)"
 
-# auto-translated
-msgid "item_fbottle_glass_grass_2"
-msgstr "紫晶瓶 (芽针)"
+msgid "验证角度列表(逗号分隔)"
+msgstr "验证角度列表(逗号分隔)"
 
-# auto-translated
-msgid "item_fbottle_glass_water"
-msgstr "紫晶瓶 (清水)"
+msgid "验证误差容差(度)"
+msgstr "验证误差容差(度)"
 
-# auto-translated
-msgid "item_fbottle_glass_xiranite"
-msgstr "紫晶瓶 (液化息壤)"
+msgid "默认收件人"
+msgstr "默认收件人"
 
-# auto-translated
-msgid "item_fbottle_glassenr_grass_1"
-msgstr "高晶瓶 (锦草)"
+msgid "GPU Driver Warning"
+msgstr "GPU 驱动警告"
 
-# auto-translated
-msgid "item_fbottle_glassenr_grass_2"
-msgstr "高晶瓶 (芽针)"
+msgid "Log"
+msgstr "日志"
 
-# auto-translated
-msgid "item_fbottle_glassenr_water"
-msgstr "高晶瓶 (清水)"
+msgid "{vendor} {feature} is enabled and may cause malfunctions!"
+msgstr "{vendor} {feature} 已启用，可能导致异常！"
 
-# auto-translated
-msgid "item_fbottle_glassenr_xiranite"
-msgstr "高晶瓶 (液化息壤)"
+msgid "{} is not connected, please select the game window."
+msgstr "{} 未连接，请先选择游戏窗口。"
 
-# auto-translated
-msgid "item_fbottle_iron_grass_1"
-msgstr "蓝铁瓶 (锦草)"
-
-# auto-translated
-msgid "item_fbottle_iron_grass_2"
-msgstr "蓝铁瓶 (芽针)"
-
-# auto-translated
-msgid "item_fbottle_iron_water"
-msgstr "蓝铁瓶 (清水)"
-
-# auto-translated
-msgid "item_fbottle_iron_xiranite"
-msgstr "蓝铁瓶 (液化息壤)"
-
-# auto-translated
-msgid "item_fbottle_ironenr_grass_1"
-msgstr "钢瓶 (锦草)"
-
-# auto-translated
-msgid "item_fbottle_ironenr_grass_2"
-msgstr "钢瓶 (芽针)"
-
-# auto-translated
-msgid "item_fbottle_ironenr_water"
-msgstr "钢瓶 (清水)"
-
-# auto-translated
-msgid "item_fbottle_ironenr_xiranite"
-msgstr "钢瓶 (液化息壤)"
-
-# auto-translated
-msgid "从要推的图的最左边开始"
-msgstr "从要推的图的最左边开始"
-
-# auto-translated
-msgid "公共区"
-msgstr "公共区"
-
-# auto-translated
-msgid "兵棋推演"
-msgstr "兵棋推演"
-
-# auto-translated
-msgid "军备解析"
-msgstr "军备解析"
-
-# auto-translated
-msgid "冲锋"
-msgstr "冲锋"
-
-# auto-translated
-msgid "决策构象"
-msgstr "决策构象"
-
-# auto-translated
-msgid "刷钱本"
-msgstr "刷钱本"
-
-# auto-translated
-msgid "大月卡"
-msgstr "大月卡"
-
-# auto-translated
-msgid "尘烟"
-msgstr "尘烟"
-
-# auto-translated
-msgid "手枪"
-msgstr "手枪"
-
-# auto-translated
-msgid "推图"
-msgstr "推图"
-
-# auto-translated
-msgid "收菜"
-msgstr "收菜"
-
-# auto-translated
-msgid "活动情报补给"
-msgstr "活动情报补给"
-
-# auto-translated
-msgid "活动自律"
-msgstr "活动自律"
-
-# auto-translated
-msgid "深度搜索"
-msgstr "深度搜索"
-
-# auto-translated
-msgid "狙击"
-msgstr "狙击"
-
-# auto-translated
-msgid "班组"
-msgstr "班组"
-
-# auto-translated
-msgid "突击"
-msgstr "突击"
-
-# auto-translated
-msgid "竞技场"
-msgstr "竞技场"
-
-# auto-translated
-msgid "自动刷体力"
-msgstr "自动刷体力"
-
-# auto-translated
-msgid "购买免费礼包"
-msgstr "购买免费礼包"
-
-msgid ""
-"按列表顺序自动循环释放「战技」。\n"
-"可从 1/2/3/4 中选择并排序，至少保留一个。"
-msgstr ""
-"按列表顺序自动循环释放「战技」。\n"
-"可从 1/2/3/4 中选择并排序，至少保留一个。"
-
-msgid "后台运行时，战斗结束后发送通知。"
-msgstr "后台运行时，战斗结束后发送通知。"
-
-msgid "进入战斗后开始自动操作前的等待秒数。"
-msgstr "进入战斗后开始自动操作前的等待秒数。"
-
-msgid ""
-"是否启用排轴功能。\n"
-"启用后会根据「排轴序列」配置的顺序优先释放对应角色的技能，\n"
-"当排轴失败时回退到非排轴状态。"
-msgstr ""
-"是否启用排轴功能。\n"
-"启用后会根据「排轴序列」配置的顺序优先释放对应角色的技能，\n"
-"当排轴失败时回退到非排轴状态。"
-
-msgid ""
-"仅接受'1,2,3,4,ult_1,ult_2,ult_3,ult_4,e,sleep_[n],normal_[n]'这些值的逗号分隔字符串，\n"
-"normal_[n] 表示临时切换为普通战斗模式 n 秒，期间按「技能释放」顺序自动出技。"
-msgstr ""
-"仅接受'1,2,3,4,ult_1,ult_2,ult_3,ult_4,e,sleep_[n],normal_[n]'这些值的逗号分隔字符串，\n"
-"normal_[n] 表示临时切换为普通战斗模式 n 秒，期间按「技能释放」顺序自动出技。"
-
-msgid "请先选择账号"
-msgstr "请先选择账号"
-
-msgid "请先选择任务"
-msgstr "请先选择任务"
-
-msgid "当前账号在该任务下没有差异项"
-msgstr "当前账号在该任务下没有差异项"
-
-msgid "该任务暂无可编辑配置项"
-msgstr "该任务暂无可编辑配置项"
-
-msgid "仅差异项"
-msgstr "仅差异项"
-
-msgid "全部配置"
-msgstr "全部配置"
-
-msgid "当前视图：{view_mode} | 展示 {count} / {total} 项"
-msgstr "当前视图：{view_mode} | 展示 {count} / {total} 项"
-
-msgid "未找到 support_multi_account=True 的任务"
-msgstr "未找到 support_multi_account=True 的任务"
-
-msgid "已刷新账号与任务配置（账号页账号列表与任务账号列表独立）"
-msgstr "已刷新账号与任务配置（账号页账号列表与任务账号列表独立）"
+msgid "开始执行日常任务..."
+msgstr "开始执行日常任务..."
 
 msgid "账号列表已保存"
 msgstr "账号列表已保存"
@@ -2278,480 +2214,730 @@ msgstr "；账号名（手机号）是唯一ID，密码变化不影响ID，账�
 msgid "；账号页无需填写密码，保存时会移除任何密码信息（仅保留用户名）"
 msgstr "；账号页无需填写密码，保存时会移除任何密码信息（仅保留用户名）"
 
-msgid "；忽略无效行 {count} 条"
-msgstr "；忽略无效行 {count} 条"
+msgid "执行情况汇总"
+msgstr "执行情况汇总"
 
-msgid "已清空：{account} / {task} 覆盖"
-msgstr "已清空：{account} / {task} 覆盖"
+msgid "执行状态: {status}"
+msgstr "执行状态: {status}"
 
-msgid "已清空账号全部覆盖：{account}"
-msgstr "已清空账号全部覆盖：{account}"
+msgid "执行轮数: {rounds}"
+msgstr "执行轮数: {rounds}"
 
-msgid "Delta型机器人"
-msgstr "Delta型机器人"
+msgid "异常信息:"
+msgstr "异常信息:"
 
-msgid "“碾骨之拳”罗丹"
-msgstr "“碾骨之拳”罗丹"
+msgid "当前正在执行的任务:"
+msgstr "当前正在执行的任务:"
 
-msgid "中红柱状菌"
-msgstr "中红柱状菌"
+msgid "--- 第 {round} 轮 (账号: {account}) ---"
+msgstr "--- 第 {round} 轮 (账号: {account}) ---"
 
-msgid "中黯石"
-msgstr "中黯石"
+msgid "总任务数: {total} | 成功: {success} | 失败: {failed} | 跳过: {skipped}"
+msgstr "总任务数: {total} | 成功: {success} | 失败: {failed} | 跳过: {skipped}"
 
-msgid "仓储节点"
-msgstr "仓储节点"
+msgid "成功任务:"
+msgstr "成功任务:"
 
-msgid "仿生翅天使"
-msgstr "仿生翅天使"
+msgid "跳过任务:"
+msgstr "跳过任务:"
 
-msgid "会客室"
-msgstr "会客室"
+msgid "失败任务统计:"
+msgstr "失败任务统计:"
 
-msgid "传送台"
-msgstr "传送台"
+msgid "所有任务执行成功！"
+msgstr "所有任务执行成功！"
 
-msgid "供电终端"
-msgstr "供电终端"
+msgid "第 {round} 轮: {tasks}"
+msgstr "第 {round} 轮: {tasks}"
 
-msgid "充能球刺兽"
-msgstr "充能球刺兽"
+msgid "未开始"
+msgstr "未开始"
 
-msgid "净水节点"
-msgstr "净水节点"
+msgid "运行中"
+msgstr "运行中"
 
-msgid "分层入口"
-msgstr "分层入口"
+msgid "部分失败"
+msgstr "部分失败"
 
-msgid "刚角天使"
-msgstr "刚角天使"
+msgid "完成"
+msgstr "完成"
 
-msgid "割云翁"
-msgstr "割云翁"
+msgid "完成后退出"
+msgstr "完成后退出"
 
-msgid "劫云客"
-msgstr "劫云客"
+msgid "异常结束"
+msgstr "异常结束"
 
-msgid "协议传送点"
-msgstr "协议传送点"
+msgid "诊断间隔(轮)"
+msgstr "诊断间隔(轮)"
 
-msgid "协议奇点"
-msgstr "协议奇点"
+msgid "每轮四批检测后的等待时间；越小采样越密。"
+msgstr "每轮四批检测后的等待时间；越小采样越密。"
 
-msgid "协议核心"
-msgstr "协议核心"
+msgid "每隔多少轮输出一行按钮数据与环带诊断；设为 1 逐轮打印。"
+msgstr "每隔多少轮输出一行按钮数据与环带诊断；设为 1 逐轮打印。"
 
-msgid "协议采录桩"
-msgstr "协议采录桩"
+msgid "Export Config"
+msgstr "导出配置"
 
-msgid "原生钳兽"
-msgstr "原生钳兽"
+msgid "Import Config"
+msgstr "导入配置"
 
-msgid "受蚀玉化叶"
-msgstr "受蚀玉化叶"
+msgid "选择配置压缩包"
+msgstr "选择配置压缩包"
 
-msgid "大角天使"
-msgstr "大角天使"
+msgid "配置导入"
+msgstr "配置导入"
 
-msgid "大角天使α"
-msgstr "大角天使α"
+msgid "导入将覆盖当前配置文件，原配置会备份到 configs/backup 目录，重启应用后生效。是否继续？"
+msgstr "导入将覆盖当前配置文件，原配置会备份到 configs/backup 目录，重启应用后生效。是否继续？"
 
-msgid "展示区"
-msgstr "展示区"
+msgid "导入完成"
+msgstr "导入完成"
 
-msgid "岩天使叶"
-msgstr "岩天使叶"
+msgid "导入成功，配置将在重启应用后生效。是否立即重启？"
+msgstr "导入成功，配置将在重启应用后生效。是否立即重启？"
 
-msgid "巨山犼兽"
-msgstr "巨山犼兽"
+msgid "立即重启"
+msgstr "立即重启"
 
-msgid "干员联络台"
-msgstr "干员联络台"
+msgid "稍后"
+msgstr "稍后"
 
-msgid "开天将"
-msgstr "开天将"
+msgid "配置已导出"
+msgstr "配置已导出"
 
-msgid "怒目彪兽"
-msgstr "怒目彪兽"
+msgid "导出失败"
+msgstr "导出失败"
 
-msgid "总控中枢"
-msgstr "总控中枢"
+msgid "导入失败"
+msgstr "导入失败"
 
-msgid "战术训练"
-msgstr "战术训练"
+msgid "压缩包中未找到配置文件"
+msgstr "压缩包中未找到配置文件"
 
-msgid "摧山将"
-msgstr "摧山将"
+msgid "重启失败"
+msgstr "重启失败"
 
-msgid "斧甲兽"
-msgstr "斧甲兽"
+msgid "物品导航配置说明"
+msgstr "物品导航配置说明"
 
-msgid "断云叟"
-msgstr "断云叟"
+msgid "地图数据来源：自动当前账号读取当前任务账号；账号配置读取指定账号；手动 content 使用本任务 content"
+msgstr "地图数据来源：自动当前账号读取当前任务账号；账号配置读取指定账号；手动 content 使用本任务 content"
 
-msgid "星门菌"
-msgstr "星门菌"
+msgid "关键配置"
+msgstr "关键配置"
 
-msgid "映火荞花"
-msgstr "映火荞花"
+msgid "选择物品：勾选要导航的物品，只匹配当前地图；为空时不会有任何目标"
+msgstr "选择物品：勾选要导航的物品，只匹配当前地图；为空时不会有任何目标"
 
-msgid "晶化多齿叶"
-msgstr "晶化多齿叶"
+msgid "地图账号：仅在「地图数据来源 = 账号配置」时使用，选项来自账号配置页"
+msgstr "地图账号：仅在「地图数据来源 = 账号配置」时使用，选项来自账号配置页"
 
-msgid "晶锥天使"
-msgstr "晶锥天使"
+msgid "标记按键：接近目标后用于标记已获取的键位，仅支持单个字符"
+msgstr "标记按键：接近目标后用于标记已获取的键位，仅支持单个字符"
 
-msgid "晶锥天使δ"
-msgstr "晶锥天使δ"
+msgid "标记已获取"
+msgstr "标记已获取"
 
-msgid "柑实"
-msgstr "柑实"
+msgid "水平距离 {distance} 以内连续按住标记键 {seconds} 秒即记为已获取，之后不再指向该点"
+msgstr "水平距离 {distance} 以内连续按住标记键 {seconds} 秒即记为已获取，之后不再指向该点"
 
-msgid "棱镜天使"
-msgstr "棱镜天使"
+msgid "中途松开或离开范围会取消本次标记"
+msgstr "中途松开或离开范围会取消本次标记"
 
-msgid "次级核心"
-msgstr "次级核心"
+msgid "标记记录保存在 {path}，删除对应条目即可重新导航"
+msgstr "标记记录保存在 {path}，删除对应条目即可重新导航"
 
-msgid "武陵石"
-msgstr "武陵石"
+msgid "本地 WS 模式准备"
+msgstr "本地 WS 模式准备"
 
-msgid "残暴原生钳兽"
-msgstr "残暴原生钳兽"
+msgid "安装 Tampermonkey 并导入 {path}（可用「油猴脚本帮助」按钮打开脚本目录）"
+msgstr "安装 Tampermonkey 并导入 {path}（可用「油猴脚本帮助」按钮打开脚本目录）"
 
-msgid "水灯虫"
-msgstr "水灯虫"
+msgid "打开网页地图并保持页面存活，脚本会自动开启位置同步"
+msgstr "打开网页地图并保持页面存活，脚本会自动开启位置同步"
 
-msgid "浊流天使"
-msgstr "浊流天使"
+msgid "显示条件"
+msgstr "显示条件"
 
-msgid "浊流天使δ"
-msgstr "浊流天使δ"
+msgid "箭头仅在游戏窗口处于前台时显示"
+msgstr "箭头仅在游戏窗口处于前台时显示"
 
-msgid "源矿矿点"
-msgstr "源矿矿点"
+msgid "游戏窗口不存在或不可见时任务会暂停并停止位置同步"
+msgstr "游戏窗口不存在或不可见时任务会暂停并停止位置同步"
 
-msgid "演武平台"
-msgstr "演武平台"
+msgid "浮层同时显示当前指向的物品名、距离、方位（北、东北、东、东南、南、西南、西、西北）与上下高度"
+msgstr "浮层同时显示当前指向的物品名、距离、方位（北、东北、东、东南、南、西南、西、西北）与上下高度"
 
-msgid "潜地虬兽"
-msgstr "潜地虬兽"
+msgid "标记按住时长：连续按住标记键达到该时长即记为已获取（默认 2 秒）"
+msgstr "标记按住时长：连续按住标记键达到该时长即记为已获取（默认 2 秒）"
 
-msgid "潮行天使"
-msgstr "潮行天使"
+msgid "浮层显示"
+msgstr "浮层显示"
 
-msgid "潮行天使δ"
-msgstr "潮行天使δ"
+msgid "浮层信息：开启后在浮层上显示物品名、距离、方位与高度（默认开启）"
+msgstr "浮层信息：开启后在浮层上显示物品名、距离、方位与高度（默认开启）"
 
-msgid "火雾源石虫"
-msgstr "火雾源石虫"
+msgid "浮层文字透明度 / 浮层背景透明度：取值 0-100，0 表示完全透明"
+msgstr "浮层文字透明度 / 浮层背景透明度：取值 0-100，0 表示完全透明"
 
-msgid "灰芦麦"
-msgstr "灰芦麦"
+msgid "浮层字号：以 1080p 窗口高度为基准的像素值，会随窗口高度等比缩放"
+msgstr "浮层字号：以 1080p 窗口高度为基准的像素值，会随窗口高度等比缩放"
 
-msgid "灼壳虫"
-msgstr "灼壳虫"
+msgid "获取 content（官方地图同步）"
+msgstr "获取 content（官方地图同步）"
 
-msgid "焚雾源石虫"
-msgstr "焚雾源石虫"
+msgid "1. 打开浏览器，按 F12 打开开发者工具"
+msgstr "1. 打开浏览器，按 F12 打开开发者工具"
 
-msgid "燎石"
-msgstr "燎石"
+msgid "2. 访问 {map_url} 并登录"
+msgstr "2. 访问 {map_url} 并登录"
 
-msgid "物资调度终端"
-msgstr "物资调度终端"
+msgid "3. 切到「网络 / Network」标签，在筛选框输入 {api}"
+msgstr "3. 切到「网络 / Network」标签，在筛选框输入 {api}"
 
-msgid "环境监测终端"
-msgstr "环境监测终端"
+msgid "4. 在筛选结果里选中该请求，从「响应 / Response」中取 data.content 的值"
+msgstr "4. 在筛选结果里选中该请求，从「响应 / Response」中取 data.content 的值"
 
-msgid "球刺兽"
-msgstr "球刺兽"
-
-msgid "琼叶参"
-msgstr "琼叶参"
-
-msgid "百眼彪兽"
-msgstr "百眼彪兽"
-
-msgid "砂叶"
-msgstr "砂叶"
-
-msgid "碾骨伏击射手"
-msgstr "碾骨伏击射手"
-
-msgid "碾骨先锋"
-msgstr "碾骨先锋"
-
-msgid "碾骨劫掠者"
-msgstr "碾骨劫掠者"
-
-msgid "碾骨撕裂牙兽"
-msgstr "碾骨撕裂牙兽"
-
-msgid "碾骨清道夫"
-msgstr "碾骨清道夫"
-
-msgid "碾骨渗透者"
-msgstr "碾骨渗透者"
-
-msgid "碾骨焰术师"
-msgstr "碾骨焰术师"
-
-msgid "碾骨行刑人"
-msgstr "碾骨行刑人"
-
-msgid "穿林箭"
-msgstr "穿林箭"
-
-msgid "精锐伏击射手"
-msgstr "精锐伏击射手"
-
-msgid "精锐劫掠者"
-msgstr "精锐劫掠者"
-
-msgid "精锐撕裂牙兽"
-msgstr "精锐撕裂牙兽"
-
-msgid "精锐行刑人"
-msgstr "精锐行刑人"
-
-msgid "紫晶矿矿点"
-msgstr "紫晶矿矿点"
-
-msgid "纯晶多齿叶"
-msgstr "纯晶多齿叶"
-
-msgid "维修灵感点"
-msgstr "维修灵感点"
-
-msgid "肖像天使"
-msgstr "肖像天使"
-
-msgid "能量淤积点"
-msgstr "能量淤积点"
-
-msgid "至晶多齿叶"
-msgstr "至晶多齿叶"
-
-msgid "芽针"
-msgstr "芽针"
-
-msgid "苦叶椒"
-msgstr "苦叶椒"
-
-msgid "荆刺芽针"
-msgstr "荆刺芽针"
-
-msgid "荞花"
-msgstr "荞花"
-
-msgid "莫惜命"
-msgstr "莫惜命"
-
-msgid "莫留财"
-msgstr "莫留财"
-
-msgid "萤壳虫"
-msgstr "萤壳虫"
-
-msgid "蓝铁矿矿点"
-msgstr "蓝铁矿矿点"
-
-msgid "蓬茸锦草"
-msgstr "蓬茸锦草"
-
-msgid "蚀像寻遗"
-msgstr "蚀像寻遗"
-
-msgid "血菌"
-msgstr "血菌"
-
-msgid "行迹高塔"
-msgstr "行迹高塔"
-
-msgid "表象"
-msgstr "表象"
-
-msgid "袭击预警终端"
-msgstr "袭击预警终端"
-
-msgid "装备模板箱"
-msgstr "装备模板箱"
-
-msgid "见闻辑录"
-msgstr "见闻辑录"
-
-msgid "访客终端"
-msgstr "访客终端"
-
-msgid "资源回收站"
-msgstr "资源回收站"
-
-msgid "赤铜矿"
-msgstr "赤铜矿"
-
-msgid "轻红柱状菌"
-msgstr "轻红柱状菌"
-
-msgid "轻黯石"
-msgstr "轻黯石"
-
-msgid "过堂风"
-msgstr "过堂风"
-
-msgid "酮化灌木"
-msgstr "酮化灌木"
-
-msgid "酸液源石虫"
-msgstr "酸液源石虫"
-
-msgid "酸液源石虫·α"
-msgstr "酸液源石虫·α"
-
-msgid "重刺天使"
-msgstr "重刺天使"
-
-msgid "重刺天使α"
-msgstr "重刺天使α"
-
-msgid "重红柱状菌"
-msgstr "重红柱状菌"
-
-msgid "重黯石"
-msgstr "重黯石"
-
-msgid "金石稻"
-msgstr "金石稻"
-
-msgid "钉刺天使"
-msgstr "钉刺天使"
-
-msgid "钉刺天使α"
-msgstr "钉刺天使α"
-
-msgid "锁闭储藏箱"
-msgstr "锁闭储藏箱"
-
-msgid "锦草"
-msgstr "锦草"
-
-msgid "雾火斧甲兽"
-msgstr "雾火斧甲兽"
-
-msgid "雾火爪牙"
-msgstr "雾火爪牙"
-
-msgid "雾火牙兽"
-msgstr "雾火牙兽"
-
-msgid "音像存档"
-msgstr "音像存档"
-
-msgid "高阶培养I"
-msgstr "高阶培养I"
-
-msgid "高阶培养II"
-msgstr "高阶培养II"
-
-msgid "高阶培养III"
-msgstr "高阶培养III"
-
-msgid "高阶培养IV"
-msgstr "高阶培养IV"
-
-msgid "高阶培养V"
-msgstr "高阶培养V"
-
-msgid "黯银柑实"
-msgstr "黯银柑实"
-
-msgid "Battle Config"
-msgstr "战斗配置"
-
-msgid "Daily Task"
-msgstr "日常任务"
-
-msgid "Kill Launcher After Start"
-msgstr "启动后关闭启动器"
-
-msgid "危境再现"
-msgstr "危境再现"
-
-msgid "危境预演"
-msgstr "危境预演"
-
-msgid "周常"
-msgstr "周常"
-
-msgid "基础配置"
-msgstr "基础配置"
-
-msgid "干员养成"
-msgstr "干员养成"
-
-msgid "战斗配置"
-msgstr "战斗配置"
-
-msgid "武器养成"
-msgstr "武器养成"
+msgid "5. 使用「手动 content」时把该值填入本任务 content；使用「账号配置」时把它保存到账号配置页并选择对应地图账号"
+msgstr "5. 使用「手动 content」时把该值填入本任务 content；使用「账号配置」时把它保存到账号配置页并选择对应地图账号"
 
 msgid ""
-"目标券数优先级序列，用逗号分隔多个券数。按列表中顺序优先抢前面的券数。\n"
-"默认：119000。可选：73100、79800、119000"
+"可选。直接填写 web-api.skland.com/account/info/hg/check 返回 JSON 里的 data.content 值。\n"
+"此项有值时优先使用，不再读取账号配置页。\n"
+"获取步骤见任务卡「使用说明」的「获取 content」一节。"
 msgstr ""
-"目标券数优先级序列，用逗号分隔多个券数。按列表中顺序优先抢前面的券数。\n"
-"默认：119000。可选：73100、79800、119000"
+"可选。直接填写 web-api.skland.com/account/info/hg/check 返回 JSON 里的 data.content 值。\n"
+"此项有值时优先使用，不再读取账号配置页。\n"
+"获取步骤见任务卡「使用说明」的「获取 content」一节。"
 
-msgid "键位配置"
-msgstr "键位配置"
+msgid ""
+"可选。content 为空时，从账号配置页读取该账号保存的地图同步 content。\n"
+"账号列表来自账号配置页；留空则尝试使用当前任务账号上下文。\n"
+"在账号配置页填入 content 的步骤见任务卡「使用说明」。"
+msgstr ""
+"可选。content 为空时，从账号配置页读取该账号保存的地图同步 content。\n"
+"账号列表来自账号配置页；留空则尝试使用当前任务账号上下文。\n"
+"在账号配置页填入 content 的步骤见任务卡「使用说明」。"
 
-msgid "藏剑谷"
-msgstr "藏剑谷"
+msgid "距离 {distance} · 方位 {direction}"
+msgstr "距离 {distance} · 方位 {direction}"
 
-msgid "结尾外部命令执行时机"
-msgstr "结尾外部命令执行时机"
+msgid "高度 {direction} {height}"
+msgstr "高度 {direction} {height}"
 
-msgid "选择执行时机：任务最开始时最先执行，或任务最后执行。"
-msgstr "选择执行时机：任务最开始时最先执行，或任务最后执行。"
+msgid "上方"
+msgstr "上方"
 
-msgid "任务最开始"
-msgstr "任务最开始"
+msgid "下方"
+msgstr "下方"
 
-msgid "任务最后"
-msgstr "任务最后"
+msgid "同高"
+msgstr "同高"
 
-msgid "YOLO实测扫描"
-msgstr "YOLO实测扫描"
+msgid "北"
+msgstr "北"
 
-msgid "content"
-msgstr "content"
+msgid "东北"
+msgstr "东北"
 
-msgid "⭐执行外部命令"
-msgstr "⭐执行外部命令"
+msgid "东"
+msgstr "东"
 
-msgid "一次送礼个数"
-msgstr "一次送礼个数"
+msgid "东南"
+msgstr "东南"
 
-msgid "任务完成后自动用系统默认程序打开汇总文件。关闭则仅创建文件不打开。"
-msgstr "任务完成后自动用系统默认程序打开汇总文件。关闭则仅创建文件不打开。"
+msgid "南"
+msgstr "南"
 
-msgid "使用全局配置"
-msgstr "使用全局配置"
+msgid "西南"
+msgstr "西南"
 
-msgid "使用独立配置"
-msgstr "使用独立配置"
+msgid "西"
+msgstr "西"
 
-msgid "保存当前账号配置"
-msgstr "保存当前账号配置"
+msgid "西北"
+msgstr "西北"
 
-msgid "刮刮乐"
-msgstr "刮刮乐"
+msgid "浮层信息"
+msgstr "浮层信息"
 
-msgid "协议纹石\n"
-msgstr "协议纹石\n"
+msgid "浮层文字透明度"
+msgstr "浮层文字透明度"
 
-msgid "只填写 data.content 的字符串值"
-msgstr "只填写 data.content 的字符串值"
+msgid "浮层背景透明度"
+msgstr "浮层背景透明度"
+
+msgid "浮层字号"
+msgstr "浮层字号"
+
+msgid ""
+"在游戏窗口浮层上显示当前指向目标的物品名、\n"
+"距离、方位与高度。"
+msgstr ""
+"在游戏窗口浮层上显示当前指向目标的物品名、\n"
+"距离、方位与高度。"
+
+msgid ""
+"浮层文字的透明度（0-100）。\n"
+"0 表示文字完全透明，100 表示完全不透明。"
+msgstr ""
+"浮层文字的透明度（0-100）。\n"
+"0 表示文字完全透明，100 表示完全不透明。"
+
+msgid ""
+"浮层文字底板（黑色背景）的透明度（0-100）。\n"
+"0 表示不绘制底板；headless 模式下该值为 0 才不显示底板。"
+msgstr ""
+"浮层文字底板（黑色背景）的透明度（0-100）。\n"
+"0 表示不绘制底板；headless 模式下该值为 0 才不显示底板。"
+
+msgid ""
+"浮层文字字号，按 1080p 窗口高度为基准的像素值，\n"
+"会随窗口高度等比缩放。"
+msgstr ""
+"浮层文字字号，按 1080p 窗口高度为基准的像素值，\n"
+"会随窗口高度等比缩放。"
+
+msgid "显隐组"
+msgstr "显隐组"
+
+msgid "其他参数"
+msgstr "其他参数"
+
+msgid "参数"
+msgstr "参数"
+
+msgid "{n} 项"
+msgstr "{n} 项"
+
+msgid "开"
+msgstr "开"
+
+msgid "关"
+msgstr "关"
+
+msgid "参数预览"
+msgstr "参数预览"
+
+msgid "收邮件"
+msgstr "收邮件"
+
+msgid "前往「邮箱」领取全部邮件附件。"
+msgstr "前往「邮箱」领取全部邮件附件。"
+
+msgid "收信用"
+msgstr "收信用"
+
+msgid "前往好友的「帝江号」进行交流与助力，并前往「采购中心/信用交易所」收取信用。"
+msgstr "前往好友的「帝江号」进行交流与助力，并前往「采购中心/信用交易所」收取信用。"
+
+msgid "未找到 {task_class} 的已注册实例，{switch_key} 记为失败"
+msgstr "未找到 {task_class} 的已注册实例，{switch_key} 记为失败"
+
+msgid "送礼"
+msgstr "送礼"
+
+msgid "帝江号整理"
+msgstr "帝江号整理"
+
+msgid "帝江号收菜"
+msgstr "帝江号收菜"
+
+msgid "转交运送委托"
+msgstr "转交运送委托"
+
+msgid "地区建设"
+msgstr "地区建设"
+
+msgid "造装备"
+msgstr "造装备"
+
+msgid "买信用商店"
+msgstr "买信用商店"
+
+msgid "活动奖励"
+msgstr "活动奖励"
+
+msgid "日常奖励"
+msgstr "日常奖励"
+
+msgid "演算"
+msgstr "演算"
+
+msgid "传送到帝江号右侧传送点"
+msgstr "传送到帝江号右侧传送点"
+
+msgid "通过「帝江号/干员联络台/赠送礼物」提升干员好感度。"
+msgstr "通过「帝江号/干员联络台/赠送礼物」提升干员好感度。"
+
+msgid "在「帝江号」打开背包并执行「一键存放」与「简易制作」。"
+msgstr "在「帝江号」打开背包并执行「一键存放」与「简易制作」。"
+
+msgid "执行帝江号收菜：收集线索、使用制造舱助力。"
+msgstr "执行帝江号收菜：收集线索、使用制造舱助力。"
+
+msgid "在「地区建设/仓储结点」中转交全部运送委托，并领取转交委托奖励。"
+msgstr "在「地区建设/仓储结点」中转交全部运送委托，并领取转交委托奖励。"
+
+msgid "按地区执行据点兑换、买卖货与买物资。"
+msgstr "按地区执行据点兑换、买卖货与买物资。"
+
+msgid "前往「装备制造/套组装备制造」并制作一件列表首位的装备。"
+msgstr "前往「装备制造/套组装备制造」并制作一件列表首位的装备。"
+
+msgid "在「采购中心/信用交易所」自动刷新并采购优先商品。"
+msgstr "在「采购中心/信用交易所」自动刷新并采购优先商品。"
+
+msgid "领取活动中心奖励：每周事务、理智补给与刮刮乐。"
+msgstr "领取活动中心奖励：每周事务、理智补给与刮刮乐。"
+
+msgid "领取「行动手册/日常」和「通行证」中的奖励。"
+msgstr "领取「行动手册/日常」和「通行证」中的奖励。"
+
+msgid "执行演武集算任务：自动抽取关卡并战斗。"
+msgstr "执行演武集算任务：自动抽取关卡并战斗。"
+
+msgid "传送到「帝江号」右侧传送点，作为日常任务的收尾。"
+msgstr "传送到「帝江号」右侧传送点，作为日常任务的收尾。"
+
+msgid ""
+"子任务开关用⭐标出，自上而下顺序执行，默认展开在最前面的『⭐⭐⭐ 默认』分组，最后执行『日常奖励』。\n"
+"子任务参数在各子任务卡片上配置（任务列表「日常任务」分组），并支持在「账号配置」页按账号覆盖。\n"
+"如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
+msgstr ""
+"子任务开关用⭐标出，自上而下顺序执行，默认展开在最前面的『⭐⭐⭐ 默认』分组，最后执行『日常奖励』。\n"
+"子任务参数在各子任务卡片上配置（任务列表「日常任务」分组），并支持在「账号配置」页按账号覆盖。\n"
+"如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
+
+msgid "日常刷体力"
+msgstr "日常刷体力"
+
+msgid "日常自动送货"
+msgstr "日常自动送货"
+
+msgid "一键日常专用，配置独立于「刷体力」。"
+msgstr "一键日常专用，配置独立于「刷体力」。"
+
+msgid "一键日常专用，配置独立于「自动送货」。"
+msgstr "一键日常专用，配置独立于「自动送货」。"
+
+msgid "每次送礼时送给联络台干员的礼物个数。"
+msgstr "每次送礼时送给联络台干员的礼物个数。"
+
+msgid "使用说明参见选项，更多用法参见 https://ok-script.com/ok-end-field/docs/体力本/"
+msgstr "使用说明参见选项，更多用法参见 https://ok-script.com/ok-end-field/docs/体力本/"
+
+msgid ""
+"默认留空，交易货品顺序随机。\n"
+"更多用法参见 https://ok-script.com/ok-end-field/docs/日常任务/ > 优先货品交易序列 。"
+msgstr ""
+"默认留空，交易货品顺序随机。\n"
+"更多用法参见 https://ok-script.com/ok-end-field/docs/日常任务/ > 优先货品交易序列 。"
+
+msgid ""
+"默认留空，表示购买「日用消耗」「工业货品」「人文物产」首行首个物资。\n"
+"更多用法参见 https://ok-script.com/ok-end-field/docs/日常任务/ > 买物资 。"
+msgstr ""
+"默认留空，表示购买「日用消耗」「工业货品」「人文物产」首行首个物资。\n"
+"更多用法参见 https://ok-script.com/ok-end-field/docs/日常任务/ > 买物资 。"
+
+msgid ""
+"打开官网物品导航使用说明。\n"
+"同时打开油猴脚本目录。"
+msgstr ""
+"打开官网物品导航使用说明。\n"
+"同时打开油猴脚本目录。"
+
+msgid ""
+"日常子任务按帝江号、其他、战斗、奖励与收尾分组选择，实际执行顺序由程序固定。\n"
+"子任务参数在各子任务卡片上配置（任务列表「日常任务」分组），并支持在「账号配置」页按账号覆盖。\n"
+"如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
+msgstr ""
+"日常子任务按帝江号、其他、战斗、奖励与收尾分组选择，实际执行顺序由程序固定。\n"
+"子任务参数在各子任务卡片上配置（任务列表「日常任务」分组），并支持在「账号配置」页按账号覆盖。\n"
+"如果出现反复按ESC的情形，请调高『设置/主界面单次动作后延迟』（建议1.5以上）。"
+
+msgid "帝江号任务"
+msgstr "帝江号任务"
+
+msgid "其他任务"
+msgstr "其他任务"
+
+msgid "战斗任务"
+msgstr "战斗任务"
+
+msgid "奖励任务"
+msgstr "奖励任务"
+
+msgid "自动送货任务"
+msgstr "自动送货任务"
+
+msgid "收尾任务"
+msgstr "收尾任务"
+
+msgid "选择参加一键日常的帝江号任务；执行顺序固定为送礼、帝江号整理、帝江号收菜。"
+msgstr "选择参加一键日常的帝江号任务；执行顺序固定为送礼、帝江号整理、帝江号收菜。"
+
+msgid "选择参加一键日常的其他任务；顺序由程序固定，避免打散可复用的场景状态。"
+msgstr "选择参加一键日常的其他任务；顺序由程序固定，避免打散可复用的场景状态。"
+
+msgid "选择参加一键日常的战斗任务；刷体力与演算连续执行。"
+msgstr "选择参加一键日常的战斗任务；刷体力与演算连续执行。"
+
+msgid "选择参加一键日常的奖励任务；奖励块固定安排在普通业务任务之后。"
+msgstr "选择参加一键日常的奖励任务；奖励块固定安排在普通业务任务之后。"
+
+msgid "自动送货是高风险长流程，固定在奖励之后、最终归位之前执行。"
+msgstr "自动送货是高风险长流程，固定在奖励之后、最终归位之前执行。"
+
+msgid "最终归位固定在所有业务任务之后执行；自动送货失败时会跳过归位。"
+msgstr "最终归位固定在所有业务任务之后执行；自动送货失败时会跳过归位。"
+
+msgid "其他日常"
+msgstr "其他日常"
+
+msgid "最终归位"
+msgstr "最终归位"
+
+msgid "运行模式"
+msgstr "运行模式"
+
+msgid "正常送货"
+msgstr "正常送货"
+
+msgid "正常送货会接取并完成委托；仅接取只抢单；仅送货从游戏当前已接取的运送委托继续。"
+msgstr "正常送货会接取并完成委托；仅接取只抢单；仅送货从游戏当前已接取的运送委托继续。"
+
+msgid ""
+"默认是无，表示按「运行模式」执行任务\n"
+"也可以选择特定的滑索分叉序列来测试滑索功能\n"
+"选择完整循环测试则会依次测试每个送货目标的完整流程\n"
+"(需要锁定次要任务在送货任务上或附近)"
+msgstr ""
+"默认是无，表示按「运行模式」执行任务\n"
+"也可以选择特定的滑索分叉序列来测试滑索功能\n"
+"选择完整循环测试则会依次测试每个送货目标的完整流程\n"
+"(需要锁定次要任务在送货任务上或附近)"
+
+msgid "地图数据来源"
+msgstr "地图数据来源"
+
+msgid "自动当前账号"
+msgstr "自动当前账号"
+
+msgid "手动 content"
+msgstr "手动 content"
+
+msgid "选择地图同步凭据来源。自动当前账号会读取当前任务账号上下文；账号配置会读取指定账号；手动 content 直接使用填写值。"
+msgstr "选择地图同步凭据来源。自动当前账号会读取当前任务账号上下文；账号配置会读取指定账号；手动 content 直接使用填写值。"
+
+msgid ""
+"直接填写 web-api.skland.com/account/info/hg/check 返回 JSON 里的 data.content 值。\n"
+"仅在「地图数据来源 = 手动 content」时使用。"
+msgstr ""
+"直接填写 web-api.skland.com/account/info/hg/check 返回 JSON 里的 data.content 值。\n"
+"仅在「地图数据来源 = 手动 content」时使用。"
+
+msgid ""
+"从账号配置页读取该账号保存的地图同步 content。\n"
+"仅在「地图数据来源 = 账号配置」时使用。"
+msgstr ""
+"从账号配置页读取该账号保存的地图同步 content。\n"
+"仅在「地图数据来源 = 账号配置」时使用。"
+
+msgid "自动送货阶段"
+msgstr "自动送货阶段"
+
+msgid "关键任务失败"
+msgstr "关键任务失败"
+
+msgid "位置来源：content 有值时使用官方地图 WebSocket，为空时使用本地 WS"
+msgstr "位置来源：content 有值时使用官方地图 WebSocket，为空时使用本地 WS"
+
+msgid "地图账号：content 为空时从中读取地图同步 content，选项来自账号配置页"
+msgstr "地图账号：content 为空时从中读取地图同步 content，选项来自账号配置页"
+
+msgid "5. 把该值填入本任务 content；或填入账号配置页的「地图同步 content」，再用「地图账号」选择该账号"
+msgstr "5. 把该值填入本任务 content；或填入账号配置页的「地图同步 content」，再用「地图账号」选择该账号"
+
+msgid "技能时间排轴"
+msgstr "技能时间排轴"
+
+msgid ""
+"独立实验模式，优先于其他战斗策略开关。\n"
+"利用实时监测和本地技能时间数据安排出技。"
+msgstr ""
+"独立实验模式，优先于其他战斗策略开关。\n"
+"利用实时监测和本地技能时间数据安排出技。"
+
+msgid "战斗模式"
+msgstr "战斗模式"
+
+msgid "普通模式"
+msgstr "普通模式"
+
+msgid "伤害优先排轴"
+msgstr "伤害优先排轴"
+
+msgid "固定排轴"
+msgstr "固定排轴"
+
+msgid "实时条件"
+msgstr "实时条件"
+
+msgid ""
+"仅在「技能时间排轴」关闭时显示。\n"
+"选择原有 AutoCombat 的执行模式；同一时刻只启用一种模式。"
+msgstr ""
+"仅在「技能时间排轴」关闭时显示。\n"
+"选择原有 AutoCombat 的执行模式；同一时刻只启用一种模式。"
+
+msgid "仅协议空间启用初始等待"
+msgstr "仅协议空间启用初始等待"
+
+msgid ""
+"开启后，初始等待时间只在协议空间生效；普通战斗检测到战斗 UI "
+"后立即开始自动操作。协议空间优先通过开局全队终结技就绪判定，并保留左上角撤离按钮作为兜底。"
+msgstr ""
+"开启后，初始等待时间只在协议空间生效；普通战斗检测到战斗 UI "
+"后立即开始自动操作。协议空间优先通过开局全队终结技就绪判定，并保留左上角撤离按钮作为兜底。"
+
+msgid "脉冲探针记录"
+msgstr "脉冲探针记录"
+
+msgid ""
+"独立诊断探针：战斗中观测技能按钮区域出现白色脉冲（官方推荐\n"
+"释放时机）的位置与时间，追加记录到\n"
+"「configs/pulse_probe_log.jsonl」，用于统计哪些强化态/技能\n"
+"有官方脉冲提示。\n"
+"只记录不按键，不影响任何战斗行为；关闭后停止记录。"
+msgstr ""
+"独立诊断探针：战斗中观测技能按钮区域出现白色脉冲（官方推荐\n"
+"释放时机）的位置与时间，追加记录到\n"
+"「configs/pulse_probe_log.jsonl」，用于统计哪些强化态/技能\n"
+"有官方脉冲提示。\n"
+"只记录不按键，不影响任何战斗行为；关闭后停止记录。"
+
+msgid "自动技能列表"
+msgstr "自动技能列表"
+
+msgid "紫晶质瓶"
+msgstr "紫晶质瓶"
+
+msgid "紫晶零件"
+msgstr "紫晶零件"
+
+msgid "息壤"
+msgstr "息壤"
+
+msgid "赤铜零件"
+msgstr "赤铜零件"
+
+msgid "分离芯"
+msgstr "分离芯"
+
+msgid "滑索扫描实测"
+msgstr "滑索扫描实测"
+
+msgid "逐轮保存原图、带框图、候选 JSON 和三路数字 OCR 输入，复用滑索检测，不执行游戏交互。"
+msgstr "逐轮保存原图、带框图、候选 JSON 和三路数字 OCR 输入，复用滑索检测，不执行游戏交互。"
+
+msgid "保存目录"
+msgstr "保存目录"
+
+msgid "每轮检测及存图完成后的等待秒数。"
+msgstr "每轮检测及存图完成后的等待秒数。"
+
+msgid "每次运行创建独立子目录，逐轮保留零命中及 OCR 漏检样本。"
+msgstr "每次运行创建独立子目录，逐轮保留零命中及 OCR 漏检样本。"
+
+msgid "滑索截图回放"
+msgstr "滑索截图回放"
+
+msgid "读取单张截图或截图目录，按原图尺寸检测滑索和距离，保存原图、带框图及检测信息。"
+msgstr "读取单张截图或截图目录，按原图尺寸检测滑索和距离，保存原图、带框图及检测信息。"
+
+msgid "截图路径"
+msgstr "截图路径"
+
+msgid "待检测图片或目录的完整路径；目录递归读取原图，排除带框图和 OCR 裁剪图。"
+msgstr "待检测图片或目录的完整路径；目录递归读取原图，排除带框图和 OCR 裁剪图。"
+
+msgid "请设置截图路径。"
+msgstr "请设置截图路径。"
+
+msgid "截图路径中没有可回放图片。"
+msgstr "截图路径中没有可回放图片。"
+
+msgid ""
+"按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。账号列表每行填写一个手机号；若一行包含逗号，只使用逗号前的账号内容。切换账号时按登录界面可见的手机号前三位和后四位匹配；若可见号码重复，则结合『最近』标识与切换前账号确认目标。"
+msgstr ""
+"按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。账号列表每行填写一个手机号；若一行包含逗号，只使用逗号前的账号内容。切换账号时按登录界面可见的手机号前三位和后四位匹配；若可见号码重复，则结合『最近』标识与切换前账号确认目标。"
+
+msgid "每行一个手机号；逗号后内容忽略"
+msgstr "每行一个手机号；逗号后内容忽略"
+
+msgid "；账号名（手机号）是唯一ID，账号名变化会新建ID"
+msgstr "；账号名（手机号）是唯一ID，账号名变化会新建ID"
+
+msgid "；若输入包含逗号，只保存逗号前的账号内容"
+msgstr "；若输入包含逗号，只保存逗号前的账号内容"
+
+msgid ""
+"账号列表，每行一个手机号。\n"
+"若一行包含逗号，只使用逗号前的账号内容，逗号后内容会直接忽略。\n"
+"切换账号时按登录界面可见的手机号前三位和后四位匹配；若可见号码重复，则结合『最近』标识与切换前账号确认目标。"
+msgstr ""
+"账号列表，每行一个手机号。\n"
+"若一行包含逗号，只使用逗号前的账号内容，逗号后内容会直接忽略。\n"
+"切换账号时按登录界面可见的手机号前三位和后四位匹配；若可见号码重复，则结合『最近』标识与切换前账号确认目标。"
+
+msgid "窗口置顶"
+msgstr "窗口置顶"
+
+msgid "淤积点重复导航测试"
+msgstr "淤积点重复导航测试"
+
+msgid "按编排顺序循环导航到淤积点，使用正式学习流程，不激发、不挑战、不战斗。"
+msgstr "按编排顺序循环导航到淤积点，使用正式学习流程，不激发、不挑战、不战斗。"
+
+msgid "淤积点序列"
+msgstr "淤积点序列"
+
+msgid "循环次数"
+msgstr "循环次数"
+
+msgid "按顺序执行，可重复添加同一淤积点；滑索路线沿用全局滑索配置。"
+msgstr "按顺序执行，可重复添加同一淤积点；滑索路线沿用全局滑索配置。"
+
+msgid "完整执行序列的次数，0 表示持续循环，直到手动停止。"
+msgstr "完整执行序列的次数，0 表示持续循环，直到手动停止。"
+
+msgid "请编排有效的淤积点序列。"
+msgstr "请编排有效的淤积点序列。"
+
+msgid "循环次数必须为非负整数，0 表示持续循环。"
+msgstr "循环次数必须为非负整数，0 表示持续循环。"
+
+msgid "测试进度"
+msgstr "测试进度"
+
+msgid "淤积点导航测试结束：成功 {success} 次，失败 {failed} 次。"
+msgstr "淤积点导航测试结束：成功 {success} 次，失败 {failed} 次。"
+
+msgid "联络站重复对中测试"
+msgstr "联络站重复对中测试"
+
+msgid "每轮重新传送到舰桥，按实际走一步或两步分别学习联络站首次对中；不聊天、不送礼。"
+msgstr "每轮重新传送到舰桥，按实际走一步或两步分别学习联络站首次对中；不聊天、不送礼。"
+
+msgid "每轮重新传送并完成一次对中；0 表示持续循环，直到手动停止。"
+msgstr "每轮重新传送并完成一次对中；0 表示持续循环，直到手动停止。"
+
+msgid "联络站对中测试结束：成功 {success} 次，失败 {failed} 次。"
+msgstr "联络站对中测试结束：成功 {success} 次，失败 {failed} 次。"
 
 msgid ""
 "可选。content 为空时，从账号配置页读取该账号保存的地图同步 content。\n"
@@ -2767,113 +2953,696 @@ msgstr ""
 "可选。直接填写 web-api.skland.com/account/info/hg/check 返回 JSON 里的 data.content 值。\n"
 "此项有值时优先使用，不再读取账号配置页。"
 
-msgid "地图同步 content"
-msgstr "地图同步 content"
+msgid "小地图定位"
+msgstr "小地图定位"
 
-msgid "地图账号"
-msgstr "地图账号"
+msgid "持续融合小地图里程计、朝向和地图坐标，静止时自动校准"
+msgstr "持续融合小地图里程计、朝向和地图坐标，静止时自动校准"
 
-msgid "塔晶"
-msgstr "塔晶"
+msgid "航点校准最小距离(米)"
+msgstr "航点校准最小距离(米)"
 
-msgid "塔罗斯菌"
-msgstr "塔罗斯菌"
+msgid "累计移动达到该距离后，请求导航暂停并等待静止自动校准"
+msgstr "累计移动达到该距离后，请求导航暂停并等待静止自动校准"
 
-msgid "外部命令"
-msgstr "外部命令"
+msgid "航点校准间隔(个)"
+msgstr "航点校准间隔(个)"
 
-msgid "外部命令已运行时跳过"
-msgstr "外部命令已运行时跳过"
+msgid "每经过多少个航点暂停一次，等待小地图静止自动校准；0=关闭"
+msgstr "每经过多少个航点暂停一次，等待小地图静止自动校准；0=关闭"
 
-msgid "外部命令执行时机"
-msgstr "外部命令执行时机"
+msgid "到达方式"
+msgstr "到达方式"
 
-msgid "外部命令等待退出"
-msgstr "外部命令等待退出"
+msgid "仅滑索"
+msgstr "仅滑索"
 
-msgid "外部命令起始于"
-msgstr "外部命令起始于"
+msgid "网格导航"
+msgstr "网格导航"
 
-msgid "当前账号的 hg/check data.content 值，用于官方地图位置同步"
-msgstr "当前账号的 hg/check data.content 值，用于官方地图位置同步"
+msgid ""
+"选择取货和送达阶段的到达方式。\n"
+"仅滑索：使用原有滑索距离序列和蓝色标记搜索。\n"
+"网格导航：按取货点/终点坐标调用小地图网格导航，自动组合滑索和寻路。"
+msgstr ""
+"选择取货和送达阶段的到达方式。\n"
+"仅滑索：使用原有滑索距离序列和蓝色标记搜索。\n"
+"网格导航：按取货点/终点坐标调用小地图网格导航，自动组合滑索和寻路。"
 
-msgid "待回收物品"
-msgstr "待回收物品"
+msgid "选择取货和送达阶段的到达方式：仅滑索使用原有滑索距离序列，网格导航按取货点和终点坐标自动组合滑索与寻路。"
+msgstr "选择取货和送达阶段的到达方式：仅滑索使用原有滑索距离序列，网格导航按取货点和终点坐标自动组合滑索与寻路。"
 
-msgid "息壤气"
-msgstr "息壤气"
+msgid "A* 扩展节点数上限。触顶以『搜索规模超限』失败（与真的不可达区分），大图或未探索图上需调大"
+msgstr "A* 扩展节点数上限。触顶以『搜索规模超限』失败（与真的不可达区分），大图或未探索图上需调大"
 
-msgid "惰气"
-msgstr "惰气"
+msgid "content 为空时，从这个账号的地图同步里取 content。留空则用当前登录账号。"
+msgstr "content 为空时，从这个账号的地图同步里取 content。留空则用当前登录账号。"
+
+msgid ""
+"从当前官方地图账号读取用户滑索架，把 80m/110m 内的可连接点加入路线搜索。需要全局「Nav Config」配置可用的 "
+"content；没有滑索数据时不改变原路线"
+msgstr ""
+"从当前官方地图账号读取用户滑索架，把 80m/110m 内的可连接点加入路线搜索。需要全局「Nav Config」配置可用的 "
+"content；没有滑索数据时不改变原路线"
+
+msgid "到达航点后保持 W 前进并连续转向，不再先停车转向"
+msgstr "到达航点后保持 W 前进并连续转向，不再先停车转向"
+
+msgid "卡住判定时间窗内要求的最小位移（米）"
+msgstr "卡住判定时间窗内要求的最小位移（米）"
+
+msgid "可选。地图存在多个 zoom 网格时指定，例如 4"
+msgstr "可选。地图存在多个 zoom 网格时指定，例如 4"
+
+msgid "可选。留空时使用实时位置流里的 mapId 加载导航网格。"
+msgstr "可选。留空时使用实时位置流里的 mapId 加载导航网格。"
+
+msgid "可选。直接指定 *.grid.npz；填写后不再按地图 id 查找"
+msgstr "可选。直接指定 *.grid.npz；填写后不再按地图 id 查找"
+
+msgid "官方地图 hg/check 的 data.content，提供绝对坐标（锚点/真值）。留空则按「真值地图账号」或当前登录账号自动取。"
+msgstr "官方地图 hg/check 的 data.content，提供绝对坐标（锚点/真值）。留空则按「真值地图账号」或当前登录账号自动取。"
+
+msgid "导航网格目录，默认 assets/nav"
+msgstr "导航网格目录，默认 assets/nav"
+
+msgid ""
+"小地图比例尺常数 C：```比例尺 = C / 画面宽度(px)```。分辨率不落在下面三个档位时的兜底，实测 C ≈ 1706.5 "
+"米（即画面整宽对应的世界距离）。"
+msgstr ""
+"小地图比例尺常数 C：```比例尺 = C / 画面宽度(px)```。分辨率不落在下面三个档位时的兜底，实测 C ≈ 1706.5 "
+"米（即画面整宽对应的世界距离）。"
+
+msgid "正式导航转向的鼠标视角系数（度/像素，正数=鼠标右移方位角增大）。由「鼠标视角旋转系数标定」任务实测；若填入标定结果的负值会自动取绝对值。"
+msgstr "正式导航转向的鼠标视角系数（度/像素，正数=鼠标右移方位角增大）。由「鼠标视角旋转系数标定」任务实测；若填入标定结果的负值会自动取绝对值。"
+
+msgid "已知自由格期望远离未知边缘的距离（格）"
+msgstr "已知自由格期望远离未知边缘的距离（格）"
+
+msgid "开启后只输出规划结果和路径日志，不按 W、不转鼠标。"
+msgstr "开启后只输出规划结果和路径日志，不按 W、不转鼠标。"
+
+msgid "当前位置落到下一段航点路径附近该距离内时，跳过当前航点直接前往下一点"
+msgstr "当前位置落到下一段航点路径附近该距离内时，跳过当前航点直接前往下一点"
+
+msgid "持续行走该时长但位移不足，判定卡住并重规划"
+msgstr "持续行走该时长但位移不足，判定卡住并重规划"
+
+msgid "控制循环固定节拍（秒）"
+msgstr "控制循环固定节拍（秒）"
+
+msgid "整次导航的最长运行时间（秒）"
+msgstr "整次导航的最长运行时间（秒）"
+
+msgid ""
+"是否允许穿越未知格。默认关闭：未知格视同阻挡格，只在已知可行走区内寻路（找不到路时会明确提示是该开关导致，而不是数据坏了）。只有在这张图已充分探索、且你确实要冒险走未探明区域时才打开"
+msgstr ""
+"是否允许穿越未知格。默认关闭：未知格视同阻挡格，只在已知可行走区内寻路（找不到路时会明确提示是该开关导致，而不是数据坏了）。只有在这张图已充分探索、且你确实要冒险走未探明区域时才打开"
+
+msgid "朝向误差小于该值才持续按 W，否则先转向"
+msgstr "朝向误差小于该值才持续按 W，否则先转向"
+
+msgid "朝向误差超过该角度时禁止按住 W 画弧，改为停车转向"
+msgstr "朝向误差超过该角度时禁止按住 W 画弧，改为停车转向"
+
+msgid "期望离墙距离（格）。不足时只增加规划代价，不会封死窄路；0=关闭偏好"
+msgstr "期望离墙距离（格）。不足时只增加规划代价，不会封死窄路；0=关闭偏好"
+
+msgid "未取得新进展时允许的最大重规划次数"
+msgstr "未取得新进展时允许的最大重规划次数"
+
+msgid "每个目标方位最多转几轮；每轮会按一次 W 让角色转身"
+msgstr "每个目标方位最多转几轮；每轮会按一次 W 让角色转身"
+
+msgid "每次脱困时 S/A/D 各按下的时长（秒）"
+msgstr "每次脱困时 S/A/D 各按下的时长（秒）"
+
+msgid "离墙距离每缺一格增加的代价；越大越偏向安全路线"
+msgstr "离墙距离每缺一格增加的代价；越大越偏向安全路线"
+
+msgid "移动转向每拍使用的角度残差比例，过大可能画弧过弯"
+msgstr "移动转向每拍使用的角度残差比例，过大可能画弧过弯"
+
+msgid "移动转向每拍最多修正的角度"
+msgstr "移动转向每拍最多修正的角度"
+
+msgid "穿越未知格相对可行走格的代价倍数"
+msgstr "穿越未知格相对可行走格的代价倍数"
+
+msgid "自由格距未知边缘每缺一格增加的代价，减少贴着未探索区域边缘行走"
+msgstr "自由格距未知边缘每缺一格增加的代价，减少贴着未探索区域边缘行走"
+
+msgid "规划后允许合并航点的最大横向误差；越大航点越少"
+msgstr "规划后允许合并航点的最大横向误差；越大航点越少"
+
+msgid "规划或导航开始前，等待融合坐标锚定的最长时间。"
+msgstr "规划或导航开始前，等待融合坐标锚定的最长时间。"
+
+msgid "距中间航点小于该值即切到下一个航点（米）"
+msgstr "距中间航点小于该值即切到下一个航点（米）"
+
+msgid "距最终目标小于该值即判定到达（世界 XZ 平面，米）"
+msgstr "距最终目标小于该值即判定到达（世界 XZ 平面，米）"
+
+msgid "距目标航点小于该距离时禁止移动转向，避免弧线越过近航点"
+msgstr "距目标航点小于该距离时禁止移动转向，避免弧线越过近航点"
+
+msgid "连续卡住时可尝试脱困的最多次数"
+msgstr "连续卡住时可尝试脱困的最多次数"
+
+msgid "选择要显示的全局导航配置分类。"
+msgstr "选择要显示的全局导航配置分类。"
+
+msgid "闭环转向要求达到的方位误差（度）"
+msgstr "闭环转向要求达到的方位误差（度）"
+
+msgid "导航配置：定位真值、分辨率比例尺，以及网格、滑索、规划和行走参数"
+msgstr "导航配置：定位真值、分辨率比例尺，以及网格、滑索、规划和行走参数"
+
+msgid "5. 把该值填入全局「导航配置」的「真值content」；或填入账号配置页后用「真值地图账号」选择"
+msgstr "5. 把该值填入全局「导航配置」的「真值content」；或填入账号配置页后用「真值地图账号」选择"
+
+msgid "位置来源：由「小地图定位」和全局「导航配置」统一提供"
+msgstr "位置来源：由「小地图定位」和全局「导航配置」统一提供"
+
+msgid "定位服务：首次读取坐标时会按需启动应用级定位服务"
+msgstr "定位服务：首次读取坐标时会按需启动应用级定位服务"
+
+msgid "在滑索上发送已知鼠标位移实测并标定 yaw_per_pixel 旋转系数"
+msgstr "在滑索上发送已知鼠标位移实测并标定 yaw_per_pixel 旋转系数"
+
+msgid "等待画面刷新后再读取箭头角度的时间"
+msgstr "等待画面刷新后再读取箭头角度的时间"
+
+msgid "发送鼠标位移后等待滑索上的视角转动完成的时间，不按 W 刷新朝向"
+msgstr "发送鼠标位移后等待滑索上的视角转动完成的时间，不按 W 刷新朝向"
+
+msgid "关键帧视觉锚定链校正"
+msgstr "关键帧视觉锚定链校正"
+
+msgid "关键帧视觉锚定链校正窗口(拍)"
+msgstr "关键帧视觉锚定链校正窗口(拍)"
+
+msgid "关键帧视觉锚定链校正边间隔(拍)"
+msgstr "关键帧视觉锚定链校正边间隔(拍)"
+
+msgid "关键帧视觉锚定链校正最小响应"
+msgstr "关键帧视觉锚定链校正最小响应"
+
+msgid "关键帧视觉锚定链校正锚点权重"
+msgstr "关键帧视觉锚定链校正锚点权重"
+
+msgid "关键帧视觉锚定链校正修正上限(米)"
+msgstr "关键帧视觉锚定链校正修正上限(米)"
+
+msgid "关键帧视觉锚定链校正关键帧间隔(拍)"
+msgstr "关键帧视觉锚定链校正关键帧间隔(拍)"
+
+msgid "关键帧视觉锚定链校正关键帧边数"
+msgstr "关键帧视觉锚定链校正关键帧边数"
+
+msgid "关键帧视觉锚定链校正关键帧最小响应"
+msgstr "关键帧视觉锚定链校正关键帧最小响应"
+
+msgid "关键帧视觉锚定链校正关键帧锚点权重"
+msgstr "关键帧视觉锚定链校正关键帧锚点权重"
+
+msgid "用 WS 绝对锚点启动关键帧视觉锚定链校正，并用视觉重叠约束修正累计漂移后发布位置"
+msgstr "用 WS 绝对锚点启动关键帧视觉锚定链校正，并用视觉重叠约束修正累计漂移后发布位置"
+
+msgid "关键帧视觉锚定链校正保留的最近切片数；越大越稳但计算越多"
+msgstr "关键帧视觉锚定链校正保留的最近切片数；越大越稳但计算越多"
+
+msgid "每拍新切片最多和之前多少拍建立相对平移边"
+msgstr "每拍新切片最多和之前多少拍建立相对平移边"
+
+msgid "切片对相位相关的最低响应；低于该值不建边"
+msgstr "切片对相位相关的最低响应；低于该值不建边"
+
+msgid "静止校准 WS 绝对锚点的权重；越大越贴近 WS"
+msgstr "静止校准 WS 绝对锚点的权重；越大越贴近 WS"
+
+msgid "单拍关键帧视觉锚定链校正量的安全上限（米）；超过则回退原始融合值"
+msgstr "单拍关键帧视觉锚定链校正量的安全上限（米）；超过则回退原始融合值"
+
+msgid "每隔多少拍建立一个关键帧；每次静止校准也会建关键帧"
+msgstr "每隔多少拍建立一个关键帧；每次静止校准也会建关键帧"
+
+msgid "每个关键帧最多和之前多少个关键帧建立直接视觉边"
+msgstr "每个关键帧最多和之前多少个关键帧建立直接视觉边"
+
+msgid "关键帧视觉边的最低相位相关响应"
+msgstr "关键帧视觉边的最低相位相关响应"
+
+msgid "关键帧优化位置作为局部关键帧视觉锚定链校正软锚点的权重"
+msgstr "关键帧优化位置作为局部关键帧视觉锚定链校正软锚点的权重"
+
+msgid "规划航点进入宽度只有一格的通路前，先停车等一次静止校准，校准完成后对准入口航点再继续走；关闭后行为与旧版一致"
+msgstr "规划航点进入宽度只有一格的通路前，先停车等一次静止校准，校准完成后对准入口航点再继续走；关闭后行为与旧版一致"
+
+msgid "距窄道入口航点多近时触发停车校准（米）"
+msgstr "距窄道入口航点多近时触发停车校准（米）"
+
+msgid "使用实验技术"
+msgstr "使用实验技术"
+
+msgid "实验技术后端端口"
+msgstr "实验技术后端端口"
+
+msgid ""
+"改用外部抓包后端直接读取角色绝对坐标，绕开小地图里程计、地图 WS 与整条校准链。该技术可能违反游戏服务条款、存在封禁风险，请自行判断是否使用"
+msgstr ""
+"改用外部抓包后端直接读取角色绝对坐标，绕开小地图里程计、地图 WS 与整条校准链。该技术可能违反游戏服务条款、存在封禁风险，请自行判断是否使用"
+
+msgid "启用实验技术"
+msgstr "启用实验技术"
+
+msgid "该技术通过抓取游戏网络流量解析角色坐标，可能违反游戏服务条款，存在账号被封禁的风险。请确认你已了解并自行承担后果。"
+msgstr "该技术通过抓取游戏网络流量解析角色坐标，可能违反游戏服务条款，存在账号被封禁的风险。请确认你已了解并自行承担后果。"
+
+msgid "我已知晓风险"
+msgstr "我已知晓风险"
+
+msgid "请等待 {seconds} 秒"
+msgstr "请等待 {seconds} 秒"
+
+msgid "实验技术后端程序路径"
+msgstr "实验技术后端程序路径"
+
+msgid "实验技术自动启动后端"
+msgstr "实验技术自动启动后端"
+
+msgid "实验技术停止定位时关闭后端"
+msgstr "实验技术停止定位时关闭后端"
+
+msgid "外部抓包后端的本地 HTTP 端口（自动启动用它拉起后端，也用它探活）"
+msgstr "外部抓包后端的本地 HTTP 端口（自动启动用它拉起后端，也用它探活）"
+
+msgid ""
+"后端可执行文件的路径（也可以是放着它的目录）。留空则自动探测：同级 endfield-capture-backend 仓库的 dist/ "
+"目录、本仓库目录，以及系统 PATH"
+msgstr ""
+"后端可执行文件的路径（也可以是放着它的目录）。留空则自动探测：同级 endfield-capture-backend 仓库的 dist/ "
+"目录、本仓库目录，以及系统 PATH"
+
+msgid "后端没在跑时自动把它拉起来。**后端必须在游戏建立主连接之前就绪**，否则拿不到登录握手、解不出坐标；由本应用拉起可以保证这个顺序"
+msgstr "后端没在跑时自动把它拉起来。**后端必须在游戏建立主连接之前就绪**，否则拿不到登录握手、解不出坐标；由本应用拉起可以保证这个顺序"
+
+msgid "停止定位时一并关闭由本应用拉起的后端。默认关：后端的状态绑在当前这一局连接上，关掉再拉起等于丢了登录握手，必须重启游戏才能恢复"
+msgstr "停止定位时一并关闭由本应用拉起的后端。默认关：后端的状态绑在当前这一局连接上，关掉再拉起等于丢了登录握手，必须重启游戏才能恢复"
+
+msgid "检查并更新后端"
+msgstr "检查并更新后端"
+
+msgid "立刻检查并更新抓包后端程序，不等下次启动。用在自己的网络刚恢复、或想确认当前用的是哪个版本时"
+msgstr "立刻检查并更新抓包后端程序，不等下次启动。用在自己的网络刚恢复、或想确认当前用的是哪个版本时"
+
+msgid "抓包失败时自动重新登录"
+msgstr "抓包失败时自动重新登录"
+
+msgid ""
+"抓包后端在跑、但当前没有可用坐标时（错过了登录握手，或还没看到游戏连接），自动退回登录界面再进入一次，逼出一条新连接让后端重新抓握手。**不会切换账号**；最多尝试"
+" 3 次，用尽即停手。关掉则只在日志里提示"
+msgstr ""
+"抓包后端在跑、但当前没有可用坐标时（错过了登录握手，或还没看到游戏连接），自动退回登录界面再进入一次，逼出一条新连接让后端重新抓握手。**不会切换账号**；最多尝试"
+" 3 次，用尽即停手。关掉则只在日志里提示"
+
+msgid "测试重新进入游戏"
+msgstr "测试重新进入游戏"
+
+msgid "游戏内登出后用同一账号重新进入，不切换账号、不杀游戏进程"
+msgstr "游戏内登出后用同一账号重新进入，不切换账号、不杀游戏进程"
+
+msgid "定位实现"
+msgstr "定位实现"
+
+msgid "旧版兼容"
+msgstr "旧版兼容"
+
+msgid "统一定位"
+msgstr "统一定位"
+
+msgid ""
+"选择物品导航读取位置的方式。\n"
+"旧版兼容：沿用原有本地 WS / 官方地图客户端。\n"
+"统一定位：使用应用级定位服务和全局「导航配置」。"
+msgstr ""
+"选择物品导航读取位置的方式。\n"
+"旧版兼容：沿用原有本地 WS / 官方地图客户端。\n"
+"统一定位：使用应用级定位服务和全局「导航配置」。"
+
+msgid "系统与环境"
+msgstr "系统与环境"
+
+msgid "日常一条龙"
+msgstr "日常一条龙"
+
+msgid "业务与战斗"
+msgstr "业务与战斗"
+
+msgid "自动化调度"
+msgstr "自动化调度"
+
+msgid "开发者工具"
+msgstr "开发者工具"
+
+msgid "开始一条龙"
+msgstr "开始一条龙"
+
+msgid "一条龙设置"
+msgstr "一条龙设置"
+
+msgid "暂停"
+msgstr "暂停"
+
+msgid "停止"
+msgstr "停止"
+
+msgid "继续"
+msgstr "继续"
+
+msgid "帝江号"
+msgstr "帝江号"
+
+msgid "奖励"
+msgstr "奖励"
+
+msgid "其他"
+msgstr "其他"
+
+msgid "大世界"
+msgstr "大世界"
+
+msgid "副本"
+msgstr "副本"
+
+msgid "配置"
+msgstr "配置"
+
+msgid "关闭配置面板"
+msgstr "关闭配置面板"
+
+msgid "打开配置面板"
+msgstr "打开配置面板"
+
+msgid "未纳入一条龙"
+msgstr "未纳入一条龙"
+
+msgid "默认策略"
+msgstr "默认策略"
+
+msgid "默认参数"
+msgstr "默认参数"
+
+msgid "一键存放"
+msgstr "一键存放"
+
+msgid "简易制作"
+msgstr "简易制作"
+
+msgid "自动收取产出"
+msgstr "自动收取产出"
+
+msgid "自动兑换"
+msgstr "自动兑换"
+
+msgid "全基建巡检"
+msgstr "全基建巡检"
+
+msgid "好感度优先"
+msgstr "好感度优先"
+
+msgid "高效物流路线"
+msgstr "高效物流路线"
+
+msgid "该任务不在一条龙执行清单中，可用右侧「配置」抽屉单独运行"
+msgstr "该任务不在一条龙执行清单中，可用右侧「配置」抽屉单独运行"
+
+msgid "勾选后纳入一条龙"
+msgstr "勾选后纳入一条龙"
+
+msgid "已选"
+msgstr "已选"
+
+msgid "保存并同步"
+msgstr "保存并同步"
+
+msgid "立即单测运行"
+msgstr "立即单测运行"
+
+msgid "保存并关闭"
+msgstr "保存并关闭"
+
+msgid "{} 参数配置"
+msgstr "{} 参数配置"
+
+msgid "通用战斗设置"
+msgstr "通用战斗设置"
+
+msgid "配置范围"
+msgstr "配置范围"
+
+msgid "保存专用设置"
+msgstr "保存专用设置"
+
+msgid "改用通用设置"
+msgstr "改用通用设置"
+
+msgid "改用专用设置"
+msgstr "改用专用设置"
+
+msgid "专用设置"
+msgstr "专用设置"
+
+msgid "战斗策略与技能设置"
+msgstr "战斗策略与技能设置"
+
+msgid "敌人检测"
+msgstr "敌人检测"
+
+msgid "自动战斗诊断设置"
+msgstr "自动战斗诊断设置"
+
+msgid "{}：使用专用设置。修改后保存；仅影响当前范围。"
+msgstr "{}：使用专用设置。修改后保存；仅影响当前范围。"
+
+msgid "{}：使用通用战斗设置。修改后自动保存，所有沿用通用设置的任务同步生效。"
+msgstr "{}：使用通用战斗设置。修改后自动保存，所有沿用通用设置的任务同步生效。"
+
+msgid "已暂停"
+msgstr "已暂停"
+
+msgid "等待执行"
+msgstr "等待执行"
+
+msgid "恢复默认大小"
+msgstr "恢复默认大小"
+
+msgid "距中间航点小于该值且可直达下一航点时切换；否则继续靠近当前航点（米）"
+msgstr "距中间航点小于该值且可直达下一航点时切换；否则继续靠近当前航点（米）"
+
+msgid "启动游戏"
+msgstr "启动游戏"
+
+msgid "启动中…"
+msgstr "启动中…"
+
+msgid "游戏已连接"
+msgstr "游戏已连接"
+
+msgid "日常影拓丰碑"
+msgstr "日常影拓丰碑"
+
+msgid "一键日常专用，配置独立于「影拓丰碑」。"
+msgstr "一键日常专用，配置独立于「影拓丰碑」。"
+
+msgid "⭐领取影拓丰碑奖励"
+msgstr "⭐领取影拓丰碑奖励"
+
+msgid "先完成最左侧海报（当期活动）的普通关卡和苦难任务，再挑战其余海报的普通关卡"
+msgstr "先完成最左侧海报（当期活动）的普通关卡和苦难任务，再挑战其余海报的普通关卡"
+
+msgid "选择参加一键日常的战斗任务；刷体力、演算与影拓丰碑连续执行。"
+msgstr "选择参加一键日常的战斗任务；刷体力、演算与影拓丰碑连续执行。"
+
+msgid ""
+"在「活动中心」领取影拓丰碑的活动奖励。\n"
+"关闭后只跳过领奖，关卡和苦难任务照常完成。"
+msgstr ""
+"在「活动中心」领取影拓丰碑的活动奖励。\n"
+"关闭后只跳过领奖，关卡和苦难任务照常完成。"
+
+msgid ""
+"在「活动中心」领奖；活动任务全部完成后跳过本任务。\n"
+"关闭后不领奖，每次都挑战全部海报。"
+msgstr ""
+"在「活动中心」领奖；活动任务全部完成后跳过本任务。\n"
+"关闭后不领奖，每次都挑战全部海报。"
+
+msgid "清理基质"
+msgstr "清理基质"
+
+msgid "⭐清理基质"
+msgstr "⭐清理基质"
+
+msgid ""
+"前往「贵重品库/武器基质」分解全部可分解基质，直到无可分解。\n"
+"分解产出基建材料与调度券。"
+msgstr ""
+"前往「贵重品库/武器基质」分解全部可分解基质，直到无可分解。\n"
+"分解产出基建材料与调度券。"
+
+msgid "是否前往「贵重品库/武器基质」分解全部可分解基质，直到无可分解。"
+msgstr "是否前往「贵重品库/武器基质」分解全部可分解基质，直到无可分解。"
+
+msgid "百趣演武"
+msgstr "百趣演武"
+
+msgid "按配置次数完成百趣演武：每轮抽至战力超过10或满5张，每局自动完成两轮战斗。"
+msgstr "按配置次数完成百趣演武：每轮抽至战力超过10或满5张，每局自动完成两轮战斗。"
+
+msgid "刷取次数"
+msgstr "刷取次数"
+
+msgid "每次最多包含两轮挑战，挑战中断也计为一次；中途启动会将当前局计为一次。"
+msgstr "每次最多包含两轮挑战，挑战中断也计为一次；中途启动会将当前局计为一次。"
+
+msgid "Game path does not exist, Please open game manually!"
+msgstr "尚未记录游戏路径。请先手动开一次游戏，程序会自动识别窗口并记住路径，之后无需再手动配置。"
+
+msgid "领取『祀的画』农牧和武陵城自动农植机产出。"
+msgstr "领取『祀的画』农牧和武陵城自动农植机产出。"
+
+msgid "是否领取『祀的画』农牧和武陵城自动农植机产出，并存入武陵仓库。"
+msgstr "是否领取『祀的画』农牧和武陵城自动农植机产出，并存入武陵仓库。"
+
+msgid "祀的画"
+msgstr "祀的画"
+
+msgid "收取地区"
+msgstr "收取地区"
+
+msgid "环境监测"
+msgstr "环境监测"
+
+msgid "环境监测执行失败：{error}"
+msgstr "环境监测执行失败：{error}"
+
+msgid "⭐环境监测"
+msgstr "⭐环境监测"
+
+msgid "视觉地图资源目录"
+msgstr "视觉地图资源目录"
+
+msgid ""
+"标定地图目录，包含 map_id/4/map_id_4.png 和对应的 _mapping.json；分层资源使用同级 "
+"layers/catalog.json。"
+msgstr ""
+"标定地图目录，包含 map_id/4/map_id_4.png 和对应的 _mapping.json；分层资源使用同级 "
+"layers/catalog.json。"
+
+msgid "用标定地图绝对锚点启动关键帧视觉锚定链校正，并用视觉重叠约束修正累计漂移后发布位置"
+msgstr "用标定地图绝对锚点启动关键帧视觉锚定链校正，并用视觉重叠约束修正累计漂移后发布位置"
+
+msgid "标定地图绝对锚点的权重；越大越贴近地图匹配坐标"
+msgstr "标定地图绝对锚点的权重；越大越贴近地图匹配坐标"
+
+msgid "每隔多少拍建立一个关键帧；每次重新定位也会建关键帧"
+msgstr "每隔多少拍建立一个关键帧；每次重新定位也会建关键帧"
+
+msgid "改用外部抓包后端直接读取角色绝对坐标，替代标定地图匹配与视觉锚定链。该技术可能违反游戏服务条款、存在封禁风险，请自行判断是否使用"
+msgstr "改用外部抓包后端直接读取角色绝对坐标，替代标定地图匹配与视觉锚定链。该技术可能违反游戏服务条款、存在封禁风险，请自行判断是否使用"
+
+msgid "可选。视觉模式留空时自动匹配已安装的标定地图；指定地图可缩小搜索范围。抓包模式使用实时 mapId。"
+msgstr "可选。视觉模式留空时自动匹配已安装的标定地图；指定地图可缩小搜索范围。抓包模式使用实时 mapId。"
+
+msgid "使用应用级视觉或抓包定位服务，旧版 WS 定位已停用。"
+msgstr "使用应用级视觉或抓包定位服务，旧版 WS 定位已停用。"
+
+msgid "使用视觉或抓包定位，指向已选物品的最近点并支持按键标记"
+msgstr "使用视觉或抓包定位，指向已选物品的最近点并支持按键标记"
+
+msgid "定位服务"
+msgstr "定位服务"
+
+msgid "请在全局定位配置中选择视觉或抓包数据源；视觉模式需要标定地图资源。"
+msgstr "请在全局定位配置中选择视觉或抓包数据源；视觉模式需要标定地图资源。"
+
+msgid "高度未知"
+msgstr "高度未知"
+
+msgid "应用级世界定位服务：标定地图与视觉锚定链，或抓包后端"
+msgstr "应用级世界定位服务：标定地图与视觉锚定链，或抓包后端"
+
+msgid "逐拍输出视觉或抓包位置、朝向、速度和可信状态"
+msgstr "逐拍输出视觉或抓包位置、朝向、速度和可信状态"
+
+msgid "地图设施查询（可选）"
+msgstr "地图设施查询（可选）"
+
+msgid "地图设施查询凭证；不参与视觉或抓包定位。留空则使用所选地图账号或当前账号。"
+msgstr "地图设施查询凭证；不参与视觉或抓包定位。留空则使用所选地图账号或当前账号。"
+
+#: src/core/GridNavConfig.py
+msgid "距航点小于该距离时提前制动；小角度且位置更新及时，可按速度和采样耗时保留安全距离后继续转向"
+msgstr "距航点小于该距离时提前制动；小角度且位置更新及时，可按速度和采样耗时保留安全距离后继续转向"
+
+#: src/patches/endfield_theme_patch.py
+msgid "插件"
+msgstr "插件"
+
+#: src/tasks/navigation/MinimapNavigateToPoint.py
+msgid "目标楼层(可选)"
+msgstr "目标楼层(可选)"
+
+#: src/tasks/navigation/MinimapNavigateToPoint.py
+msgid "留空按目标坐标自动判层；填写楼层 ID，或 __main__ 指定大地图"
+msgstr "留空按目标坐标自动判层；填写楼层 ID，或 __main__ 指定大地图"
+
+msgid "旧水坝"
+msgstr "旧水坝"
+
+msgid "祀"
+msgstr "祀"
 
 msgid "战争回响"
 msgstr "战争回响"
 
-msgid "是否执行一次外部命令行程序。"
-msgstr "是否执行一次外部命令行程序。"
+msgid "挑战本轮尚未通关的战争回响困难关卡"
+msgstr "挑战本轮尚未通关的战争回响困难关卡"
 
-msgid "是否执行一次外部命令行程序（可在「外部命令执行时机」选择在最开始或最后执行）。"
-msgstr "是否执行一次外部命令行程序（可在「外部命令执行时机」选择在最开始或最后执行）。"
+msgid "日常战争回响"
+msgstr "日常战争回响"
 
-msgid "滑索配置"
-msgstr "滑索配置"
+msgid "选择一键日常执行的战斗任务。"
+msgstr "选择一键日常执行的战斗任务。"
 
-msgid "用于实测 YOLO 模型：可选模型、可选目标、可设置信度并循环扫描。"
-msgstr "用于实测 YOLO 模型：可选模型、可选目标、可设置信度并循环扫描。"
+msgid "⭐战争回响"
+msgstr "⭐战争回响"
 
-msgid "红矛叶"
-msgstr "红矛叶"
+msgid "优先双倍领取"
+msgstr "优先双倍领取"
 
-msgid "网页地图同步"
-msgstr "网页地图同步"
+msgid "任务已停止"
+msgstr "任务已停止"
 
-msgid "自动打开汇总文件"
-msgstr "自动打开汇总文件"
+msgid "云游戏分辨率"
+msgstr "云游戏分辨率"
 
-msgid "荞愈胶囊"
-msgstr "荞愈胶囊"
+msgid "切换后自动重启浏览器"
+msgstr "切换后自动重启浏览器"
 
-msgid "蚀影噪雷"
-msgstr "蚀影噪雷"
+msgid "排队中"
+msgstr "排队中"
 
-msgid "蚀影应龙尖兵"
-msgstr "蚀影应龙尖兵"
+msgid "当前分辨率已生效，但设置保存失败"
+msgstr "当前分辨率已生效，但设置保存失败"
 
-msgid "蚀影牙兽"
-msgstr "蚀影牙兽"
+msgid "云游戏分辨率调整超时，请重新选择分辨率"
+msgstr "云游戏分辨率调整超时，请重新选择分辨率"
 
-msgid ""
-"账号1\n"
-"账号2\n"
-"账号3"
-msgstr ""
-"账号1\n"
-"账号2\n"
-"账号3"
+msgid "清理百科红点"
+msgstr "清理百科红点"
 
-msgid "选择当前账号在该任务中使用全局或独立战斗配置。"
-msgstr "选择当前账号在该任务中使用全局或独立战斗配置。"
-
-msgid "阿莱克琉斯，千夫长"
-msgstr "阿莱克琉斯，千夫长"
-
-msgid ""
-"需要执行的命令行内容。\n"
-"建议：优先绝对路径；路径或参数含空格时按系统 shell 规则加引号。"
-msgstr ""
-"需要执行的命令行内容。\n"
-"建议：优先绝对路径；路径或参数含空格时按系统 shell 规则加引号。"
-
-msgid ""
-"需要执行的命令行内容。\n"
-"建议：优先绝对路径；路径或参数含空格时按系统 shell 规则加引号。\n"
-"开启『外部命令等待退出』可支持多账户模式。\n"
-"可选填写『外部命令起始于』作为命令工作目录。"
-msgstr ""
-"需要执行的命令行内容。\n"
-"建议：优先绝对路径；路径或参数含空格时按系统 shell 规则加引号。\n"
-"开启『外部命令等待退出』可支持多账户模式。\n"
-"可选填写『外部命令起始于』作为命令工作目录。"
-
-msgid "保存当前账号的完整任务配置快照。任务默认值变化不会影响已保存账号。"
-msgstr "保存当前账号的完整任务配置快照。任务默认值变化不会影响已保存账号。"
+msgid "自动阅读终末地百科中的未读词条。"
+msgstr "自动阅读终末地百科中的未读词条。"

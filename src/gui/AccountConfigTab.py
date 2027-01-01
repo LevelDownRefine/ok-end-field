@@ -2,12 +2,18 @@ from __future__ import annotations
 
 import copy
 from collections import OrderedDict
-from typing import Any, Dict
+from typing import Any, ClassVar
 
-from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
+from ok.ui.qt.Communicate import communicate
+from ok.ui.qt.tasks.ConfigCard import ConfigCard, og
+from ok.ui.qt.tasks.LabelAndWidget import LabelAndWidget
+from ok.ui.qt.widget.CustomTab import CustomTab
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import QBoxLayout, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 from qfluentwidgets import (
     BodyLabel,
     ComboBox,
+    ExpandSettingCard,
     FluentIcon,
     LineEdit,
     NavigationItemPosition,
@@ -17,9 +23,17 @@ from qfluentwidgets import (
     TextEdit,
 )
 
-from ok.gui.tasks.ConfigCard import ConfigCard, og
-from ok.gui.tasks.LabelAndWidget import LabelAndWidget
-from ok.gui.widget.CustomTab import CustomTab
+from src.core.base_mixin.account_override_mixin import AccountOverrideMixin
+from src.core.global_config_store import (
+    KEY_CONFIG_DEFAULTS,
+    KEY_CONFIG_NAME,
+    ZIP_LINE_CONFIG_DESCRIPTION,
+    ZIP_LINE_CONFIG_NAME,
+    ZIP_LINE_CONFIG_TYPE,
+    ZIP_LINE_DEFAULT_CONFIG,
+    get_global_config,
+)
+from src.icons import Icons
 from src.tasks.account.account_scope_store import (
     get_account_map_content,
     load_overrides,
@@ -29,73 +43,145 @@ from src.tasks.account.account_scope_store import (
 )
 
 
+class GlobalZipLineConfigProxy:
+    """Expose the global zipline schema in the per-account editor."""
+
+    name = "滑索配置"
+    icon = FluentIcon.SETTING
+    account_override_name = ZIP_LINE_CONFIG_NAME
+    support_multi_account = True
+    running = False
+    default_config = ZIP_LINE_DEFAULT_CONFIG
+    config = get_global_config(ZIP_LINE_CONFIG_NAME)
+    config_description = ZIP_LINE_CONFIG_DESCRIPTION
+    config_type = ZIP_LINE_CONFIG_TYPE
+    account_config_blacklist: ClassVar = set()
+    account_config_whitelist: ClassVar = set()
+    account_config_defaults: ClassVar = {}
+    account_config_description: ClassVar = {}
+    account_config_type: ClassVar = {}
+
+
+class GlobalKeyConfigProxy:
+    """Expose the global hotkey schema in the per-account editor."""
+
+    name = "键位配置"
+    icon = Icons.Keyboard
+    account_override_name = KEY_CONFIG_NAME
+    support_multi_account = True
+    running = False
+    default_config = KEY_CONFIG_DEFAULTS
+    config = get_global_config(KEY_CONFIG_NAME)
+    config_description: ClassVar = {}
+    config_type: ClassVar = {}
+    account_config_blacklist: ClassVar = set()
+    account_config_whitelist: ClassVar = set()
+    account_config_defaults: ClassVar = {}
+    account_config_description: ClassVar = {}
+    account_config_type: ClassVar = {}
+
+
 class InMemoryConfig(dict):
     """A lightweight config object used by ConfigCard for account overrides."""
 
-    def __init__(self, initial: Dict[str, Any], defaults: Dict[str, Any]):
+    def __init__(self, initial: dict[str, Any], defaults: dict[str, Any]):
         super().__init__(initial)
         self.default = defaults
 
     def get_default(self, key):
+        """Get the default value for a configuration key."""
         return self.default.get(key)
 
     def has_user_config(self):
+        """Check if any user-defined (non-internal) configuration keys exist."""
         return any(not str(key).startswith("_") for key in self.keys())
 
 
 class AccountConfigTab(CustomTab):
-    ALWAYS_HIDDEN_CONFIG_KEYS = {"多账户模式", "多账户独立配置", "账号列表"}
+    """Tab for managing per-account configuration overrides and account list."""
+
+    ALWAYS_HIDDEN_CONFIG_KEYS: ClassVar = {"多账户模式", "多账户独立配置", "账号列表"}
+
+    # 启动后空闲预热：提前完成账号页首屏构建，消除首次切换到本页的卡顿。
+    # 与 GlobalConfigTab.PREBUILD_DELAY_MS 错开，避免两个页面的构建负载叠加。
+    PREBUILD_DELAY_MS = 4500
 
     def __init__(self):
         super().__init__()
         self._loaded_once = False
         self._building = False
+        QTimer.singleShot(self.PREBUILD_DELAY_MS, self, self._prewarm_refresh)
 
-        self.overrides_data: Dict[str, Any] = {"accounts": {}}
-        self.task_map: Dict[str, Any] = {}
+        self.overrides_data: dict[str, Any] = {"accounts": {}}
+        self.task_map: dict[str, Any] = {}
         self.current_virtual_config: InMemoryConfig | None = None
         self.current_task = None
         self.current_account_key = ""
         self.current_account_name = ""
         self.current_editable_keys: list[str] = []
-        self.current_base_values: Dict[str, Any] = {}
-        self.current_original_values: Dict[str, Any] = {}
+        self.current_original_values: dict[str, Any] = {}
         self.current_editor_card = None
         self.current_account_list_value = ""
         self.current_map_account_key = ""
         self.current_map_value = ""
         self._editor_cards: OrderedDict[tuple[Any, ...], ConfigCard] = OrderedDict()
-        self._task_expand_state: Dict[str, bool] = {}
-        self.account_display_to_key: Dict[str, str] = {}
-        self.account_display_to_name: Dict[str, str] = {}
+        self._task_expand_state: dict[str, bool] = {}
+        self.account_display_to_key: dict[str, str] = {}
+        self.account_display_to_name: dict[str, str] = {}
 
         self._build_ui()
+        communicate.task.connect(self._on_task_state_changed)
 
     @property
     def name(self):
-        return og.app.tr("账号配置")
+        """Get the tab name key for translation."""
+        # MainWindow 会对 tab 的 name 统一调用 self.app.tr(name)，
+        # 这里必须返回源 key（"账号配置"）而非已翻译文本，
+        # 否则会对翻译结果二次 tr()，把繁体 key 当作待翻译字符串收集进 ok.po。
+        return "账号配置"
 
     @property
     def position(self):
+        """Get the navigation position for this tab."""
         return NavigationItemPosition.TOP
 
     @property
     def add_after_default_tabs(self):
+        """Indicate whether this tab should be added after default tabs."""
         return False
 
     @property
     def icon(self):
+        """Get the icon for this tab."""
         return FluentIcon.PEOPLE
 
     def showEvent(self, event):
+        """Handle widget show event, loading or syncing configuration data."""
         super().showEvent(event)
         if not self._loaded_once and self.executor is not None:
             self._loaded_once = True
-            self.refresh_from_source()
+            # 首次加载：选择器先立即就绪，重的编辑卡片渲染延后一拍，
+            # 保证切换到本页瞬间不被阻塞。
+            self.refresh_from_source(defer_render=True)
         elif self.executor is not None:
             self.sync_from_source()
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        direction = QBoxLayout.TopToBottom if self.viewport().width() < 700 else QBoxLayout.LeftToRight
+        for row in getattr(self, "_action_rows", ()):
+            row.layout.setDirection(direction)
+
+    def _prewarm_refresh(self):
+        """启动空闲时预热账号页首屏，效果等同首次 showEvent 的加载。"""
+        if self._loaded_once or self.executor is None:
+            # executor 未注入（预热早于 MainWindow 初始化）时留待首次 showEvent 处理
+            return
+        self._loaded_once = True
+        self.refresh_from_source()
+
     def sync_from_source(self):
+        """Synchronize account configuration from the source without rebuilding task list."""
         self._save_pending_changes()
         self._building = True
         try:
@@ -112,48 +198,57 @@ class AccountConfigTab(CustomTab):
             self._building = False
 
     def _build_ui(self):
-        header = QWidget()
-        header_layout = QVBoxLayout(header)
-        header_layout.setContentsMargins(0, 0, 0, 0)
-        header_layout.setSpacing(6)
-        tip = BodyLabel(og.app.tr(
-            "按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。"
-            "账号页只需要填写账号名（手机号），无需填写密码。系统兼容旧格式 `账号,密码` 但不会保存密码。"
-            "登录时也可只使用手机号后四位进行匹配（若唯一）。"
-        ))
+        tip = BodyLabel(
+            og.app.tr(
+                "按账号和任务配置独立参数。先选账号，再选任务，下面会自动出现该任务的属性控件。"
+                "账号列表每行填写一个手机号；若一行包含逗号，只使用逗号前的账号内容。"
+                "切换账号时按登录界面可见的手机号前三位和后四位匹配；若可见号码重复，则结合『最近』标识与切换前账号确认目标。"
+            )
+        )
         tip.setWordWrap(True)
-        header_layout.addWidget(tip)
-        self.add_card(og.app.tr("账号配置中心"), header)
+        tip.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
+        tip.setObjectName("accountHint")
+        self.vBoxLayout.addWidget(tip)
 
         base_widget = QWidget()
         base_layout = QVBoxLayout(base_widget)
         base_layout.setContentsMargins(0, 0, 0, 0)
-        base_layout.setSpacing(8)
+        base_layout.setSpacing(0)
 
-        account_list_row = LabelAndWidget("账号列表", "每行一个账号名（手机号），无需密码")
+        account_list_row = LabelAndWidget("账号列表", "每行一个手机号；逗号后内容忽略")
+        account_list_row.setProperty("configFirst", True)
         self.account_list_edit = TextEdit()
-        self.account_list_edit.setFixedWidth(420)
-        self.account_list_edit.setMinimumHeight(120)
+        self.account_list_edit.setMinimumWidth(160)
+        self.account_list_edit.setMaximumWidth(420)
+        self.account_list_edit.setFixedHeight(120)
         self.account_list_edit.setPlaceholderText(og.app.tr("手机号A\n手机号B"))
         account_list_row.add_widget(self.account_list_edit, stretch=0)
         base_layout.addWidget(account_list_row)
 
         base_action_row = LabelAndWidget("账号列表操作")
         base_action_layout = QHBoxLayout()
+        base_action_layout.setContentsMargins(0, 0, 0, 0)
+        base_action_layout.setSpacing(8)
         base_action_layout.addStretch(1)
         self.save_base_button = PrimaryPushButton(og.app.tr("保存账号列表"))
         base_action_layout.addWidget(self.save_base_button)
         base_action_row.add_layout(base_action_layout, stretch=1)
         base_layout.addWidget(base_action_row)
 
-        self.add_card(og.app.tr("账号基础设置"), base_widget)
+        self.base_card = ExpandSettingCard(FluentIcon.PEOPLE, og.app.tr("账号基础设置"), parent=self.view)
+        self.base_card.viewLayout.setContentsMargins(0, 0, 0, 0)
+        self.base_card.viewLayout.addWidget(base_widget)
+        self.base_card._endfield_commit = self.save_base_settings
+        self.base_card._adjustViewSize()
+        self.vBoxLayout.addWidget(self.base_card)
 
         selector_widget = QWidget()
         selector_layout = QVBoxLayout(selector_widget)
         selector_layout.setContentsMargins(0, 0, 0, 0)
-        selector_layout.setSpacing(8)
+        selector_layout.setSpacing(0)
 
         account_selector_row = LabelAndWidget("账号", "从账号列表或已有覆盖中选择")
+        account_selector_row.setProperty("configFirst", True)
         self.account_selector = ComboBox()
         self.account_selector.setMinimumWidth(220)
         account_selector_row.add_widget(self.account_selector, stretch=0)
@@ -164,7 +259,8 @@ class AccountConfigTab(CustomTab):
             "当前账号的 hg/check data.content 值，用于官方地图位置同步",
         )
         self.map_content_edit = LineEdit()
-        self.map_content_edit.setFixedWidth(420)
+        self.map_content_edit.setMinimumWidth(160)
+        self.map_content_edit.setMaximumWidth(420)
         self.map_content_edit.setPlaceholderText(og.app.tr("只填写 data.content 的字符串值"))
         map_content_row.add_widget(self.map_content_edit, stretch=0)
         selector_layout.addWidget(map_content_row)
@@ -184,6 +280,8 @@ class AccountConfigTab(CustomTab):
 
         action_row = LabelAndWidget("账号任务覆盖操作")
         action_layout = QHBoxLayout()
+        action_layout.setContentsMargins(0, 0, 0, 0)
+        action_layout.setSpacing(8)
         action_layout.addStretch(1)
         self.save_current_config_button = PrimaryPushButton(og.app.tr("保存当前账号配置"))
         self.clear_task_override_button = PushButton(og.app.tr("清空当前任务覆盖"))
@@ -193,11 +291,21 @@ class AccountConfigTab(CustomTab):
         action_layout.addWidget(self.clear_account_override_button)
         action_row.add_layout(action_layout, stretch=1)
         selector_layout.addWidget(action_row)
+        self._action_rows = (base_action_row, action_row)
 
-        self.add_card(og.app.tr("账号任务选择"), selector_widget)
+        self.selector_card = ExpandSettingCard(FluentIcon.SETTING, og.app.tr("账号任务选择"), parent=self.view)
+        self.selector_card.viewLayout.setContentsMargins(0, 0, 0, 0)
+        self.selector_card.viewLayout.addWidget(selector_widget)
+        self.selector_card._adjustViewSize()
+        self.vBoxLayout.addWidget(self.selector_card)
+        for rows in (base_layout, selector_layout):
+            for index in range(rows.count()):
+                rows.itemAt(index).widget().setMinimumHeight(64)
 
         editor_widget = QWidget()
+        editor_widget.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         self.editor_layout = QVBoxLayout(editor_widget)
+        self.editor_layout.setAlignment(Qt.AlignTop)
         self.editor_layout.setContentsMargins(0, 0, 0, 0)
         self.editor_layout.setSpacing(8)
         self.editor_summary_label = BodyLabel()
@@ -205,7 +313,7 @@ class AccountConfigTab(CustomTab):
         self.editor_layout.addWidget(self.editor_summary_label)
         self.editor_layout.addWidget(self.editor_empty_label)
         self.editor_summary_label.hide()
-        self.add_card(og.app.tr("任务属性配置"), editor_widget)
+        self.vBoxLayout.addWidget(editor_widget)
 
         status_widget = QWidget()
         status_layout = QVBoxLayout(status_widget)
@@ -234,17 +342,19 @@ class AccountConfigTab(CustomTab):
         return True
 
     @staticmethod
-    def _parse_accounts(account_list_text: str) -> list[Dict[str, str]]:
-        accounts: list[Dict[str, str]] = []
+    def _parse_accounts(account_list_text: str) -> list[dict[str, str]]:
+        """Parse account list text into unique account dictionaries containing only usernames."""
+        accounts: list[dict[str, str]] = []
         seen = set()
         for entry in parse_account_list_text(account_list_text):
             username = str(entry.get("username", "")).strip()
             if username and username not in seen:
                 seen.add(username)
-                accounts.append({"username": username, "password": str(entry.get("password", ""))})
+                accounts.append({"username": username})
         return accounts
 
     def _resolve_account_key_by_username(self, username: str) -> str:
+        """Resolve the internal account key from a username by looking up the account registry."""
         username = username.strip()
         if not username:
             return ""
@@ -261,6 +371,7 @@ class AccountConfigTab(CustomTab):
         return ""
 
     def _get_account_name_by_key(self, account_key: str) -> str:
+        """Get the account display name (username) from the internal account key."""
         if not account_key:
             return ""
 
@@ -274,10 +385,12 @@ class AccountConfigTab(CustomTab):
 
     @staticmethod
     def _is_supported_value(value: Any) -> bool:
+        """Check if a value is a supported configuration type."""
         return isinstance(value, (bool, int, float, str, list))
 
     @staticmethod
     def _config_key_set(task, attribute: str) -> set[str]:
+        """Extract configuration keys from a task attribute, handling strings, lists, tuples, and sets."""
         value = getattr(task, attribute, None)
         if isinstance(value, str):
             return {value}
@@ -285,7 +398,13 @@ class AccountConfigTab(CustomTab):
             return {str(key) for key in value}
         return set()
 
-    def _account_config_schema(self, task, task_override: Dict[str, Any]) -> Dict[str, Any]:
+    @staticmethod
+    def _task_storage_name(task) -> str:
+        """Get the storage name for a task used in account override keys."""
+        return str(getattr(task, "account_override_name", task.__class__.__name__))
+
+    def _account_config_schema(self, task, task_override: dict[str, Any]) -> dict[str, Any]:
+        """Build the configuration schema for a task including default and account-specific settings."""
         schema = dict(task.default_config)
         extra_defaults = getattr(task, "account_config_defaults", None)
         if isinstance(extra_defaults, dict):
@@ -302,6 +421,7 @@ class AccountConfigTab(CustomTab):
         return schema
 
     def _account_config_rules(self, task) -> tuple[set[str], set[str]]:
+        """Determine configuration key blacklist and whitelist for account overrides."""
         blacklist = self.ALWAYS_HIDDEN_CONFIG_KEYS | self._config_key_set(task, "account_config_blacklist")
         whitelist = self._config_key_set(task, "account_config_whitelist")
 
@@ -330,6 +450,7 @@ class AccountConfigTab(CustomTab):
 
     @staticmethod
     def _account_config_base_value(task, key: str, default_value: Any) -> Any:
+        """Get the base configuration value for a key, falling back to default if not in task config."""
         if key in task.config:
             return dict.get(task.config, key, default_value)
         provider = getattr(task, "get_account_config_base_value", None)
@@ -339,65 +460,32 @@ class AccountConfigTab(CustomTab):
 
     @staticmethod
     def _coerce_like(base_value: Any, value: Any) -> Any:
-        if base_value is None or value is None:
-            return value
-
-        if isinstance(base_value, bool):
-            if isinstance(value, bool):
-                return value
-            if isinstance(value, str):
-                text = value.strip().lower()
-                if text in {"true", "1", "yes", "on", "是", "开启"}:
-                    return True
-                if text in {"false", "0", "no", "off", "否", "关闭"}:
-                    return False
-            return base_value
-
-        if isinstance(base_value, int) and not isinstance(base_value, bool):
-            if isinstance(value, int):
-                return value
-            if isinstance(value, str):
-                try:
-                    return int(value.strip())
-                except ValueError:
-                    return base_value
-            return base_value
-
-        if isinstance(base_value, float):
-            if isinstance(value, (int, float)):
-                return float(value)
-            if isinstance(value, str):
-                try:
-                    return float(value.strip())
-                except ValueError:
-                    return base_value
-            return base_value
-
-        if isinstance(base_value, list):
-            return value if isinstance(value, list) else base_value
-
-        if isinstance(base_value, str):
-            return str(value)
-
-        return value if isinstance(value, type(base_value)) else base_value
+        """Coerce a value to match the type of the base value, with fallback for incompatible types."""
+        return AccountOverrideMixin._coerce_override_value(base_value, value)
 
     def _collect_tasks(self):
+        """Collect all tasks that support multi-account configuration from the executor."""
         if self.executor is None:
             return []
 
         tasks = []
         seen = set()
-        for task in list(getattr(self.executor, "onetime_tasks", [])) + list(getattr(self.executor, "trigger_tasks", [])):
+        for task in list(getattr(self.executor, "onetime_tasks", [])) + list(
+            getattr(self.executor, "trigger_tasks", [])
+        ):
             if not getattr(task, "support_multi_account", False):
                 continue
-            class_name = task.__class__.__name__
+            class_name = AccountConfigTab._task_storage_name(task)
             if class_name in seen:
                 continue
             seen.add(class_name)
             tasks.append(task)
+        tasks.append(GlobalZipLineConfigProxy)
+        tasks.append(GlobalKeyConfigProxy)
         return tasks
 
-    def refresh_from_source(self):
+    def refresh_from_source(self, defer_render: bool = False):
+        """Fully refresh account configuration and task list from source data."""
         if not self._ensure_executor():
             return
 
@@ -411,8 +499,13 @@ class AccountConfigTab(CustomTab):
 
             self.rebuild_account_selector(keep_selection=False)
             self.rebuild_task_selector(keep_selection=False)
-            self.load_current_map_content()
-            self.render_task_editor()
+
+            if defer_render:
+                # 编辑卡片构建较重（数百个控件），放到下一轮事件循环构建
+                QTimer.singleShot(0, self, self._finish_deferred_refresh)
+            else:
+                self.load_current_map_content()
+                self.render_task_editor()
 
             if not tasks:
                 self._set_status(og.app.tr("未找到 support_multi_account=True 的任务"))
@@ -421,7 +514,13 @@ class AccountConfigTab(CustomTab):
         finally:
             self._building = False
 
+    def _finish_deferred_refresh(self):
+        """完成 refresh_from_source(defer_render=True) 延后的重渲染部分。"""
+        self.load_current_map_content()
+        self.render_task_editor()
+
     def save_base_settings(self):
+        """Save the account list and synchronize account registry."""
         if not self._ensure_executor():
             return
 
@@ -436,15 +535,12 @@ class AccountConfigTab(CustomTab):
         self.rebuild_account_selector()
         self.load_current_map_content()
         self.render_task_editor()
-        status = (
-            og.app.tr("账号列表已保存")
-            + og.app.tr("（复用ID {reused}，新建ID {created}）").format(
-                reused=summary.get('reused_count', 0),
-                created=summary.get('created_count', 0),
-            )
+        status = og.app.tr("账号列表已保存") + og.app.tr("（复用ID {reused}，新建ID {created}）").format(
+            reused=summary.get("reused_count", 0),
+            created=summary.get("created_count", 0),
         )
-        status += og.app.tr("；账号名（手机号）是唯一ID，密码变化不影响ID，账号名变化会新建ID")
-        status += og.app.tr("；账号页无需填写密码，保存时会移除任何密码信息（仅保留用户名）")
+        status += og.app.tr("；账号名（手机号）是唯一ID，账号名变化会新建ID")
+        status += og.app.tr("；若输入包含逗号，只保存逗号前的账号内容")
 
         invalid_count = int(summary.get("invalid_count", 0) or 0)
         if invalid_count > 0:
@@ -453,18 +549,22 @@ class AccountConfigTab(CustomTab):
         self._set_status(status)
 
     def _current_account_key(self) -> str:
+        """Get the internal account key for the currently selected account."""
         display = self.account_selector.currentText().strip()
         return self.account_display_to_key.get(display, "")
 
     def _current_account_name(self) -> str:
+        """Get the display name (username) for the currently selected account."""
         display = self.account_selector.currentText().strip()
         return self.account_display_to_name.get(display, "")
 
     def _current_task(self):
+        """Get the task object for the currently selected task."""
         display = self.task_selector.currentText().strip()
         return self.task_map.get(display)
 
     def rebuild_account_selector(self, keep_selection: bool = True):
+        """Rebuild the account selector dropdown, optionally preserving the current selection."""
         current_key = self._current_account_key() if keep_selection else ""
 
         raw_items: list[tuple[str, str]] = []
@@ -475,11 +575,11 @@ class AccountConfigTab(CustomTab):
             account_key = self._resolve_account_key_by_username(username) or username
             raw_items.append((account_key, username))
 
-        for account_key in (self.overrides_data.get("accounts") or {}).keys():
+        for account_key in self.overrides_data.get("accounts") or {}:
             display_name = self._get_account_name_by_key(account_key)
             raw_items.append((str(account_key), display_name))
 
-        for account_key in (self.overrides_data.get("map_contents") or {}).keys():
+        for account_key in self.overrides_data.get("map_contents") or {}:
             display_name = self._get_account_name_by_key(account_key)
             raw_items.append((str(account_key), display_name))
 
@@ -524,20 +624,24 @@ class AccountConfigTab(CustomTab):
             self.account_selector.blockSignals(False)
 
     def rebuild_task_selector(self, keep_selection: bool = True):
+        """Rebuild the task selector dropdown, optionally preserving the current selection."""
         current_task = self._current_task()
-        current_class_name = current_task.__class__.__name__ if keep_selection and current_task else ""
+        current_class_name = (
+            AccountConfigTab._task_storage_name(current_task) if keep_selection and current_task else ""
+        )
 
         task_map = {}
         displays = []
         for task in self._collect_tasks():
-            display = f"{og.app.tr(task.name)} ({task.__class__.__name__})"
+            display = f"{og.app.tr(task.name)} ({AccountConfigTab._task_storage_name(task)})"
             task_map[display] = task
             displays.append(display)
 
         selected_display = next(
             (
-                display for display, task in task_map.items()
-                if task.__class__.__name__ == current_class_name
+                display
+                for display, task in task_map.items()
+                if AccountConfigTab._task_storage_name(task) == current_class_name
             ),
             displays[0] if displays else "",
         )
@@ -556,6 +660,7 @@ class AccountConfigTab(CustomTab):
             self.task_selector.blockSignals(False)
 
     def on_account_changed(self, _):
+        """Handle account selector change event, saving pending changes and reloading task editor."""
         if self._building:
             return
         self._save_pending_changes()
@@ -563,6 +668,7 @@ class AccountConfigTab(CustomTab):
         self.render_task_editor()
 
     def load_current_map_content(self):
+        """Load the map sync content for the currently selected account."""
         account_key = self._current_account_key()
         account_name = self._current_account_name()
         self.current_map_account_key = account_key
@@ -574,24 +680,24 @@ class AccountConfigTab(CustomTab):
         self.map_content_edit.setText(self.current_map_value)
 
     def on_task_changed(self, _):
+        """Handle task selector change event, saving pending changes and reloading task editor."""
         if self._building:
             return
         self._save_pending_changes()
         self.render_task_editor()
 
     def on_view_mode_changed(self, _):
+        """Handle view mode switch change event (all config vs. diff only)."""
         if self._building:
             return
         self._save_pending_changes()
         self.render_task_editor()
 
     def _build_virtual_config(self, task, account_key: str, account_name: str, only_diff: bool = False):
-        task_class = task.__class__.__name__
+        task_class = AccountConfigTab._task_storage_name(task)
         accounts = self.overrides_data.get("accounts") or {}
         account_map = accounts.get(account_key, {})
-        if account_name and (
-            not isinstance(account_map, dict) or (not account_map and account_name in accounts)
-        ):
+        if account_name and (not isinstance(account_map, dict) or (not account_map and account_name in accounts)):
             legacy_account_map = accounts.get(account_name, {})
             if isinstance(legacy_account_map, dict):
                 account_map = legacy_account_map
@@ -640,7 +746,7 @@ class AccountConfigTab(CustomTab):
     def _hide_task_editor(self):
         if self.current_editor_card is not None:
             if self.current_task is not None:
-                self._task_expand_state[self.current_task.__class__.__name__] = bool(
+                self._task_expand_state[AccountConfigTab._task_storage_name(self.current_task)] = bool(
                     self.current_editor_card.isExpand
                 )
             self.current_editor_card.hide()
@@ -648,14 +754,28 @@ class AccountConfigTab(CustomTab):
         self.editor_summary_label.hide()
         self.editor_empty_label.hide()
 
+    def _set_current_task_editor_enabled(self, enabled: bool):
+        if self.current_editor_card is not None:
+            for widget in self.current_editor_card.config_widgets:
+                widget.setEnabled(enabled)
+            if self.current_editor_card.reset_config is not None:
+                self.current_editor_card.reset_config.setEnabled(enabled)
+        self.save_current_config_button.setEnabled(enabled)
+        self.clear_task_override_button.setEnabled(enabled)
+        self.clear_account_override_button.setEnabled(enabled)
+
+    def _on_task_state_changed(self, _):
+        task = self.current_task
+        self._set_current_task_editor_enabled(not bool(task and task.running))
+
     def render_task_editor(self):
+        """Render the task configuration editor for the currently selected account and task."""
         self._hide_task_editor()
         self.current_virtual_config = None
         self.current_task = None
         self.current_account_key = ""
         self.current_account_name = ""
         self.current_editable_keys = []
-        self.current_base_values = {}
         self.current_original_values = {}
 
         account_key = self._current_account_key()
@@ -672,28 +792,19 @@ class AccountConfigTab(CustomTab):
             return
 
         only_diff = bool(self.only_diff_switch.isChecked())
-        virtual_config, editable_keys, base_values, total_supported_keys = self._build_virtual_config(
+        virtual_config, editable_keys, _base_values, _total_supported_keys = self._build_virtual_config(
             task,
             account_key,
             account_name,
             only_diff=only_diff,
         )
         if not editable_keys:
-            if only_diff:
-                empty_text = og.app.tr("当前账号在该任务下没有差异项")
-            else:
-                empty_text = og.app.tr("该任务暂无可编辑配置项")
+            empty_text = og.app.tr("当前账号在该任务下没有差异项") if only_diff else og.app.tr("该任务暂无可编辑配置项")
             self.editor_empty_label.setText(empty_text)
             self.editor_empty_label.show()
             return
 
-        view_mode = og.app.tr("仅差异项") if only_diff else og.app.tr("全部配置")
-        summary_text = (
-            og.app.tr("当前视图：{view_mode} | 展示 {count} / {total} 项")
-            .format(view_mode=view_mode, count=len(editable_keys), total=total_supported_keys)
-        )
-        self.editor_summary_label.setText(summary_text)
-        self.editor_summary_label.show()
+        self.editor_summary_label.hide()
 
         config_description = dict(task.config_description or {})
         config_description.update(getattr(task, "account_config_description", {}) or {})
@@ -719,7 +830,6 @@ class AccountConfigTab(CustomTab):
                 config_type,
                 task.icon,
             )
-            card.card.setTitle(f"{og.app.tr(task.name)} - {account_name or account_key}")
             self._editor_cards[cache_key] = card
             self.editor_layout.addWidget(card)
             while len(self._editor_cards) > 8:
@@ -731,10 +841,12 @@ class AccountConfigTab(CustomTab):
             card.config.clear()
             card.config.update(virtual_config)
             card.config.default = dict(virtual_config.default)
-            card.card.setTitle(f"{og.app.tr(task.name)} - {account_name or account_key}")
             card.update_config()
 
-        desired_expand_state = self._task_expand_state.get(task.__class__.__name__, card.isExpand)
+        card.card.setTitle(og.app.tr("任务属性配置"))
+        card.card.setContent(og.app.tr(task.name))
+        card._endfield_drawer_title = f"{og.app.tr(task.name)} - {account_name or account_key}"
+        desired_expand_state = self._task_expand_state.get(AccountConfigTab._task_storage_name(task), card.isExpand)
         card.setExpand(desired_expand_state)
         card.show()
 
@@ -743,9 +855,9 @@ class AccountConfigTab(CustomTab):
         self.current_account_key = account_key
         self.current_account_name = account_name
         self.current_editable_keys = editable_keys
-        self.current_base_values = base_values
         self.current_original_values = copy.deepcopy(dict(card.config))
         self.current_editor_card = card
+        self._set_current_task_editor_enabled(not bool(task.running))
 
     def _apply_current_task_override(self, cleanup_blacklist: bool = False) -> bool:
         if self.current_virtual_config is None or self.current_task is None or not self.current_account_key:
@@ -754,7 +866,7 @@ class AccountConfigTab(CustomTab):
         accounts = self.overrides_data.setdefault("accounts", {})
         account_map = accounts.setdefault(self.current_account_key, {})
 
-        task_class = self.current_task.__class__.__name__
+        task_class = AccountConfigTab._task_storage_name(self.current_task)
         existing_config = account_map.get(task_class, {})
         snapshot, snapshot_keys, _, _ = self._build_virtual_config(
             self.current_task,
@@ -762,11 +874,7 @@ class AccountConfigTab(CustomTab):
             getattr(self, "current_account_name", ""),
             only_diff=False,
         )
-        full_config = {
-            key: copy.deepcopy(snapshot[key])
-            for key in snapshot_keys
-            if key in snapshot
-        }
+        full_config = {key: copy.deepcopy(snapshot[key]) for key in snapshot_keys if key in snapshot}
         for key in self.current_editable_keys:
             if key not in self.current_virtual_config:
                 continue
@@ -811,8 +919,7 @@ class AccountConfigTab(CustomTab):
     def _save_pending_changes(self, show_status: bool = False, cleanup_blacklist: bool = False) -> bool:
         task_dirty = self._has_current_task_changes()
         map_dirty = bool(
-            self.current_map_account_key
-            and self.map_content_edit.text().strip() != self.current_map_value
+            self.current_map_account_key and self.map_content_edit.text().strip() != self.current_map_value
         )
         if not task_dirty and not map_dirty and not cleanup_blacklist:
             if show_status:
@@ -824,9 +931,7 @@ class AccountConfigTab(CustomTab):
         def merge(latest):
             self.overrides_data = latest
             if task_dirty or cleanup_blacklist:
-                changes["task"] = self._apply_current_task_override(
-                    cleanup_blacklist=cleanup_blacklist
-                )
+                changes["task"] = self._apply_current_task_override(cleanup_blacklist=cleanup_blacklist)
             if map_dirty:
                 changes["map"] = self._apply_current_map_content()
             return self.overrides_data
@@ -845,12 +950,38 @@ class AccountConfigTab(CustomTab):
         return changed
 
     def save_current_account_config(self):
+        """Save the currently edited account configuration and map content."""
         if not self.current_map_account_key and not self.current_account_key:
             self._set_status(og.app.tr("请先选择账号"))
             return
         self._save_pending_changes(show_status=True, cleanup_blacklist=True)
 
+    def _clear_overrides_and_refresh(self, clear):
+        """保留未保存的地图编辑，清空指定覆盖，再刷新账号与任务界面。"""
+        from src.gui.components.EndfieldTacticalDrawer import close_page_drawer
+
+        # The clear action supersedes pending task edits in the borrowed form.
+        close_page_drawer(self, save=False)
+        map_dirty = bool(
+            self.current_map_account_key and self.map_content_edit.text().strip() != self.current_map_value
+        )
+
+        def apply(latest):
+            self.overrides_data = latest
+            if map_dirty:
+                self._apply_current_map_content()
+            clear(self.overrides_data.get("accounts", {}))
+            return self.overrides_data
+
+        self.overrides_data = update_overrides(apply)
+        if map_dirty:
+            self.current_map_value = self.map_content_edit.text().strip()
+        self.rebuild_account_selector()
+        self.load_current_map_content()
+        self.render_task_editor()
+
     def clear_current_task_override(self):
+        """Clear the configuration override for the current account and task combination."""
         account_key = self._current_account_key()
         account_name = self._current_account_name()
         task = self._current_task()
@@ -858,22 +989,12 @@ class AccountConfigTab(CustomTab):
             self._set_status(og.app.tr("请先选择账号与任务"))
             return
 
-        map_dirty = bool(
-            self.current_map_account_key
-            and self.map_content_edit.text().strip() != self.current_map_value
-        )
-        task_class = task.__class__.__name__
+        task_class = AccountConfigTab._task_storage_name(task)
 
-        def clear_task(latest):
-            self.overrides_data = latest
-            if map_dirty:
-                self._apply_current_map_content()
-            accounts = self.overrides_data.get("accounts", {})
+        def clear_task(accounts):
             target_key = account_key
             account_map = accounts.get(target_key, {})
-            if account_name and (
-                not isinstance(account_map, dict) or (not account_map and account_name in accounts)
-            ):
+            if account_name and (not isinstance(account_map, dict) or (not account_map and account_name in accounts)):
                 legacy_account_map = accounts.get(account_name, {})
                 if isinstance(legacy_account_map, dict):
                     account_map = legacy_account_map
@@ -881,48 +1002,25 @@ class AccountConfigTab(CustomTab):
             account_map.pop(task_class, None)
             if not account_map:
                 accounts.pop(target_key, None)
-            return self.overrides_data
 
-        self.overrides_data = update_overrides(clear_task)
-        if map_dirty:
-            self.current_map_value = self.map_content_edit.text().strip()
-        self.rebuild_account_selector()
-        self.load_current_map_content()
-        self.render_task_editor()
-        self._set_status(og.app.tr("已清空：{account} / {task} 覆盖").format(
-            account=account_name or account_key, task=task.name
-        ))
+        self._clear_overrides_and_refresh(clear_task)
+        self._set_status(
+            og.app.tr("已清空：{account} / {task} 覆盖").format(account=account_name or account_key, task=task.name)
+        )
 
     def clear_current_account_overrides(self):
+        """Clear all task configuration overrides for the currently selected account."""
         account_key = self._current_account_key()
         account_name = self._current_account_name()
         if not account_key:
             self._set_status(og.app.tr("请先选择账号"))
             return
 
-        map_dirty = bool(
-            self.current_map_account_key
-            and self.map_content_edit.text().strip() != self.current_map_value
-        )
-
-        def clear_account(latest):
-            self.overrides_data = latest
-            if map_dirty:
-                self._apply_current_map_content()
-            accounts = self.overrides_data.get("accounts", {})
+        def clear_account(accounts):
             if account_key in accounts:
                 accounts.pop(account_key, None)
             elif account_name in accounts:
                 accounts.pop(account_name, None)
-            return self.overrides_data
 
-        self.overrides_data = update_overrides(clear_account)
-        if map_dirty:
-            self.current_map_value = self.map_content_edit.text().strip()
-
-        self.rebuild_account_selector()
-        self.load_current_map_content()
-        self.render_task_editor()
-        self._set_status(og.app.tr("已清空账号全部覆盖：{account}").format(
-            account=account_name or account_key
-        ))
+        self._clear_overrides_and_refresh(clear_account)
+        self._set_status(og.app.tr("已清空账号全部覆盖：{account}").format(account=account_name or account_key))

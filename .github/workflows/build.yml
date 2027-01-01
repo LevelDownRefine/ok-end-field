@@ -5,15 +5,27 @@ on:
     # Sequence of patterns matched against refs/tags
     tags:
       - 'v*'
+  repository_dispatch:
+    # Auto Release 用 GITHUB_TOKEN 推 tag 不会产生 push 事件，
+    # 改为发 repository_dispatch（GITHUB_TOKEN 可触发的事件之一）来触发构建
+    types:
+      - auto-release
+  workflow_dispatch:
+    # 手动触发：仅执行 test + build（构建安装包），跳过 sync/release/mirror 上传。
+    # 用法：gh workflow run build.yml --ref <分支> ，
+    # 此时 steps.tag.outputs.tag 取分支名，产物文件名带分支名便于区分。
 
 jobs:
   test:
     runs-on: windows-latest
     permissions:
       contents: read
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
 
     env:
       PYTHONIOENCODING: 'UTF-8'
+      PYTHONLEGACYWINDOWSSTDIO: 'UTF-8'
 
     strategy:
       matrix:
@@ -30,39 +42,202 @@ jobs:
           echo "action_state=yellow" >> $env:GITHUB_ENV
           echo "${{ env.action_state }}"
 
-      - uses: actions/checkout@v4
+      - name: Resolve release tag
+        id: tag
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if ($env:EVENT_NAME -eq "repository_dispatch") {
+            $raw = $env:CLIENT_PAYLOAD_TAG
+          } else {
+            $raw = $env:REF_NAME
+          }
+          # 拒绝 CR/LF，防止向 GITHUB_OUTPUT 注入额外行
+          $raw = $raw -replace "[\r\n]", ""
+          "tag=$raw" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          # safe_tag：转义非法文件名字符，供产物重命名/artifact 名使用
+          #（workflow_dispatch 时 tag 为分支名，可能含 / 等字符）
+          $safe = $raw -replace '[/\\:<>*?"|]', '-'
+          "safe_tag=$safe" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - uses: actions/checkout@v6
         with:
+          # 必须显式 checkout 到解析出的 tag；repository_dispatch 的 client_payload.tag
+          # 只是事件携带的数据，GitHub 不会自动 checkout 该 tag
+          ref: ${{ steps.tag.outputs.tag }}
           lfs: true
+          # 拉全量历史与 tag：repository_dispatch 触发时默认只拉单次提交，
+          # 后续 partial-sync-repo 需要本地 tag 执行 git rev-parse
+          fetch-depth: 0
+          fetch-tags: true
+
+      # assets/nav-grid-data 是本功能用到的导航网格子模块（内容走 LFS）。
+      # actions/checkout 的 lfs 只覆盖主仓库，不会取子模块内容；少了这一步，
+      # 依赖真实网格范围的定位测试会在 CI 里拿到空地图。
+      - name: Init navigation grid data submodule
+        shell: pwsh
+        run: |
+          git submodule update --init assets/nav-grid-data
+          git -C assets/nav-grid-data lfs pull
+
+      - name: Output immutable commit SHA
+        id: sha
+        shell: pwsh
+        run: |
+          # tag 可能是移动的分支名，test 校验与下游 build 必须用同一不可变提交
+          "sha=$(git rev-parse HEAD)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Set UTF-8 encoding
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install uv
         run: |
-          set PYTHONIOENCODING=utf-8
-          set PYTHONLEGACYWINDOWSSTDIO=utf-8
-          echo PYTHONIOENCODING=utf-8 >> $GITHUB_ENV
+          pip install uv==0.11.28 # 固定 uv 版本，与 uv.lock 生成版本一致
+          # 准备最小校验环境：创建空 venv 并只装 packaging（marker 解析），
+          # 供 --no-sync 校验使用，避免同步项目全量依赖
+          uv venv .venv
+          uv pip install --python .venv packaging==26.3
+
+      - name: Verify requirements.txt reproducible
+        run: |
+          # --no-sync：只做一致性校验，不同步/安装项目全量依赖（PySide6 等）
+          uv run --locked --no-sync python scripts/release/gen_release_requirements.py --check
+
+      - name: Install uv
+        run: |
+          pip install uv==0.11.28 # 固定 uv 版本，与 uv.lock 生成版本一致
+          # 准备最小内联环境：只需 ok-script/pyappify 本体（依赖链为纯标准库），
+          # 避免 uv run 同步项目全量依赖（PySide6/opencv 等数百 MB）
+          uv venv .venv
+          uv pip install --python .venv --no-deps ok-script==3.0.34 pyappify==1.0.30
+
+      - name: inline_ok_requirements #把ok-script加入源码, 从requirements.txt中删除以提高升级更新速度
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          uv run --locked --no-sync python -m ok.update.inline_ok_requirements --tag "$env:RELEASE_TAG"
 
       - name: Install dependencies
+        id: deps
         run: |
           pip install -r requirements.txt
           pip install polib
 
-      - name: inline_ok_requirements #把ok-script加入源码, 从requirements.txt中删除以提高升级更新速度
+      - name: Validate test responsibility groups
+        id: test_manifest
         run: |
-          python -m ok.update.inline_ok_requirements --tag ${{ github.ref_name }}
+          python -u scripts/testing/run_ci_test_group.py --validate
 
-      - name: Run tests
+      - name: Tests · Accounts and authentication
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
         timeout-minutes: 5
         run: |
-          python -u -m unittest discover -s tests -p "Test*.py" -v
+          python -u scripts/testing/run_ci_test_group.py --group accounts-auth
+
+      - name: Tests · Configuration and task UI
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group config-task-ui
+
+      - name: Tests · Daily task flow
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group daily-flow
+
+      - name: Tests · Daily config and delivery
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group daily-delivery
+
+      - name: Tests · Combat character data
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group combat-character-data
+
+      - name: Tests · Combat model and planning
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group combat-model-planning
+
+      - name: Tests · Combat rotation and timing
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group combat-rotation-timing
+
+      - name: Tests · Combat runtime decisions
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group combat-runtime
+
+      - name: Tests · Enemy direction recovery
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group enemy-direction
+
+      - name: Tests · Enemy presence and probes
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group enemy-presence
+
+      - name: Tests · Navigation and zipline
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group navigation-zipline
+
+      - name: Tests · Vision and models
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group vision-models
+
+      - name: Tests · GUI and overlays
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group gui-overlays
+
+      - name: Tests · Runtime and platform patches
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group runtime-platform
+
+      - name: Tests · Localization and release
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group localization-release
+
+      - name: Tests · Map and data services
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && steps.test_manifest.outcome == 'success' }}
+        timeout-minutes: 5
+        run: |
+          python -u scripts/testing/run_ci_test_group.py --group map-data
 
   sync:
     needs: test
+    if: github.event_name != 'workflow_dispatch' # 手动触发仅构建安装包，不同步更新库
     runs-on: windows-latest
     permissions:
       contents: read
+
     outputs:
       start_tag: ${{ steps.sync.outputs.start_tag }}
       end_tag: ${{ steps.sync.outputs.end_tag }}
@@ -70,6 +245,7 @@ jobs:
 
     env:
       PYTHONIOENCODING: 'UTF-8'
+      PYTHONLEGACYWINDOWSSTDIO: 'UTF-8'
 
     strategy:
       matrix:
@@ -86,28 +262,93 @@ jobs:
           echo "action_state=yellow" >> $env:GITHUB_ENV
           echo "${{ env.action_state }}"
 
-      - uses: actions/checkout@v4
+      - name: Resolve release tag
+        id: tag
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if ($env:EVENT_NAME -eq "repository_dispatch") {
+            $raw = $env:CLIENT_PAYLOAD_TAG
+          } else {
+            $raw = $env:REF_NAME
+          }
+          # 拒绝 CR/LF，防止向 GITHUB_OUTPUT 注入额外行
+          $raw = $raw -replace "[\r\n]", ""
+          "tag=$raw" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          # safe_tag：转义非法文件名字符，供产物重命名/artifact 名使用
+          #（workflow_dispatch 时 tag 为分支名，可能含 / 等字符）
+          $safe = $raw -replace '[/\\:<>*?"|]', '-'
+          "safe_tag=$safe" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - uses: actions/checkout@v6
         with:
+          # 用 test job 输出的不可变 commit SHA，确保与 test 校验的是同一源码
+          ref: ${{ needs.test.outputs.sha }}
           lfs: true
+          # 拉全量历史与 tag：repository_dispatch 触发时默认只拉单次提交，
+          # 后续 partial-sync-repo 需要本地 tag 执行 git rev-parse
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Materialize navigation grid data for update repositories
+        shell: pwsh
+        run: |
+          $navPath = "assets/nav-grid-data"
+          $indexEntry = git ls-files --stage -- $navPath
+          if (-not $indexEntry) {
+            Write-Host "Navigation grid submodule is not present in this release; skipping."
+            exit 0
+          }
+          if (-not $indexEntry.StartsWith("160000 ")) {
+            throw "$navPath exists in the index but is not a git submodule."
+          }
+
+          $navCommit = ($indexEntry -split '\s+')[1]
+          git submodule update --init -- $navPath
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to initialize $navPath."
+          }
+          git -C $navPath lfs pull
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to download Git LFS objects for $navPath."
+          }
+
+          $pointerFiles = Get-ChildItem -LiteralPath $navPath -File -Recurse | Where-Object {
+            $_.Length -le 200 -and
+            (Get-Content -LiteralPath $_.FullName -Raw -ErrorAction SilentlyContinue) -match '^version https://git-lfs.github.com/spec/v1'
+          }
+          if ($pointerFiles) {
+            $paths = ($pointerFiles.FullName -join ', ')
+            throw "Git LFS pointer files remain after pull: $paths"
+          }
+
+          Remove-Item -LiteralPath (Join-Path $navPath ".git") -Recurse -Force -ErrorAction SilentlyContinue
+          # 清单按原始字节校验 SHA-256，更新仓库检出时也必须禁用换行转换。
+          Set-Content -LiteralPath (Join-Path $navPath ".gitattributes") -Value "* -filter -diff -merge -text" -Encoding ascii
+          Set-Content -LiteralPath (Join-Path $navPath ".source-commit") -Value $navCommit -NoNewline -Encoding ascii
+          Write-Host "Prepared $navPath as ordinary Git files from $navCommit."
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Set UTF-8 encoding
-        run: |
-          set PYTHONIOENCODING=utf-8
-          set PYTHONLEGACYWINDOWSSTDIO=utf-8
-          echo PYTHONIOENCODING=utf-8 >> $GITHUB_ENV
 
-      - name: Install dependencies
+      - name: Install uv
         run: |
-          pip install -r requirements.txt
-          pip install polib
+          pip install uv==0.11.28 # 固定 uv 版本，与 uv.lock 生成版本一致
+          # 准备最小内联环境：只需 ok-script/pyappify 本体（依赖链为纯标准库），
+          # 避免 uv run 同步项目全量依赖（PySide6/opencv 等数百 MB）
+          uv venv .venv
+          uv pip install --python .venv --no-deps ok-script==3.0.34 pyappify==1.0.30
 
       - name: inline_ok_requirements #把ok-script加入源码, 从requirements.txt中删除以提高升级更新速度
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          python -m ok.update.inline_ok_requirements --tag ${{ github.ref_name }}
+          uv run --locked --no-sync python -m ok.update.inline_ok_requirements --tag "$env:RELEASE_TAG"
 
       - name: Sync Repositories # 同步部分代码(deploy.txt中), 合并tag中间更新日志, 到更新库, 以减少用户更新使用的git库大小
         id: sync   # Give the step an ID to access its outputs
@@ -117,18 +358,19 @@ jobs:
             https://cnb:${{ secrets.CNB_TOKEN }}@cnb.cool/ok-oldking/ok-ef-update.git
             https://AliceJump:${{ secrets.OK_GH }}@github.com/AliceJump/ok-ef-update.git
           sync_list: 'deploy.txt'
-          tag: ${{ github.ref_name }}
+          tag: ${{ steps.tag.outputs.tag }}
           gitignore_file: '.update_repo_gitignore'
           show_author: true #在更新日志中加入作者
 
   build:
-    needs: [test, sync]
+    needs: sync
     runs-on: windows-latest
     permissions:
       contents: read
 
     env:
       PYTHONIOENCODING: 'UTF-8'
+      PYTHONLEGACYWINDOWSSTDIO: 'UTF-8'
 
     strategy:
       matrix:
@@ -145,82 +387,170 @@ jobs:
           echo "action_state=yellow" >> $env:GITHUB_ENV
           echo "${{ env.action_state }}"
 
-      - uses: actions/checkout@v4
+      - name: Resolve release tag
+        id: tag
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if ($env:EVENT_NAME -eq "repository_dispatch") {
+            $raw = $env:CLIENT_PAYLOAD_TAG
+          } else {
+            $raw = $env:REF_NAME
+          }
+          # 拒绝 CR/LF，防止向 GITHUB_OUTPUT 注入额外行
+          $raw = $raw -replace "[\r\n]", ""
+          "tag=$raw" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          # safe_tag：转义非法文件名字符，供产物重命名/artifact 名使用
+          #（workflow_dispatch 时 tag 为分支名，可能含 / 等字符）
+          $safe = $raw -replace '[/\\:<>*?"|]', '-'
+          "safe_tag=$safe" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - uses: actions/checkout@v6
         with:
+          # 用 test job 输出的不可变 commit SHA，确保与 test 校验的是同一源码
+          ref: ${{ needs.test.outputs.sha }}
           lfs: true
+          # 拉全量历史与 tag：repository_dispatch 触发时默认只拉单次提交，
+          # 后续 partial-sync-repo 需要本地 tag 执行 git rev-parse
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Set UTF-8 encoding
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install uv
         run: |
-          set PYTHONIOENCODING=utf-8
-          set PYTHONLEGACYWINDOWSSTDIO=utf-8
-          echo PYTHONIOENCODING=utf-8 >> $GITHUB_ENV
+          pip install uv==0.11.28 # 固定 uv 版本，与 uv.lock 生成版本一致
+          # 准备最小内联环境：只需 ok-script/pyappify 本体（依赖链为纯标准库），
+          # 避免 uv run 同步项目全量依赖（PySide6/opencv 等数百 MB）
+          uv venv .venv
+          uv pip install --python .venv --no-deps ok-script==3.0.34 pyappify==1.0.30
+
+      - name: inline_ok_requirements #把ok-script加入源码, 从requirements.txt中删除以提高升级更新速度
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          uv run --locked --no-sync python -m ok.update.inline_ok_requirements --tag "$env:RELEASE_TAG"
 
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
           pip install polib
 
-      - name: inline_ok_requirements #把ok-script加入源码, 从requirements.txt中删除以提高升级更新速度
-        run: |
-          python -m ok.update.inline_ok_requirements --tag ${{ github.ref_name }}
-
       - name: Build with PyAppify Action
         id: build-app
         uses: ok-oldking/pyappify-action@master #使用pyappify打包exe
 
+      - name: Add version to build filenames
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.tag.outputs.safe_tag }}
+        run: |
+          $version = "$env:VERSION"
+          Get-ChildItem -Path pyappify_dist -File | ForEach-Object {
+            Rename-Item -LiteralPath $_.FullName -NewName "$($_.BaseName)-$version$($_.Extension)"
+          }
+
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
-          name: pyappify_dist
+          name: pyappify_dist-${{ steps.tag.outputs.safe_tag }}
           path: pyappify_dist/*
 
   release:
     needs: [build, sync]
     runs-on: windows-latest
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'repository_dispatch'
     permissions:
       contents: write
     steps:
+      - name: Resolve release tag
+        id: tag
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if ($env:EVENT_NAME -eq "repository_dispatch") {
+            $raw = $env:CLIENT_PAYLOAD_TAG
+          } else {
+            $raw = $env:REF_NAME
+          }
+          # 拒绝 CR/LF，防止向 GITHUB_OUTPUT 注入额外行
+          $raw = $raw -replace "[\r\n]", ""
+          "tag=$raw" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          # safe_tag：转义非法文件名字符，供产物重命名/artifact 名使用
+          #（workflow_dispatch 时 tag 为分支名，可能含 / 等字符）
+          $safe = $raw -replace '[/\\:<>*?"|]', '-'
+          "safe_tag=$safe" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
-          name: pyappify_dist
+          # 与 build job 上传的 safe_tag 名保持一致，避免 tag 含 / 时下载失败
+          name: pyappify_dist-${{ steps.tag.outputs.safe_tag }}
           path: pyappify_dist
+          digest-mismatch: warn
 
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
           draft: false
           body: |
             ###  更新日志 ${{ needs.sync.outputs.start_tag }} -> ${{ needs.sync.outputs.end_tag }}:
               ${{ needs.sync.outputs.changes_with_asterisk }}
             ### 下载包说明
-              * [ok-ef-win32-China-setup.exe](https://github.com/AliceJump/ok-end-field/releases/download/${{ github.ref_name }}/ok-ef-win32-China-setup.exe) 完整安装包, 更新使用阿里云+腾讯CNB.
-              * [ok-ef-win32-Global-setup.exe](https://github.com/AliceJump/ok-end-field/releases/download/${{ github.ref_name }}/ok-ef-win32-Global-setup.exe) full package with dependencies, using GitHub and PyPi as update source
-              * 不要下载ok-ef-win32.zip,和SourceCode.zip, Do Not Download the SourceCode, ok-ef-win32.zip
+              * [ok-ef-win32-China-setup-${{ steps.tag.outputs.safe_tag }}.exe](https://github.com/AliceJump/ok-end-field/releases/download/${{ steps.tag.outputs.tag }}/ok-ef-win32-China-setup-${{ steps.tag.outputs.safe_tag }}.exe) 完整安装包, 更新使用阿里云+腾讯CNB.
+              * [ok-ef-win32-Global-setup-${{ steps.tag.outputs.safe_tag }}.exe](https://github.com/AliceJump/ok-end-field/releases/download/${{ steps.tag.outputs.tag }}/ok-ef-win32-Global-setup-${{ steps.tag.outputs.safe_tag }}.exe) full package with dependencies, using GitHub and PyPi as update source
+              * 不要下载ok-ef-win32-${{ steps.tag.outputs.safe_tag }}.zip,和SourceCode.zip, Do Not Download the SourceCode, ok-ef-win32-${{ steps.tag.outputs.safe_tag }}.zip
             ### 如果无法下载或下载慢, 可以使用其他下载源
               * [Mirror酱下载渠道](https://mirrorchyan.com/zh/projects?rid=ok-end-field&source=ok-ef-release), 国内网页直链, 下载需要购买CD-KEY, 已有Mirror酱CD-KEY可免费下载
               * [OneDrive](https://1drv.ms/f/c/0c7567d06cc5b5f3/IgAudOtrzHPVT6sJgWeWSiByAZNvwAzcehIdj3hEcprRlP0)
-              * [夸克网盘](https://pan.quark.cn/s/418018ddf7a0), 免费, 但需要注册并下载夸克网盘客户端
+              * [夸克网盘](https://pan.quark.cn/s/24433f3febc1), 免费, 但需要注册并下载夸克网盘客户端
               * [百度网盘](https://pan.baidu.com/s/1rxLRLkSx34xIL-nGib04sg?pwd=479z), 免费, 但需要注册并下载百度网盘客户端, 提取码: 479z
           files: pyappify_dist/**
 
   trigger_mirrorchyan:
     needs: release
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'repository_dispatch'
     permissions:
       actions: write
       contents: read
+
     steps:
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            raw="$CLIENT_PAYLOAD_TAG"
+          else
+            raw="$REF_NAME"
+          fi
+          # 拒绝 CR/LF，防止向 GITHUB_OUTPUT 注入额外行
+          raw="${raw//$'\r'/}"
+          raw="${raw//$'\n'/}"
+          echo "tag=$raw" >> "$GITHUB_OUTPUT"
+
       - name: Trigger MirrorChyanUploading
         shell: bash
         run: |
-          gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_uploading.yml -f tag=${{ github.ref_name }}
-          gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_release_note.yml -f tag=${{ github.ref_name }}
+          gh workflow run --repo "$GITHUB_REPOSITORY" mirrorchyan_uploading.yml -f tag="$RELEASE_TAG"
+          gh workflow run --repo "$GITHUB_REPOSITORY" mirrorchyan_release_note.yml -f tag="$RELEASE_TAG"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}

@@ -1,0 +1,35 @@
+{
+  "character": "骏卫",
+  "character_key": "pogranichnik",
+  "element": "物理",
+  "stars": null,
+  "weapon": {
+    "name": "不知归",
+    "level_max": 90,
+    "skill_rank": 9,
+    "source": "官方游戏内武器推荐（森空岛WIKI）",
+    "evidence_level": 1,
+    "note": "官方游戏内武器推荐（森空岛WIKI 干员页），武器页反向互证=一致"
+  },
+  "matrix": {
+    "name": "无瑕基质·流转",
+    "source": "官方武器页「推荐武器基质」",
+    "evidence_level": 1,
+    "note": "基质词条=武器技能等级提升（wiki.gg），面板取武器技能 Rank9 满级值"
+  },
+  "equipment": {
+    "set_main": "拓荒装备组",
+    "set_off": null,
+    "pieces": [
+      "拓荒护服",
+      "拓荒纤维手套·壹型",
+      "拓荒供氧栓",
+      "动火用电力匣"
+    ],
+    "level_max": 70,
+    "refinement_max": 3,
+    "source": "EndSync 社区汇总",
+    "evidence_level": 2,
+    "note": "拓荒 5/9，同四件 3/9"
+  }
+}

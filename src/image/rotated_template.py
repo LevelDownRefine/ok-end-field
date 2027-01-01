@@ -1,11 +1,37 @@
-from typing import Tuple, Optional, List
-import math
+import os
+import threading
+from collections import OrderedDict
+
 import cv2
 import numpy as np
-import os
-
 
 ARROW_TEMPLATE_FILENAME = "arrow.png"
+
+# 量化精度
+_SCALE_FACTOR = 10000  # 4 位小数
+_ANGLE_FACTOR = 1000  # 3 位小数（deg）
+
+
+def _quantize_scale(scale: float) -> int:
+    """将浮点缩放量化为整数 key，避免浮点字典键误差。"""
+    return round(float(scale) * _SCALE_FACTOR)
+
+
+def _dequantize_scale(scale_q: int) -> float:
+    return scale_q / _SCALE_FACTOR
+
+
+def _quantize_angle(angle: float) -> int:
+    """归一化到 [0,360) 后量化为整数 key。"""
+    return round(float(angle % 360) * _ANGLE_FACTOR)
+
+
+def _dequantize_angle(angle_q: int) -> float:
+    return angle_q / _ANGLE_FACTOR
+
+
+def _is_identity_scale(scale: float) -> bool:
+    return abs(float(scale) - 1.0) < 1e-9
 
 
 def _to_rgba(img: np.ndarray) -> np.ndarray:
@@ -21,13 +47,19 @@ def _to_rgba(img: np.ndarray) -> np.ndarray:
     raise ValueError(f"Unsupported image shape: {img.shape}")
 
 
-def _safe_roi(img: np.ndarray, x: int, y: int, w: int, h: int) -> Optional[np.ndarray]:
+def _safe_roi(
+    img: np.ndarray,
+    x: float | int,
+    y: float | int,
+    w: float | int,
+    h: float | int,
+) -> np.ndarray | None:
     """安全 ROI 提取：正常返回 view，越界时 padding copy"""
     H, W = img.shape[:2]
-    x0 = int(round(x))
-    y0 = int(round(y))
-    x1 = x0 + int(round(w))
-    y1 = y0 + int(round(h))
+    x0 = round(x)
+    y0 = round(y)
+    x1 = x0 + round(w)
+    y1 = y0 + round(h)
 
     if x1 <= 0 or y1 <= 0 or x0 >= W or y0 >= H:
         return None
@@ -53,20 +85,20 @@ def _safe_roi(img: np.ndarray, x: int, y: int, w: int, h: int) -> Optional[np.nd
 
 
 def _scale_template(template_rgba: np.ndarray, scale: float) -> np.ndarray:
-    if abs(scale - 1.0) < 1e-9:
+    if _is_identity_scale(scale):
         return template_rgba
     h, w = template_rgba.shape[:2]
-    new_h = max(1, int(round(h * scale)))
-    new_w = max(1, int(round(w * scale)))
+    new_h = max(1, round(h * scale))
+    new_w = max(1, round(w * scale))
 
-    rgb_scaled = cv2.resize(template_rgba[:, :, :3], (new_w, new_h), cv2.INTER_LINEAR)
-    alpha_scaled = cv2.resize(template_rgba[:, :, 3], (new_w, new_h), cv2.INTER_NEAREST)
+    rgb_scaled = cv2.resize(template_rgba[:, :, :3], (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+    alpha_scaled = cv2.resize(template_rgba[:, :, 3], (new_w, new_h), interpolation=cv2.INTER_NEAREST)
 
-    return cv2.merge([rgb_scaled, alpha_scaled])
+    return np.dstack([rgb_scaled, alpha_scaled])
 
 
-def _scale_point(point: Tuple[float, float], scale: float) -> Tuple[float, float]:
-    if abs(scale - 1.0) < 1e-9:
+def _scale_point(point: tuple[float, float], scale: float) -> tuple[float, float]:
+    if _is_identity_scale(scale):
         return point
     return (point[0] * scale, point[1] * scale)
 
@@ -77,11 +109,11 @@ class ArrowAngleMatcher:
     """
 
     def __init__(
-            self,
-            template_path: str | None = None,
-            template_center: Tuple[int, int] = None,
-            benchmark_width: int = 2560,
-            max_cache_scales: int = 12,
+        self,
+        template_path: str | None = None,
+        template_center: tuple[int, int] | None = None,
+        benchmark_width: int = 2560,
+        max_cache_scales: int = 12,
     ):
 
         # 加载模板
@@ -115,52 +147,51 @@ class ArrowAngleMatcher:
 
         self.benchmark_width = benchmark_width
         self.max_cache_scales = max_cache_scales
+        self._lock = threading.RLock()
 
-        # 缓存
-        self._scaled_template_cache = {}  # scale_key -> (tpl_rgba_scaled, center_scaled)
-        self._scaled_access = []  # LRU
-        self._rotation_cache = {}  # (scale_key, angle_norm) -> (bgr_cropped, alpha_255, bbox, rel_center)
-
-    def _get_scale_key(self, scale: float) -> float:
-        return round(scale, 4)
-
-    def _normalize_angle(self, angle: float) -> float:
-        return float(angle % 360)
+        # LRU 缓存
+        # scale_q(int) -> (tpl_rgba_scaled, center_scaled)
+        self._scaled_template_cache: OrderedDict[int, tuple[np.ndarray, tuple[float, float]]] = OrderedDict()
+        # (scale_q, angle_q) -> (bgr_cropped, alpha_255, bbox, rel_center)
+        self._rotation_cache: dict[
+            tuple[int, int], tuple[np.ndarray, np.ndarray, tuple[int, int, int, int], tuple[float, float]]
+        ] = {}
 
     def _get_scaled_template(self, scale: float):
-        scale_key = self._get_scale_key(scale)
-        if scale_key in self._scaled_template_cache:
-            if scale_key in self._scaled_access:
-                self._scaled_access.remove(scale_key)
-            self._scaled_access.append(scale_key)
-            return self._scaled_template_cache[scale_key]
+        """获取缩放模板，内部使用量化整数 key 实现 LRU。"""
+        scale_q = _quantize_scale(scale)
+        if scale_q in self._scaled_template_cache:
+            self._scaled_template_cache.move_to_end(scale_q)
+            return self._scaled_template_cache[scale_q]
 
-        tpl_rgba = _scale_template(self.tpl_rgba_orig, scale)
-        center = _scale_point(self.template_center_orig, scale)
+        scale_eff = _dequantize_scale(scale_q)
+        tpl_rgba = _scale_template(self.tpl_rgba_orig, scale_eff)
+        center = _scale_point(self.template_center_orig, scale_eff)
 
-        self._scaled_template_cache[scale_key] = (tpl_rgba, center)
-        self._scaled_access.append(scale_key)
-
+        self._scaled_template_cache[scale_q] = (tpl_rgba, center)
         # LRU 清理
         if len(self._scaled_template_cache) > self.max_cache_scales:
-            oldest = self._scaled_access.pop(0)
-            del self._scaled_template_cache[oldest]
-            self._rotation_cache = {k: v for k, v in self._rotation_cache.items() if k[0] != oldest}
+            oldest_q, _ = self._scaled_template_cache.popitem(last=False)
+            # 同步清理该 scale 下的所有旋转缓存
+            self._rotation_cache = {k: v for k, v in self._rotation_cache.items() if k[0] != oldest_q}
 
         return tpl_rgba, center
 
-    def _ensure_cache_for_scale_angle(self, scale_key: float, angle: float):
-        """确保某个角度的旋转结果已缓存"""
-        angle_norm = self._normalize_angle(angle)
-        cache_key = (scale_key, angle_norm)
+    def _ensure_cache_for_scale_angle(self, scale: float, angle: float):
+        """确保某个角度的旋转结果已缓存；scale 可为原始浮点或已量化值。"""
+        # 兼容调用方传入已量化的 scale_key(float) 或原始 scale
+        scale_q = _quantize_scale(scale)
+        angle_q = _quantize_angle(angle)
+        cache_key = (scale_q, angle_q)
 
         if cache_key in self._rotation_cache:
             return
 
-        tpl_rgba, template_center = self._get_scaled_template(scale_key)  # 注意这里传入 scale_key 而非 scale
+        tpl_rgba, template_center = self._get_scaled_template(scale)
         th, tw = tpl_rgba.shape[:2]
+        angle_eff = _dequantize_angle(angle_q)
 
-        M = cv2.getRotationMatrix2D(template_center, angle_norm, 1.0)
+        M = cv2.getRotationMatrix2D(template_center, angle_eff, 1.0)
 
         rotated_bgr = cv2.warpAffine(
             tpl_rgba[:, :, :3], M, (tw, th), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0
@@ -171,7 +202,7 @@ class ArrowAngleMatcher:
 
         # 基于 alpha 计算紧致 bbox
         alpha_mask = rotated_alpha_chan > 8
-        ys, xs = np.where(alpha_mask)
+        ys, xs = np.nonzero(alpha_mask)
 
         if ys.size == 0:
             bgr_cropped = rotated_bgr
@@ -181,32 +212,36 @@ class ArrowAngleMatcher:
         else:
             y0, y1 = ys.min(), ys.max()
             x0, x1 = xs.min(), xs.max()
-            bgr_cropped = rotated_bgr[y0: y1 + 1, x0: x1 + 1].copy()
-            alpha_mask_final = ((rotated_alpha_chan[y0: y1 + 1, x0: x1 + 1] > 8) * 255).astype(np.uint8)
+            bgr_cropped = rotated_bgr[y0 : y1 + 1, x0 : x1 + 1].copy()
+            alpha_mask_final = ((rotated_alpha_chan[y0 : y1 + 1, x0 : x1 + 1] > 8) * 255).astype(np.uint8)
             rel_center = (template_center[0] - x0, template_center[1] - y0)
             bbox = (x0, y0, x1 - x0 + 1, y1 - y0 + 1)
 
         self._rotation_cache[cache_key] = (bgr_cropped, alpha_mask_final, bbox, rel_center)
 
-    def _get_angles_with_wrap(self, center_angle: float, radius: float, step: float) -> List[float]:
-        """生成环绕角度列表"""
-        angles = []
-        a = center_angle - radius
-        while a <= center_angle + radius + 1e-6:
-            angles.append(self._normalize_angle(a))
-            a += step
-        return sorted(set(angles))
+    def _get_angles_with_wrap(self, center_angle: float, radius: float, step: float) -> list[float]:
+        """生成环绕角度列表，量化去重后排序。"""
+        n = round(2 * radius / step) + 1
+        raw = [center_angle - radius + i * step for i in range(n)]
+        # 量化去重（处理浮点累积误差与跨 0/360 边界）
+        seen: dict[int, float] = {}
+        for a in raw:
+            q = _quantize_angle(a)
+            if q not in seen:
+                seen[q] = _dequantize_angle(q)
+        return sorted(seen.values())
 
     def _search(
-            self, tgt: np.ndarray, center: Tuple[float, float], scale_key: float, angles: List[float]
-    ) -> Tuple[float, float]:
+        self, tgt: np.ndarray, center: tuple[float, float], scale: float, angles: list[float]
+    ) -> tuple[float, float]:
         """在给定角度列表中搜索最佳匹配"""
         best_angle = 0.0
         best_score = -float("inf")
+        scale_q = _quantize_scale(scale)
 
         for ang in angles:
-            ang_norm = self._normalize_angle(ang)
-            cache_key = (scale_key, ang_norm)
+            angle_q = _quantize_angle(ang)
+            cache_key = (scale_q, angle_q)
 
             if cache_key not in self._rotation_cache:
                 continue
@@ -219,6 +254,8 @@ class ArrowAngleMatcher:
             target_patch = _safe_roi(tgt, tx, ty, rw, rh)
             if target_patch is None:
                 continue
+            if target_patch.ndim == 2:
+                target_patch = cv2.cvtColor(target_patch, cv2.COLOR_GRAY2BGR)
 
             try:
                 res = cv2.matchTemplate(target_patch[:, :, :3], rotated_bgr, cv2.TM_CCORR_NORMED, mask=mask)
@@ -226,19 +263,31 @@ class ArrowAngleMatcher:
             except Exception:
                 score = -1.0
 
+            ang_eff = _dequantize_angle(angle_q)
             if score > best_score:
-                best_angle = ang_norm
+                best_angle = ang_eff
                 best_score = score
 
         return best_angle, best_score if best_score > -float("inf") else 0.0
 
-    def match(self, screenshot: np.ndarray, center: Tuple[float, float], two_stage: bool = True) -> Tuple[float, float]:
+    def match(self, screenshot: np.ndarray, center: tuple[float, float], two_stage: bool = True) -> tuple[float, float]:
         """主匹配接口"""
-        tgt = _to_rgba(screenshot)
+        with self._lock:
+            return self._match(screenshot, center, two_stage)
+
+    def _match(self, screenshot, center, two_stage):
+        if screenshot is None or screenshot.ndim not in (2, 3):
+            raise ValueError("invalid arrow screenshot")
+        if not all(screenshot.shape[:2]):
+            raise ValueError("Empty screenshot")
+        if screenshot.ndim == 3 and screenshot.shape[2] not in (3, 4):
+            raise ValueError(f"Unsupported image shape: {screenshot.shape}")
+        # Matching uses BGR only. Read small ROI views instead of converting or
+        # copying the entire screenshot; grayscale conversion is also ROI-only.
+        tgt = screenshot
         H, W = tgt.shape[:2]
 
         scale = W / self.benchmark_width
-        scale_key = self._get_scale_key(scale)
 
         # 标准化中心点
         cx, cy = center
@@ -250,9 +299,9 @@ class ArrowAngleMatcher:
         # 粗搜索
         coarse_angles = [float(a) for a in range(0, 360, 10)]
         for ang in coarse_angles:
-            self._ensure_cache_for_scale_angle(scale_key, ang)
+            self._ensure_cache_for_scale_angle(scale, ang)
 
-        best_angle, best_score = self._search(tgt, center, scale_key, coarse_angles)
+        best_angle, best_score = self._search(tgt, center, scale, coarse_angles)
 
         if not two_stage or best_score < 0.3:  # 阈值可根据实际情况调整
             return best_angle, best_score
@@ -260,134 +309,10 @@ class ArrowAngleMatcher:
         # 精搜索
         fine_angles = self._get_angles_with_wrap(best_angle, 10.0, 0.5)
         for ang in fine_angles:
-            self._ensure_cache_for_scale_angle(scale_key, ang)
+            self._ensure_cache_for_scale_angle(scale, ang)
 
-        fine_angle, fine_score = self._search(tgt, center, scale_key, fine_angles)
+        fine_angle, fine_score = self._search(tgt, center, scale, fine_angles)
 
         if fine_score > best_score:
             return fine_angle, fine_score
         return best_angle, best_score
-
-
-# ====================== 兼容旧接口 ======================
-def rotated_template_match(
-        target_image: np.ndarray,
-        template_image: np.ndarray,
-        target_center: Tuple[float, float],
-        template_center: Tuple[float, float],
-        angle_start: float = 0.0,
-        angle_end: float = 360.0,
-        angle_step: float = 5.0,
-        roi: Optional[Tuple[int, int, int, int]] = None,
-        method: int = cv2.TM_CCORR_NORMED,
-        template_scale: float = 1.0,
-) -> Tuple[float, float, Optional[Tuple[float, float]]]:
-    """
-    通用旋转模板匹配函数（兼容旧接口）
-    
-    参数:
-      target_image: 目标图像 (BGR/RGBA/Grayscale)
-      template_image: 模板图像 (BGR/RGBA/Grayscale)
-      target_center: 目标中心 (cx, cy)，支持绝对坐标或 [0..1] 归一化
-      template_center: 模板中心 (cx, cy)，支持绝对坐标或 [0..1] 归一化
-      angle_start: 搜索起始角度
-      angle_end: 搜索结束角度
-      angle_step: 搜索步长
-      roi: 可选的搜索 ROI (x, y, w, h)
-      method: OpenCV 匹配方法，默认 TM_CCORR_NORMED
-      template_scale: 模板缩放因子
-    
-    返回: (best_angle, best_score, best_position)
-    """
-    tgt = _to_rgba(target_image)
-    tpl = _to_rgba(template_image)
-
-    # 按缩放系数调整模板
-    if abs(template_scale - 1.0) > 1e-6:
-        tpl = _scale_template(tpl, template_scale)
-        template_center = _scale_point(template_center, template_scale)
-
-    # ROI 处理
-    if roi is not None:
-        x, y, w, h = roi
-        tgt = _safe_roi(tgt, x, y, w, h)
-        if tgt is None:
-            return 0.0, 0.0, None
-        # 调整目标中心相对于 ROI
-        target_center = (target_center[0] - x, target_center[1] - y)
-
-    th, tw = tpl.shape[:2]
-    best_angle = 0.0
-    best_score = -float("inf")
-    best_pos = None
-
-    # 转换中心为绝对坐标
-    H, W = tgt.shape[:2]
-    tx, ty = target_center
-    if isinstance(tx, float) and 0.0 <= tx <= 1.0 and isinstance(ty, float) and 0.0 <= ty <= 1.0:
-        tx, ty = tx * W, ty * H
-
-    # 遍历所有角度
-    for angle in np.arange(angle_start, angle_end + angle_step / 2, angle_step):
-        angle_norm = float(angle % 360)
-
-        # 完成旋转
-        M = cv2.getRotationMatrix2D(template_center, angle_norm, 1.0)
-        rotated_bgr = cv2.warpAffine(
-            tpl[:, :, :3], M, (tw, th), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0
-        )
-        rotated_alpha = cv2.warpAffine(
-            tpl[:, :, 3], M, (tw, th), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=0
-        )
-
-        # 提取 bbox
-        alpha_mask = rotated_alpha > 8
-        ys, xs = np.where(alpha_mask)
-
-        if ys.size == 0:
-            continue
-
-        y0, y1 = ys.min(), ys.max()
-        x0, x1 = xs.min(), xs.max()
-
-        rotated_bgr_crop = rotated_bgr[y0: y1 + 1, x0: x1 + 1].copy()
-        alpha_mask_crop = ((rotated_alpha[y0: y1 + 1, x0: x1 + 1] > 8) * 255).astype(np.uint8)
-        rel_center = (template_center[0] - x0, template_center[1] - y0)
-
-        # 计算搜索位置
-        search_x = tx - rel_center[0]
-        search_y = ty - rel_center[1]
-
-        # 提取目标 ROI
-        target_patch = _safe_roi(tgt, search_x, search_y, x1 - x0 + 1, y1 - y0 + 1)
-        if target_patch is None:
-            continue
-
-        try:
-            res = cv2.matchTemplate(target_patch[:, :, :3], rotated_bgr_crop, method, mask=alpha_mask_crop)
-            score = float(res[0, 0])
-        except Exception:
-            score = -1.0
-
-        if score > best_score:
-            best_angle = angle_norm
-            best_score = score
-            best_pos = (search_x, search_y)
-
-    return best_angle, best_score if best_score > -float("inf") else 0.0, best_pos
-
-
-def get_arrow_angle(
-        screenshot: np.ndarray,
-        center: tuple,
-        template_path: str | None = None,
-        template_center: tuple = (12, 12),
-        angle_start: float = 0.0,
-        angle_end: float = 360.0,
-        angle_step: float = 5.0,
-        benchmark_width: int = 2560,
-) -> Tuple[float, float]:
-    matcher = ArrowAngleMatcher(
-        template_path=template_path, template_center=template_center, benchmark_width=benchmark_width
-    )
-    return matcher.match(screenshot, center, two_stage=True)

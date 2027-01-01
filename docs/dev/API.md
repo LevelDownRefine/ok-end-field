@@ -1,6 +1,6 @@
 # ok-ef API 参考
 
-返回：[文档索引](../README.md) / [README](../../README.md)
+返回：[文档索引](../zh-CN/index.md) / [README](https://github.com/AliceJump/ok-end-field/blob/master/README.md)
 
 本文只记录 **ok-end-field 自己定义并由任务复用的接口**。`ocr`、`wait_ocr`、`wait_feature`、`wait_until`、`back`、`sleep`、`send_key` 等框架接口来自 `ok-script`，其完整参数和返回类型应以当前安装版本为准，不在此复制。
 
@@ -8,8 +8,11 @@
 
 - 基类组合：[BaseEfTask.py](../../src/core/BaseEfTask.py)
 - 核心能力：[src/core/base_mixin/](../../src/core/base_mixin/)
-- 业务能力：[src/tasks/mixin/](../../src/tasks/mixin/)
-- 配置：[global_config_store.py](../../src/core/global_config_store.py)、[BattleConfig.py](../../src/core/BattleConfig.py)、[KeyConfig.py](../../src/interaction/KeyConfig.py)
+- 通用业务能力：[src/tasks/mixin/](../../src/tasks/mixin/)
+- 导航领域能力：[src/tasks/navigation/](../../src/tasks/navigation/)
+- 运行时状态：[src/runtime_state/](../../src/runtime_state/)
+- 导航：[src/nav/](../../src/nav/)
+- 配置：[global_config_store.py](../../src/core/global_config_store.py)、[NavConfig.py](../../src/core/NavConfig.py)、[BattleConfig.py](../../src/core/BattleConfig.py)、[KeyConfig.py](../../src/interaction/KeyConfig.py)
 
 ## 1. BaseEfTask 与 MRO
 
@@ -34,6 +37,7 @@ BaseEfTask
 ```text
 BattleMixin ────────────────> BaseEfTask
 MapMixin ───────────────────> BaseEfTask
+RuntimeStateMixin ──────────> 协作 Mixin
 NavigationMixin ────────────> BaseEfTask
 ├── LiaisonMixin
 └── ZipLineMixin
@@ -80,7 +84,23 @@ button = self.box_of_screen_scaled(1920, 1080, 1600, 900, 1800, 1020)
 
 `ScreenPosition` 当前提供：`top_left`、`top_right`、`bottom_left`、`bottom_right`、`bottom_right_quarter`、`left`、`right`、`top`、`bottom`、`center`，以及 `nav_b/nav_c/nav_esc/nav_panel`、`interact_pick_f`、`combat_skill_1..4`、`combat_ult_1..4`、`combat_default_link_skill`、`combat_skill_bar`、`combat_ult_bar`。
 
-### 1.2 特征匹配
+### 1.2 运行时状态
+
+业务任务通过 `RuntimeStateMixin` 读取跨任务实时状态，不要直接消费 WS 队列或直接
+调用定位所有者的内部采样方法。
+
+```text
+def world_pose(*, frame=None, max_age=1.0, refresh=True, now=None) -> dict | None
+def wait_world_pose(predicate=None, *, frame=None, max_age=1.0, timeout=10.0, tick=0.1)
+def runtime_state(topic, *, max_age=None, now=None) -> dict | None
+def publish_runtime_state(topic, value, *, source="", ttl=None, now=None)
+```
+
+`world_pose()` 会通过控制面请求应用级 `WorldPoseService` 采样一帧并发布
+`RuntimeTopic.WORLD_POSE`。返回 `None` 表示没有快照或快照已超过 `max_age`。
+完整主题和扩展规则见[运行时状态总线](运行时状态总线.md)。
+
+### 1.3 特征匹配
 
 定义于 `src/core/base_mixin/runtime_mixin.py`。
 
@@ -109,7 +129,7 @@ def find_one(
 - `feature=` 是 `feature_name=` 的别名。
 - `find_feature` 接受单个特征或 `list/tuple`；每个名称都会先经过分辨率适配。
 - 返回语义沿用框架：`find_feature` 返回结果列表，`find_one` 返回首个结果或空值。
-- 未显式传 `box` 时，框架可使用 `assets/coco_annotations.json` 的标注区域及 `src/config.py` 中的默认 variance/threshold。
+- 未显式传 `box` 时，框架可使用 `assets/templates/` 文件名中的位置和切图尺寸及 `src/config.py` 中的默认 variance/threshold。
 
 ```python
 from src.data.FeatureList import FeatureList as fL
@@ -148,7 +168,7 @@ def wait_click_feature(
 
 命中后点击框内相对位置，成功返回 `True`，未命中且不抛异常时返回 `False`。`alt=True` 走 `click_with_alt`。
 
-### 1.3 OCR 与登录截图
+### 1.4 OCR 与登录截图
 
 普通 `ocr`、`wait_ocr` 来自 `ok-script`。项目覆盖了点击等待和登录截图入口：
 
@@ -162,7 +182,7 @@ def wait_click_ocr(
 )
 ```
 
-它调用 `wait_ocr`，命中后点击并返回 OCR 结果；否则记录日志并返回 `None`。注意：`recheck_time > 0` 当前会固定等待 1 秒后重新 OCR，而不是使用该数值作为等待秒数。
+它调用 `wait_ocr`，命中后点击并返回 OCR 结果；否则记录日志并返回 `None`。注意：`recheck_time > 0` 时会等待 `recheck_time` 秒后重新 OCR，以新坐标再执行点击。
 
 ```text
 def login_screenshot(self, need_active=True)
@@ -173,22 +193,11 @@ def login_ocr(
     target_height=0, use_grayscale=False, log=False,
     frame_processor=None, lib="default", need_active=True,
 )
-
-def login_find_feature(
-    self, feature=None, horizontal_variance=0, vertical_variance=0,
-    threshold=0, use_gray_scale=False,
-    x=-1, y=-1, to_x=-1, to_y=-1, width=-1, height=-1,
-    box=None, canny_lower=0, canny_higher=0,
-    frame_processor=None, template=None,
-    match_method=cv2.TM_CCOEFF_NORMED, screenshot=False,
-    mask_function=None, frame=None, limit=0, target_height=0,
-    need_active=True,
-)
 ```
 
-这些入口使用 Win32 屏幕捕获绕过登录界面无法由常规 WGC 帧可靠捕获的问题。`login_find_feature` 总会获取新的登录截图，传入的 `frame` 不会成为最终识别帧。
+这些入口使用 Win32 屏幕捕获绕过登录界面无法由常规 WGC 帧可靠捕获的问题。
 
-### 1.4 点击、按键和移动
+### 1.5 点击、按键和移动
 
 ```text
 def click(
@@ -231,7 +240,6 @@ def move_keys(self, keys, duration, need_back=False)
 
 ```text
 def dodge_forward(self, pre_hold=0.004, dodge_down_time=0.003, after_sleep=0.005)
-def dodge_backward(self, pre_hold=0.004, dodge_down_time=0.003, after_sleep=0.005)
 
 def move_to_target_once(
     self, ocr_obj, max_step=100, min_step=20,
@@ -241,11 +249,11 @@ def move_to_target_once(
 
 步长、减速半径和死区会按当前分辨率缩放。
 
-### 1.5 场景与 UI
+### 1.6 场景与 UI
 
 ```text
 def is_main(self, esc=False, need_active=True) -> bool
-def ensure_main(self, esc=True, time_out=90, after_sleep=2, need_active=True)
+def ensure_main(self, esc=True, time_out=90, after_sleep=0)
 def in_world(self)
 def in_combat_world(self)
 ```
@@ -254,6 +262,7 @@ def in_combat_world(self)
 - `in_combat_world` 通过 `top_left_tab` 特征判断战斗场景；它不是“非战斗大世界”判断。
 - `is_main` 会依次尝试大世界检测、登录奖励/月卡弹窗处理、已知确认弹窗和 OCR 规则；`esc=True` 时最后按返回。
 - `ensure_main` 反复调用 `is_main`，默认超时为 90 秒，失败抛异常。
+- 浏览器设备沿用相同的主界面识别、恢复和超时逻辑，返回键及点击经浏览器交互层发送。
 
 ```text
 def ensure_map(self, addtional_feature=None, time_out=30)
@@ -277,7 +286,7 @@ def safe_back(self, match=None, feature=None, box=None,
 
 至少提供 `match` 或 `feature`；目标未出现时持续返回，成功返回 `True`，总超时返回 `False`。
 
-### 1.6 YOLO
+### 1.7 YOLO
 
 ```text
 def yolo_detect(
@@ -285,7 +294,6 @@ def yolo_detect(
     detections=None, model_key=None,
 ) -> list[Box]
 
-def list_yolo_models(self) -> list[str]
 def list_yolo_targets(self, model_key: str | None = None) -> list[str]
 def set_yolo_model(self, model_key: str)
 def release_yolo_detector(self)
@@ -336,6 +344,8 @@ map_key = hotkeys.get("Map Key", "m")
 | `Game Hotkey Config` | 通用、工业、战斗键位 |
 | `Battle Config` | `DEFAULT_BATTLE_CONFIG` 战斗参数 |
 | `Ensure Main Once Action Sleep` | `SingleActionWithDelay` |
+| `Zip Line Config` | 送货/淤积点滑索路线与滚动设置 |
+| `Nav Config` | 小地图定位真值、分辨率档位比例尺与轴映射 |
 
 `get_global_config(name)` 返回持久化 `ok.util.config.Config`。未知名称只有在已加载配置中能找到对应键时才回退返回该配置，否则抛 `RuntimeError`。全局配置页由 `get_all_visible_configs()` 和 `GlobalConfigTab` 构建。
 
@@ -366,9 +376,9 @@ def get_battle_config(self, key: str, default=None)
 `BattleMixin` 的读取顺序：
 
 1. `BattleConfigManager` 从全局 `Battle Config` 取值。
-2. 任务配置 `战斗配置` 为 `使用全局配置` 时直接返回全局值。
-3. 为 `使用独立配置` 时读取当前任务配置，以全局值兜底。
-4. `AccountOverrideMixin` 绑定后的 `self.config.get` 可再按当前稳定账号 ID 应用账号任务覆盖；账号覆盖优先级最高。
+2. 任务配置 `使用独立配置` 为关闭（False）时直接返回全局值。此时账号任务覆盖不会生效。
+3. 为开启（True）时读取当前任务配置，以全局值兜底。
+4. `AccountOverrideMixin` 绑定后的 `self.config.get` 可再按当前稳定账号 ID 应用账号任务覆盖；账号覆盖仅在 `使用独立配置=True` 时为最高优先级。
 
 账号上下文通过以下接口设置：
 
@@ -398,7 +408,7 @@ def is_combat_ended(self)
 def wait_in_combat(self, time_out=3, click=False)
 def get_skill_bar_count(self)
 def ocr_lv(self)
-def use_ult(self, ult_sequence: str = None)
+def use_ult(self, ult_sequence: str = None, wait_for_team_recovery: bool = True)
 def use_link_skill(self)
 def approach_enemy(self)
 def auto_battle(self, no_battle: bool = False)
@@ -406,10 +416,10 @@ def auto_battle(self, no_battle: bool = False)
 
 关键语义：
 
-- `in_team` 要求四个 `skill_1..4` 中至少三个特征存在。
+- `in_team` 从首个框开始匹配 `skill_1`，随后再命中一个连续技能即确认队伍状态（至少 2 个特征；`skill_1` 位于最后一个框时为单人队伍，1 个即可）。
 - `in_combat` 要求技能条数量达到阈值、处于队伍且没有等级 UI。
 - `is_combat_ended` 要求内部退出条件连续命中两次；该条件是“出现等级 UI 或不在队伍”。
-- `use_ult(None)` 按 `1..4` 寻找可用终极技；传值时只尝试该角色。返回是否释放成功。
+- `use_ult(None)` 按 `1..4` 寻找可用终极技；传值时只尝试该角色。`wait_for_team_recovery` 只影响 Alt 释放路径：`False` 可显式跳过头像消失/恢复同步等待，默认 `True`。当前 `TimedCombatLogic` 同样传 `True`，因此时间排轴会保留该 HUD 恢复等待；长按释放路径无论该参数取值都保留原同步等待。返回是否释放成功。
 - `use_link_skill` 仅在识别到连携技特征后发送配置化战斗键 `e`。
 - `auto_battle` 每轮委托 `AutoCombatLogic.run`，全局保护超时 420 秒；`no_battle=True` 传给战斗逻辑，使其等待而不主动战斗。成功/失败返回布尔值。
 - 战斗结束并非通过 YOLO 单一判断；当前循环还结合战斗时间和 `battle_space_left`/`b` 特征。
@@ -417,19 +427,19 @@ def auto_battle(self, no_battle: bool = False)
 ### 3.2 MapMixin
 
 ```text
-from src.tasks.mixin.map_mixin import MapMixin
+from src.tasks.navigation.mixin.map_mixin import MapMixin
 
-def task_to_transfer_point(self, test_target_box=None, search_box_resolver=None)
+def task_to_transfer_point(self, need_location_list=None)
 def clear_icon_in_map(self, need_reserve_icon_name=None, ocr=False)
-def to_near_transfer_point(self, test_target_box)
+def to_near_transfer_point(self, need_track, need_location_list=None, need_reserve_icon_name=None)
 ```
 
-`task_to_transfer_point` 从任务界面定位地图，地图稳定后可通过回调重新计算搜索区域，再调用 `to_near_transfer_point`。`to_near_transfer_point` 清理地图筛选、最多循环 16 次寻找传送点并点击传送按钮。各方法以布尔值报告流程是否完成。
+`task_to_transfer_point` 从任务界面定位地图，地图稳定后再调用 `to_near_transfer_point`。`to_near_transfer_point` 传送至附近传送点。
 
 ### 3.3 NavigationMixin
 
 ```text
-from src.tasks.mixin.navigation_mixin import NavigationMixin
+from src.tasks.navigation.mixin.navigation_mixin import NavigationMixin
 
 def navigate_until_target(
     self, target, nav=None,
@@ -439,10 +449,11 @@ def navigate_until_target(
     target_is_yolo=False, nav_is_yolo=False,
     box=None, target_vertical_variance=0.0,
     need_v=False, max_run_time=-1,
+    allow_rotate_search=True,
 )
 ```
 
-持续按 `W` 前进，目标和导航标识分别可用 OCR、YOLO 或 Feature。`nav=None` 表示纯直线搜索；`found_special_callback` 返回非 `None` 时该值直接作为函数结果。目标需持续稳定 2 秒（OCR）或 1 秒（其它方式）才返回 `True`。超时返回 `False`。`max_run_time` 只限制 `ctrl` 切换的奔跑累计时间，不限制按住 `W`：`-1` 不限制，`0` 全程步行，正数达到上限后切步行。
+持续按 `W` 前进，目标和导航标识分别可用 OCR、YOLO 或 Feature。`nav=None` 表示纯直线搜索；`found_special_callback` 返回非 `None` 时该值直接作为函数结果。目标需持续稳定 2 秒（OCR）或 1 秒（其它方式）才返回 `True`。超时返回 `False`。`max_run_time` 只限制 `ctrl` 切换的奔跑累计时间，不限制按住 `W`：`-1` 不限制，`0` 全程步行，正数达到上限后切步行。`allow_rotate_search` 默认 `True`，导航连续丢失时旋转视角整圈搜索；送礼等不应转动视角的场景传 `False` 跳过旋转直接按中键并后退搜索。
 
 ```text
 def start_tracking_and_align_target(
@@ -476,7 +487,7 @@ def navigate_to_main_hall(self) -> bool
 def navigate_to_operator_liaison_station(self)
 def perform_operator_liaison(self)
 def collect_gifts(self, time_out=30)
-def give_gifts(self, time_out=30, gift_entry_clicked=False)
+def give_gifts(self, time_out=30, gift_entry=None)
 def collect_and_give_gifts(self)
 ```
 
@@ -484,12 +495,13 @@ def collect_and_give_gifts(self)
 - `navigate_to_main_hall` 最多向前移动两次并 OCR 区域名；即使未识别到也记录日志后返回 `True`，是宽松检查。
 - `navigate_to_operator_liaison_station` 使用地图追踪和 `navigate_until_target`；途中发现聊天图标可返回 `LiaisonResult.FIND_CHAT_ICON`，因此返回值不只布尔值。
 - `perform_operator_liaison` 选择配置的优先对象，找不到时回退任一可联络对象，完成联络界面、目标对齐和聊天交互；它不包含收礼/送礼步骤。
+- `give_gifts` 的 `gift_entry` 默认为 `None`，表示需要查找并点击送礼入口；入口已点击时传入匹配结果对象，使用其 `.name` 区分入口，不传布尔值。
 - `collect_and_give_gifts` 处理当前交流界面中的收礼或送礼入口；收礼成功后继续尝试送礼。
 
 ### 3.5 ZipLineMixin
 
 ```text
-from src.tasks.mixin.zip_line_mixin import ZipLineMixin
+from src.tasks.navigation.mixin.zip_line_mixin import ZipLineMixin
 
 def on_zip_line_start(
     self, delivery_to, need_scroll=None, target=None, need_v=True,
@@ -511,7 +523,7 @@ def ensure_click_on_zip_line(self, max_attempts=5)
 ```text
 from src.tasks.mixin.login_mixin import LoginMixin
 
-def login_flow(self, username: str, password: str | None = None)
+def login_flow(self, username: str)
 def click_text(
     self, match: str, box=None,
     need_wait_disappear=True, success_match=None,
@@ -522,10 +534,10 @@ def click_text(
 
 1. 判断当前是否已登录，必要时回到主界面并退出当前账号。
 2. 等待登录界面的 `logout` 特征并确认登出。
-3. 点击“最近”，再用 `username` 后四位 OCR 点击最近账号。
+3. 点击“最近”，用 `username` 的前三位和后四位匹配同一行的可见号码。重复候选结合“最近”标识与切换前账号身份消歧，无法唯一确定时重试，超时后报错。
 4. 点击“登录”，通过重新出现 `logout` 特征确认成功。
 
-`password` 仅为旧调用兼容参数，当前不存储、不输入、也不参与账号判定。失败路径可能返回 `False` 或抛 `RuntimeError`；成功无显式返回值。后四位匹配要求最近账号列表中后四位唯一。
+`login_flow` 只接收 `username`，不存储或输入密码。失败路径可能返回 `False` 或抛 `RuntimeError`；成功无显式返回值。账号列表旧格式中首个逗号后的内容被忽略且不持久化。
 
 ## 4. 语言资源 API
 

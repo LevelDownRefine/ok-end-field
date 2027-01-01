@@ -1,24 +1,27 @@
 from src.data.FeatureList import FeatureList as fL
 from src.icons import Icons
-from src.tasks.daily.daily_demo_mixin import DailyDemoFeature
 from src.tasks.mixin.common import Common
+from src.tasks.mixin.demo_level_mixin import DemoLevelMixin
 
 
-class DemoDrawTask(Common):
+class DemoDrawTask(DemoLevelMixin, Common):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.name = "演算抽牌"
+        self.icon = Icons.SwordChallenge
         self.group_name = "战斗"
         self.description = "在演武台面前自动进入演算抽牌页，循环抽取直到满足等级变化条件"
-        self.icon = Icons.BATTLE
-        self.daily_demo = DailyDemoFeature(self)
-        self.default_config.update({
-            "最多重开次数": 30,
-        })
-        self.default_config.pop("⭐演算", None)
-        self.config_description.update({
-            "最多重开次数": "每轮最多抽牌5次；未满足条件时点击左下角『放弃』并重新开始。",
-        })
+
+        self.default_config.update(
+            {
+                "最多重开次数": 30,
+            }
+        )
+        self.config_description.update(
+            {
+                "最多重开次数": "每轮最多抽牌5次；未满足条件时点击左下角『放弃』并重新开始。",
+            }
+        )
 
     def run(self):
         max_restart_times = int(self.config.get("最多重开次数", 30))
@@ -36,9 +39,9 @@ class DemoDrawTask(Common):
 
     def enter_draw_page(self):
         self.ensure_main()
-        self.press_key("f", after_sleep=1)
+        self.press_key("f")
         self.wait_ui_stable(refresh_interval=1)
-        if self.daily_demo.read_level() < 0:
+        if self.read_level() < 0:
             self.log_warning("按 F 后未进入演算抽牌页面")
             return False
         return True
@@ -46,22 +49,22 @@ class DemoDrawTask(Common):
     def draw_until_target(self):
         down_count = 0
         diff_penalty_sum = 0
-        previous_level = self.daily_demo.read_level()
+        previous_level = self.read_level()
         if previous_level < 0:
             return False
 
         for draw_index in range(5):
             if not self.wait_click_feature(
-                    feature=fL.demo_random_button,
-                    time_out=10,
-                    raise_if_not_found=False,
-                    click_after_delay=0.5,
-                    after_sleep=1,
+                feature=fL.demo_random_button,
+                time_out=10,
+                raise_if_not_found=False,
+                click_after_delay=0.5,
             ):
                 self.log_warning("未找到演算抽牌按钮")
                 return False
-            current_level = self.daily_demo.read_level()
-            if current_level < 0:
+            current_level = self.wait_level_change(previous_level, time_out=4)
+            if current_level is None:
+                self.log_warning("抽牌后等级未变化")
                 return False
             level_diff = current_level - previous_level
             if -level_diff > 0:
@@ -82,11 +85,10 @@ class DemoDrawTask(Common):
 
     def abandon_draw_page(self):
         if not self.wait_click_ocr(
-                match=self.lang.daily_battle_mixin.k_b8a81b7a,
-                box=self.box.bottom_left,
-                time_out=5,
-                raise_if_not_found=False,
-                after_sleep=1,
+            match=self.lang.daily_battle_mixin.k_b8a81b7a,
+            box=self.box.bottom_left,
+            time_out=5,
+            raise_if_not_found=False,
         ):
             self.log_warning("未找到左下角『放弃』按钮")
             return False

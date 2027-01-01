@@ -1,7 +1,13 @@
 # ===== device layer =====
+import contextlib
 import ctypes
+import ctypes.wintypes
+import math
 import time
+
 import win32gui
+
+from src.interaction.target_movement import calc_direction_step
 
 user32 = ctypes.windll.user32
 
@@ -9,16 +15,11 @@ user32 = ctypes.windll.user32
 MOUSEEVENTF_MOVE = 0x0001
 
 
-import math
-import time
-import win32gui
-
-
 def smooth_drag(
-        hwnd,
-        start,
-        end,
-        duration=0.12,
+    hwnd,
+    start,
+    end,
+    duration=0.12,
 ):
     """
     平滑拖动鼠标（保持按下状态）。
@@ -51,54 +52,11 @@ def smooth_drag(
         if sleep_time > 0:
             time.sleep(sleep_time)
 
+
 def _safe_print(message):
-    try:
+    with contextlib.suppress(OSError):
         print(message)
-    except OSError:
-        pass
 
-
-import math
-
-
-def calc_direction_step(
-        from_pos,
-        to_pos,
-        max_step=100,
-        min_step=5,
-        slow_radius=200,
-        deadzone=8,
-):
-    """
-    平滑版移动计算
-
-    特点：
-    - 指数减速
-    - 不容易过冲
-    - 中心区域更稳定
-    """
-
-    dx_raw = to_pos[0] - from_pos[0]
-    dy_raw = to_pos[1] - from_pos[1]
-
-    dist = math.hypot(dx_raw, dy_raw)
-
-    if dist <= deadzone:
-        return 0, 0
-
-    # 指数减速
-    step = min_step + (
-        max_step - min_step
-    ) * (
-        1 - math.exp(-dist / slow_radius)
-    )
-
-    step = min(step, max_step)
-
-    dx = round(dx_raw / dist * step)
-    dy = round(dy_raw / dist * step)
-
-    return dx, dy
 
 def click_down(hwnd, x, y, key="left"):
     """
@@ -118,7 +76,8 @@ def click_down(hwnd, x, y, key="left"):
         user32.mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
     elif key == "right":
         user32.mouse_event(MOUSEEVENTF_RIGHTDOWN, 0, 0, 0, 0)
-        
+
+
 def click_up(hwnd, key="left"):
     """
     在指定窗口内模拟鼠标抬起事件。
@@ -132,16 +91,17 @@ def click_up(hwnd, key="left"):
     elif key == "right":
         user32.mouse_event(MOUSEEVENTF_RIGHTUP, 0, 0, 0, 0)
 
+
 # ===== device control =====
 def active_and_send_mouse_delta(
-        hwnd,
-        dx=1,
-        dy=1,
-        activate=True,
-        only_activate=False,
-        delay=0.005,
-        steps=5,
-):
+    hwnd,
+    dx=1,
+    dy=1,
+    activate=True,
+    only_activate=False,
+    delay=0.005,
+    steps=5,
+) -> bool:
     """
     激活指定窗口并发送相对鼠标移动。
 
@@ -162,6 +122,9 @@ def active_and_send_mouse_delta(
     Notes:
         - 使用 mouse_event 发送的是相对移动
         - steps 可以让移动更平滑，避免一次移动过大
+
+    Returns:
+        bool: 在请求激活时，目标窗口是否已成功成为前台窗口；未请求激活时返回 True。
     """
 
     # 如果只需要激活窗口，则强制 activate
@@ -169,17 +132,20 @@ def active_and_send_mouse_delta(
         activate = True
 
     if activate:
+        if not hwnd:
+            _safe_print(f"窗口激活失败: 无效的窗口句柄 {hwnd}")
+            return False
+
         try:
+            # 无论当前前台窗口为何，都先确认句柄有效；无效句柄不能被视为激活成功。
+            if not win32gui.IsWindow(hwnd):
+                _safe_print(f"窗口激活失败: 无效的窗口句柄 {hwnd}")
+                return False
+
             current_hwnd = win32gui.GetForegroundWindow()
 
             # 如果当前窗口不是目标窗口
             if current_hwnd != hwnd:
-
-                # 检查窗口句柄是否有效
-                if not win32gui.IsWindow(hwnd):
-                    _safe_print(f"窗口激活失败: 无效的窗口句柄 {hwnd}")
-                    return
-
                 # 如果窗口最小化，先恢复
                 if win32gui.IsIconic(hwnd):
                     win32gui.ShowWindow(hwnd, 9)  # SW_RESTORE
@@ -204,30 +170,33 @@ def active_and_send_mouse_delta(
                     import win32con
 
                     win32api.keybd_event(win32con.VK_MENU, 0, 0, 0)
-                    time.sleep(0.01)
+                    try:
+                        time.sleep(0.01)
 
-                    win32gui.SetForegroundWindow(hwnd)
-
-                    win32api.keybd_event(win32con.VK_MENU, 0, win32con.KEYEVENTF_KEYUP, 0)
+                        win32gui.SetForegroundWindow(hwnd)
+                    finally:
+                        # 无论第二次 SetForegroundWindow 是否成功，都必须抬起 Alt，
+                        # 否则 Alt 在系统层面保持按下，后续所有按键都变成 Alt 组合键
+                        win32api.keybd_event(win32con.VK_MENU, 0, win32con.KEYEVENTF_KEYUP, 0)
 
                 time.sleep(delay)
 
                 # 检查窗口是否真的在前台
                 final_hwnd = win32gui.GetForegroundWindow()
                 if final_hwnd != hwnd:
-                    _safe_print(f"窗口激活警告: 窗口未完全置于前台 " f"(目标:{hwnd}, 当前:{final_hwnd})")
+                    _safe_print(f"窗口激活警告: 窗口未完全置于前台 (目标:{hwnd}, 当前:{final_hwnd})")
+                    return False
 
         except win32gui.error as e:
-            # 错误码 0 通常不是严重错误
-            if e.winerror != 0:
-                _safe_print(f"窗口激活失败 (Win32错误 {e.winerror}): {e}")
+            _safe_print(f"窗口激活失败 (Win32错误 {e.winerror}): {e}")
+            return False
 
         except Exception as e:
             _safe_print(f"窗口激活失败 (未知错误): {type(e).__name__}: {e}")
+            return False
 
     # 只激活窗口不发送鼠标移动
     if not only_activate:
-
         abs_steps = max(1, steps)
 
         base_dx = dx // abs_steps
@@ -236,8 +205,7 @@ def active_and_send_mouse_delta(
         base_dy = dy // abs_steps
         remain_dy = dy % abs_steps
 
-        for i in range(abs_steps):
-
+        for _i in range(abs_steps):
             move_dx = base_dx
             move_dy = base_dy
 
@@ -265,6 +233,8 @@ def active_and_send_mouse_delta(
 
             if delay > 0:
                 time.sleep(delay)
+
+    return True
 
 
 # ===== control =====
@@ -369,7 +339,5 @@ def run_in_window(hwnd, func, *args, **kwargs):
 
     finally:
         if need_restore and prev and win32gui.IsWindow(prev):
-            try:
+            with contextlib.suppress(Exception):
                 win32gui.SetForegroundWindow(prev)
-            except:
-                pass

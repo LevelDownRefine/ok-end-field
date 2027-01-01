@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "verified_on": "2026-10-19",
+  "scope": "Default keyboard camera estimate; CN saved settings with per-field fallback; closed-loop correction required",
+  "registry_path": "Software\\Hypergryph\\Endfield",
+  "native_mouse_factor": 0.5,
+  "degrees_per_turn": 360.0,
+  "axes": {
+    "x": {
+      "speed_key": "controller_camera_speed_x_h2607638912",
+      "reverse_key": "controller_camera_reverse_x_h1335373511",
+      "lua_speed": 0.9,
+      "mouse_sensitivity": 1.0,
+      "binding_inverted": false,
+      "input_sign": 1,
+      "drag_speed": 1.0,
+      "speed_factor": 1.0,
+      "speed_curve": [
+        {
+          "time": -5.0,
+          "value": 0.5,
+          "inSlope": 0.10000000149011612,
+          "outSlope": 0.10000000149011612,
+          "weightedMode": 0
+        },
+        {
+          "time": 5.0,
+          "value": 1.5,
+          "inSlope": 0.10000000149011612,
+          "outSlope": 0.10000000149011612,
+          "weightedMode": 0
+        }
+      ]
+    },
+    "y": {
+      "speed_key": "controller_camera_speed_y_h2607638913",
+      "reverse_key": "controller_camera_reverse_y_h1335373510",
+      "lua_speed": 0.63,
+      "mouse_sensitivity": 1.0,
+      "binding_inverted": false,
+      "input_sign": 1,
+      "drag_speed": 1.0,
+      "speed_factor": 1.0,
+      "speed_curve": [
+        {
+          "time": -5.0,
+          "value": 0.5,
+          "inSlope": 0.10000000149011612,
+          "outSlope": 0.10000000149011612,
+          "weightedMode": 0
+        },
+        {
+          "time": 5.0,
+          "value": 1.5,
+          "inSlope": 0.10000000149011612,
+          "outSlope": 0.10000000149011612,
+          "weightedMode": 0
+        }
+      ]
+    }
+  },
+  "vertical_track": {
+    "min_value": 0.0,
+    "max_value": 1.0,
+    "tween_speed": 16.0,
+    "acceleration": {
+      "_minAcceleration": 1.399999976158142,
+      "_maxAcceleration": 1.850000023841858,
+      "_accelerationChangeRate": 0.4000000059604645,
+      "_speedMinThreshold": 1000.0
+    },
+    "height_curve": [
+      {
+        "time": 0.0,
+        "value": -2.0,
+        "inSlope": 0.7190402150154114,
+        "outSlope": 0.7190402150154114,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.20000000298023224,
+        "value": -1.600000023841858,
+        "inSlope": 3.874100685119629,
+        "outSlope": 3.874100685119629,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.4000000059604645,
+        "value": -0.30000001192092896,
+        "inSlope": 8.56081485748291,
+        "outSlope": 8.56081485748291,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.6000000238418579,
+        "value": 1.7000000476837158,
+        "inSlope": 11.087004661560059,
+        "outSlope": 11.087004661560059,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.8399999737739563,
+        "value": 4.5,
+        "inSlope": 12.75688648223877,
+        "outSlope": 12.75688648223877,
+        "weightedMode": 0
+      },
+      {
+        "time": 1.0,
+        "value": 6.599999904632568,
+        "inSlope": 13.762898445129395,
+        "outSlope": 13.762898445129395,
+        "weightedMode": 0
+      }
+    ],
+    "distance_curve": [
+      {
+        "time": 0.0,
+        "value": 0.20000000298023224,
+        "inSlope": 16.089914321899414,
+        "outSlope": 16.089914321899414,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.20000000298023224,
+        "value": 3.0,
+        "inSlope": 12.938835144042969,
+        "outSlope": 12.938835144042969,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.4000000059604645,
+        "value": 5.210000038146973,
+        "inSlope": 8.778640747070312,
+        "outSlope": 8.778640747070312,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.6000000238418579,
+        "value": 6.375,
+        "inSlope": 2.6647071838378906,
+        "outSlope": 2.6647071838378906,
+        "weightedMode": 0
+      },
+      {
+        "time": 0.8399999737739563,
+        "value": 6.0,
+        "inSlope": -5.488189220428467,
+        "outSlope": -5.488189220428467,
+        "weightedMode": 0
+      },
+      {
+        "time": 1.0,
+        "value": 4.5,
+        "inSlope": -15.091877937316895,
+        "outSlope": -15.091877937316895,
+        "weightedMode": 0
+      }
+    ],
+    "pitch_lookup_range": {
+      "min_pitch": -84.2894058227539,
+      "max_pitch": 54.287208557128906,
+      "min_track": 0.0,
+      "max_track": 0.9900000095367432
+    }
+  }
+}
