@@ -50,9 +50,16 @@ class ActivityRewardTask(Common, MouseScanMixin):
 
         if self.wait_click_ocr(match=self.lang.daily_routine_mixin.k_13eea5dd, box=self.box.left, time_out=5):
             self.log_info("进入『每周事务』页面")
-            if self.wait_click_feature(
-                feature=fL.week_task_collect, box=self.box.top_right, time_out=5, raise_if_not_found=False
-            ):
+
+            def find_collect():
+                frame = self.frame
+                return self.find_one(fL.week_task_collect, box=self.box.top_right, frame=frame) or self.find_one(
+                    fL.week_reward_collect, box=self.box.bottom_right, frame=frame
+                )
+
+            if button := self.wait_until(find_collect, time_out=5):
+                if button.name == fL.week_task_collect:
+                    self.click_box(button, after_sleep=0)
                 if self.wait_click_feature(
                     feature=fL.week_reward_collect, box=self.box.bottom_right, time_out=5, raise_if_not_found=False
                 ):
