@@ -1,6 +1,8 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import Mock, call
 
+from src.tasks.onetime.ActivityRewardTask import ActivityRewardTask
 from src.tasks.onetime.DailyRewardTask import DailyRewardTask
 
 
@@ -76,6 +78,31 @@ class TestDailyRewardWaits(unittest.TestCase):
         self.assertTrue(task.claim_daily_rewards())
 
         self.assertEqual(task.popup_waits, 1)
+
+
+class TestWeeklyRewardWaits(unittest.TestCase):
+    def test_weekly_claim_order(self):
+        row = SimpleNamespace(name="week_task_collect")
+        tier = SimpleNamespace(name="week_reward_collect")
+        for first, next_tier, clicks in (
+            (row, tier, [row, tier]),
+            (row, None, [row]),
+            (tier, None, [tier]),
+            (None, None, []),
+        ):
+            with self.subTest(first=first, next_tier=next_tier):
+                task = Mock()
+                task.wait_until.side_effect = lambda condition, **kwargs: condition()
+                task.find_one.side_effect = [row] if first is row else [None, first]
+                task.wait_feature.return_value = next_tier
+                ActivityRewardTask.claim_weekly_rewards(task)
+                searches = [call(row.name, box=task.box.top_right, frame=task.frame)]
+                if first is not row:
+                    searches.append(call(tier.name, box=task.box.bottom_right, frame=task.frame))
+                self.assertEqual(task.find_one.call_args_list, searches)
+                self.assertEqual(task.wait_feature.call_count, int(first is row))
+                self.assertEqual(task.click_box.call_args_list, [call(button, after_sleep=0) for button in clicks])
+                self.assertEqual(task.wait_pop_up.call_count, int(tier in clicks))
 
 
 if __name__ == "__main__":
